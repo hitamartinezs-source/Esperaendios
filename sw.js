@@ -61,11 +61,11 @@ self.addEventListener("fetch", (event) => {
   if (networkFirst) {
     event.respondWith(
       fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(staticUrl, copy));
-        }
-        return response;
+        if (!response.ok) return response;
+        return caches.open(CACHE_NAME)
+          .then((cache) => cache.put(staticUrl, response.clone()))
+          .catch(() => {})
+          .then(() => response);
       }).catch(() => caches.match(staticUrl))
     );
     return;
