@@ -262,7 +262,7 @@ if (!firebaseConfigured) {
       try {
         const bytes = new Uint8Array(32);
         crypto.getRandomValues(bytes);
-        const code = btoa(String.fromCharCode(...bytes)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        const code = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
         const expiresAt = dbSdk.Timestamp.fromDate(new Date(Date.now() + 30 * 60 * 1000));
         await dbSdk.setDoc(dbSdk.doc(db, "deviceCodes", code), {
           memberId: ownMemberId,
