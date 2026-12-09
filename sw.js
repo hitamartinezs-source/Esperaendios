@@ -1,5 +1,5 @@
-// Caché exclusiva del prototipo público estático.
-// No añadir rutas privadas ni respuestas de API a esta lista.
+// Caché del código y la interfaz estática, nunca de datos personales.
+// No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
 const CACHE_NAME = "espera-en-dios-static-v3";
 const STATIC_ASSETS = [
   "./",
