@@ -32,6 +32,8 @@ if (!firebaseConfigured) {
     let calendars = new Map();
     let calendarUnsubs = new Map();
     let membersUnsub = null;
+    let accessUnsub = null;
+    let accessRecords = [];
     let inviteCodeToCopy = "";
     let deviceCodeToCopy = "";
     let currentRole = "member";
@@ -50,6 +52,9 @@ if (!firebaseConfigured) {
     function stopCalendarSync() {
       if (membersUnsub) membersUnsub();
       membersUnsub = null;
+      if (accessUnsub) accessUnsub();
+      accessUnsub = null;
+      accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
       calendarUnsubs.clear();
       profiles = new Map();
@@ -75,6 +80,7 @@ if (!firebaseConfigured) {
       if (!profiles.has(selectedMemberId)) selectedMemberId = profiles.has(ownMemberId) ? ownMemberId : profiles.keys().next().value;
       if (selectedMemberId) select.value = selectedMemberId;
       applySelectedCalendar();
+      renderDeviceAdminList();
     }
 
     function watchMemberCalendar(memberId) {
@@ -108,6 +114,60 @@ if (!firebaseConfigured) {
       }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido cargar la lista de miembros."));
     }
 
+    function renderDeviceAdminList() {
+      const list = $("deviceAdminList");
+      if (!list) return;
+      list.replaceChildren();
+      if (!accessRecords.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Todavía no hay dispositivos registrados.";
+        list.append(empty);
+        return;
+      }
+      for (const record of accessRecords) {
+        const row = document.createElement("div");
+        row.className = "device-admin-row";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = profiles.get(record.memberId)?.displayName || "Miembro";
+        const detail = document.createElement("p");
+        const deviceName = record.uid === auth.currentUser?.uid ? "Este dispositivo" : "Dispositivo · " + record.uid.slice(-6);
+        const roleName = record.role === "admin" ? "Administrador" : "Miembro";
+        const stateName = record.active ? "Activo" : "Revocado";
+        const created = record.createdAt?.toDate ? " · " + record.createdAt.toDate().toLocaleDateString("es-ES") : "";
+        detail.textContent = roleName + " · " + deviceName + " · " + stateName + created;
+        info.append(title, detail);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn soft";
+        button.textContent = record.active ? "Revocar" : "Reactivar";
+        button.disabled = record.uid === auth.currentUser?.uid;
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            await dbSdk.updateDoc(dbSdk.doc(db, "memberAccess", record.uid), { active: !record.active });
+            $("deviceAdminStatus").textContent = record.active ? "Se ha revocado el acceso del dispositivo." : "Se ha reactivado el dispositivo.";
+          } catch {
+            $("deviceAdminStatus").textContent = "No se ha podido cambiar el acceso. Comprueba los permisos.";
+            button.disabled = false;
+          }
+        });
+        row.append(info, button);
+        list.append(row);
+      }
+    }
+
+    function startDeviceAdminWatch() {
+      if (accessUnsub) accessUnsub();
+      accessUnsub = dbSdk.onSnapshot(dbSdk.collection(db, "memberAccess"), snapshot => {
+        accessRecords = snapshot.docs.map(item => ({ uid: item.id, ...item.data() }));
+        renderDeviceAdminList();
+      }, () => {
+        $("deviceAdminStatus").textContent = "No se ha podido cargar la lista de dispositivos.";
+      });
+    }
+
     async function loadAccount(user) {
       const accessRef = dbSdk.doc(db, "memberAccess", user.uid);
       const accessSnap = await dbSdk.getDoc(accessRef);
@@ -131,7 +191,9 @@ if (!firebaseConfigured) {
       currentRole = access.role;
       $("adminInvitePanel").hidden = access.role !== "admin";
       $("deviceCodePanel").hidden = false;
+      $("deviceAdminPanel").hidden = access.role !== "admin";
       startCalendarSync();
+      if (access.role === "admin") startDeviceAdminWatch();
       status.textContent = "";
     }
 
