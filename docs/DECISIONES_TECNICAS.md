@@ -31,3 +31,18 @@ No implementar autenticación casera basada únicamente en un código corto. Los
 ## Regla de publicación
 
 No desplegar una versión que contenga funciones comunitarias o datos personales hasta completar autenticación, autorización, controles de acceso, moderación, pruebas de seguridad y revisión de privacidad. GitHub Pages público no satisface por sí solo el requisito de comunidad privada.
+
+
+## Caché PWA y datos privados
+
+El service worker del prototipo usa una lista explícita de recursos estáticos. No debe interceptar ni almacenar respuestas de API, perfiles, sesiones, publicaciones, diarios, progreso o cualquier otro dato autenticado. Las navegaciones consultan la red y no guardan la respuesta recibida en caché.
+
+La alternativa offline actual devuelve únicamente el HTML estático de demostración. **Antes de introducir autenticación real, debe revisarse y sustituirse este fallback** para evitar que un dispositivo desconectado muestre una pantalla compartida o contenido que no corresponda a la sesión actual. La caché del navegador no es un mecanismo de autorización ni de privacidad.
+
+Cualquier futura función privada deberá definir explícitamente:
+- qué recursos estáticos pueden almacenarse;
+- cómo se limpian datos locales al cerrar sesión o revocar un dispositivo;
+- cómo se evita mostrar datos de una cuenta anterior en un dispositivo compartido;
+- qué ocurre offline con sesiones caducadas o revocadas.
+
+No se almacenarán tokens de sesión ni respuestas privadas en Cache Storage.
