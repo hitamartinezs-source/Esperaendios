@@ -6,13 +6,15 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 
 ## Estado actual
 
-**Fase 0 — prototipo visual y especificaciones técnicas.**
+**Fase 1 — prototipo visual ampliado; backend y publicación privada todavía pendientes.**
 
-- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso, Comunidad y una experiencia nocturna privada.
+- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso, Comunidad, Biblia, Santo Rosario, Reto de 30 días, Historias de esperanza, Comunicados, Música y Apariencia y datos.
 - La navegación se adapta a móvil con barra inferior y menú Más.
-- La reflexión nocturna se guarda solo en el dispositivo; no se sincroniza ni se comparte.
+- La reflexión nocturna, los registros diarios (minutos de oración, lectura bíblica, actividad espiritual, objetivos, estado de ánimo y propósito para mañana), el calendario y el objetivo personal se guardan solo en el dispositivo; no se sincronizan ni se comparten.
+- El reto de 30 días tiene 30 actividades diferenciadas y registra el avance solo en el navegador.
+- Se puede elegir tema claro, oscuro o automático y exportar o borrar los datos locales de la demostración.
 - Se ha añadido una primera estructura PWA (`manifest.webmanifest`, `sw.js` e `icons/icon.svg`) para instalación y caché básica del prototipo cuando se sirva mediante HTTPS. El service worker limita la caché a recursos estáticos conocidos y no intercepta rutas API; sigue sin equivaler a sincronización ni a una aplicación privada.
-- El calendario y el objetivo personal se guardan únicamente en el almacenamiento local del navegador.
+- Los datos de progreso y preferencias se guardan únicamente en el almacenamiento local del navegador.
 - La sección Comunidad contiene ejemplos ficticios. No hay cuentas, servidor, moderación ni publicaciones compartidas.
 - No existe todavía autenticación, invitaciones funcionales, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
 - Este repositorio contiene código de desarrollo y documentación; no debe confundirse con una web privada ya publicada.
@@ -44,6 +46,9 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 - [x] Documentar el modelo lógico de datos y la matriz de permisos.
 - [x] Diseñar el flujo de autenticación sin correo, invitaciones de un solo uso y recuperación administrada.
 - [x] Crear una lista de pruebas de aceptación para seguridad, privacidad y coste.
+- [x] Ampliar el prototipo con las secciones de Biblia, Rosario, reto, historias, comunicados y música.
+- [x] Añadir ajustes de apariencia, exportación y borrado de datos locales.
+- [x] Añadir registro diario privado y 30 actividades diferenciadas para el reto.
 - [ ] Revisar y consolidar el prototipo visual con la identidad artística acordada.
 - [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y sin facturación automática.
 - [ ] Validar el alta del proveedor y sus límites antes de activar cualquier servicio.
