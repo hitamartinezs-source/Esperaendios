@@ -29,6 +29,16 @@ assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raí
 assert.ok(firebase.hosting.ignore.includes("firestore.rules"), "Las reglas no deben publicarse como archivo web");
 assert.ok(config.includes("REEMPLAZAR_API_KEY"), "La configuración debe seguir siendo una plantilla hasta configurar el proyecto");
 
+const htmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(htmlIds).size, htmlIds.length, "Los IDs HTML no deben repetirse");
+const domReferences = [
+  ...[...html.matchAll(/\$\("([^"]+)"\)/g)].map(match => match[1]),
+  ...[...app.matchAll(/\$\("([^"]+)"\)/g)].map(match => match[1])
+];
+for (const id of new Set(domReferences)) {
+  assert.ok(htmlIds.includes(id), "No existe en index.html el elemento referenciado: " + id);
+}
+
 assert.ok(html.includes('id="accessGate"'), "Debe existir la pantalla de acceso");
 assert.ok(html.includes('id="calendarMemberSelect"'), "Debe existir el selector de calendarios");
 assert.ok(html.includes('id="deviceForm"'), "Debe existir el flujo de vincular dispositivo");
@@ -48,5 +58,10 @@ const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
 assert.ok(staticBlock, "Debe existir una lista de recursos estáticos");
 assert.ok(staticBlock[1].includes("./firebase-app.js"), "El módulo Firebase debe estar en la caché del shell");
 assert.ok(!/firestore|api\//i.test(staticBlock[1]), "No se deben cachear datos ni respuestas privadas");
+
+assert.ok(sw.includes('url.pathname.endsWith("/firebase-app.js")'), "El módulo Firebase debe refrescarse desde la red");
+assert.ok(sw.includes('url.pathname.endsWith("/firebase-config.js")'), "La configuración debe refrescarse desde la red");
+assert.equal((rules.match(/\{/g) || []).length, (rules.match(/\}/g) || []).length, "Las llaves de las reglas deben estar equilibradas");
+assert.equal((rules.match(/\(/g) || []).length, (rules.match(/\)/g) || []).length, "Los paréntesis de las reglas deben estar equilibrados");
 
 console.log("Comprobación estática correcta: interfaz, módulos, configuración, Hosting, reglas y caché.");
