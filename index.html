@@ -37,18 +37,28 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,texta
 .modal{position:fixed;inset:0;background:#101b16a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{background:var(--paper);max-width:560px;width:100%;padding:28px;border-radius:20px;max-height:90vh;overflow:auto}.steps{display:flex;gap:6px;margin:18px 0}.steps span{height:5px;flex:1;background:#e6e1d7;border-radius:5px}.steps span.done{background:var(--gold)}
 footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:25px}
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:14px 18px}nav{justify-content:flex-start}nav button{font-size:12px;padding:7px 9px}main{margin:18px auto;padding:0 14px 50px}.hero{padding:30px 22px}.grid,.grid.two{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.calendar{gap:3px}.calendar button,.calendar div{padding:8px 1px}}
+
+.more-wrap{position:relative}.more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);z-index:20}.more-menu[hidden]{display:none}.more-menu button{display:block;width:100%;text-align:left;color:var(--ink);border-radius:9px;padding:10px 12px}.more-menu button:hover{background:#edf1eb;color:var(--green)}
+.end-card{background:linear-gradient(120deg,#f1e8d5,#fffefa);border:1px solid #e1d3b8}
+@media(max-width:760px){body{padding-bottom:76px}header{position:sticky;top:0;padding:12px 16px}header .brand{font-size:20px}header .brand small{font-size:9px}#nav{position:fixed;left:0;right:0;bottom:0;top:auto;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #172a2014;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:30}#nav>button,#nav .more-wrap>button{color:var(--muted);font-size:11px;padding:10px 2px;border-radius:10px;width:100%}#nav>button.active{background:#edf1eb;color:var(--green)}#nav .more-wrap{display:block}#nav .more-menu{position:absolute;bottom:calc(100% + 10px);top:auto;right:5px;min-width:210px}.more-menu button{font-size:13px!important;text-align:left!important;padding:10px 12px!important}.end-card{margin-top:14px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">ESPERA EN DIOS<small>«VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN» · MT 26, 41</small></div>
-  <nav id="nav">
+  <nav id="nav" aria-label="Navegación principal">
     <button class="active" data-page="inicio">Inicio</button>
-    <button data-page="ayuda">Necesito ayuda</button>
-    <button data-page="formacion">Formación</button>
     <button data-page="oracion">Oración</button>
-    <button data-page="progreso">Mi progreso</button>
     <button data-page="comunidad">Comunidad</button>
+    <button data-page="progreso">Mi progreso</button>
+    <div class="more-wrap">
+      <button type="button" id="moreToggle" aria-expanded="false" aria-controls="moreMenu">Más ▾</button>
+      <div id="moreMenu" class="more-menu" hidden>
+        <button data-page="ayuda">Necesito ayuda</button>
+        <button data-page="formacion">Formación</button>
+        <button data-page="noche">Termina el día con Dios</button>
+      </div>
+    </div>
   </nav>
 </header>
 <main>
@@ -66,6 +76,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
     <article class="card"><div class="icon">📖</div><h3>Formación</h3><p>Aprende sobre castidad, libertad, hábitos y dignidad personal.</p><button class="btn outline" onclick="showPage('formacion')">Explorar lecturas</button></article>
     <article class="card"><div class="icon">🌱</div><h3>Mi progreso</h3><p>Revisa tus objetivos personales de forma privada.</p><button class="btn outline" onclick="showPage('progreso')">Ver mi calendario</button></article>
   </div>
+  <article class="card end-card"><div class="icon">🌙</div><h3>Termina el día con Dios</h3><p>Un momento tranquilo para agradecer, poner el día en sus manos y descansar en su paz.</p><button class="btn outline" onclick="showPage('noche')">Cerrar el día en oración</button></article>
   <div class="notice"><strong>Una idea para recordar:</strong> tu dignidad no depende de una racha ni de un registro. Si hoy ha sido difícil, puedes volver a empezar con paciencia y pedir apoyo.</div>
 </section>
 
@@ -114,6 +125,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 </section>
 
 
+
+<section class="page" id="noche">
+  <div class="section-head"><div><span class="eyebrow">Antes de descansar</span><h2>Termina el día con Dios</h2><p>Un momento voluntario y privado. No hay nada que demostrar.</p></div></div>
+  <div class="hero"><div class="eyebrow">Palabra para esta noche</div><h2>«En paz me acuesto y enseguida me duermo, porque tú solo, Señor, me haces vivir tranquilo».</h2><div class="ref">Salmo 4, 9</div></div>
+  <div class="panel"><h3>Una pequeña reflexión</h3><p>Antes de dormir, deja por un momento las prisas y las preocupaciones. No necesitas que el día haya sido perfecto para acercarte a Dios. Puedes agradecer lo bueno, reconocer lo que te ha costado y confiarle aquello que no sabes resolver.</p></div>
+  <div class="panel"><h3>Una oración para terminar</h3><p class="verse" style="color:var(--green)">Señor, gracias por acompañarme durante este día. Te entrego mis alegrías, mis preocupaciones y también aquello que no he sabido hacer bien. Enséñame a descansar en tu amor, a aprender sin desesperarme y a comenzar mañana con esperanza. Cuida a las personas que quiero y concede paz a quienes sufren. Amén.</p></div>
+  <div class="panel"><h3>Para pensar en silencio</h3><p>¿Qué pequeño motivo tengo hoy para dar gracias?</p><textarea id="nightReflection" placeholder="Si quieres, escribe una reflexión personal. Se queda en este dispositivo y puedes dejarlo en blanco." aria-label="Reflexión privada de la noche"></textarea><p class="muted">Esta reflexión no se envía ni se comparte. En este prototipo solo permanece en el almacenamiento local de este navegador.</p><div class="row"><button class="btn" onclick="saveNightReflection()">Guardar en este dispositivo</button><span class="muted" id="nightSaved" aria-live="polite"></span></div></div>
+</section>
+
 <section class="page" id="comunidad">
   <div class="section-head"><div><span class="eyebrow">Caminamos juntos</span><h2>Comunidad</h2><p>Un espacio de ánimo, respeto y oración entre amigos.</p></div></div>
   <div class="notice"><strong>Vista de demostración:</strong> las publicaciones de abajo son ejemplos. Todavía no hay cuentas, servidor, moderación real ni publicación entre usuarios. Antes de abrir esta zona a menores habrá que implementar controles de seguridad, moderación, denuncia y protección adecuados.</div>
@@ -133,7 +153,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 <script>
 const pages=[...document.querySelectorAll('.page')];
 function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);document.getElementById('moreMenu').hidden=true;document.getElementById('moreToggle').setAttribute('aria-expanded','false')}));
+const moreToggle=document.getElementById('moreToggle');const moreMenu=document.getElementById('moreMenu');
+moreToggle.addEventListener('click',()=>{const open=moreMenu.hidden;moreMenu.hidden=!open;moreToggle.setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{if(!e.target.closest('.more-wrap')){moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false')}});
 document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('es-ES',{dateStyle:'long'}).format(new Date());
 
 const readings={
@@ -167,6 +190,8 @@ function changeMonth(d){viewDate.setMonth(viewDate.getMonth()+d);renderCalendar(
 function clearMarks(){if(confirm('¿Borrar todas las marcas guardadas en este navegador?')){marks={};localStorage.removeItem('espera_en_dios_marks');renderCalendar()}}
 renderCalendar();
 function saveGoal(){let v=document.getElementById('goal').value.trim();localStorage.setItem('espera_en_dios_goal',v);document.getElementById('goalSaved').textContent=v?'Objetivo guardado en este navegador.':'Escribe un objetivo antes de guardar.'}
+const nightField=document.getElementById('nightReflection');nightField.value=localStorage.getItem('espera_en_dios_night_reflection')||'';
+function saveNightReflection(){localStorage.setItem('espera_en_dios_night_reflection',nightField.value);document.getElementById('nightSaved').textContent='Guardado solo en este dispositivo.'}
 document.getElementById('goal').value=localStorage.getItem('espera_en_dios_goal')||'';
 </script>
 <script>
