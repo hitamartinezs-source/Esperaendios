@@ -1,363 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#263b32">
-<meta name="description" content="Espera en Dios: un espacio de oración, formación y acompañamiento para caminar juntos en la fe.">
+<meta name="description" content="Espera en Dios: un espacio privado para caminar con esperanza.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/icon.svg">
-<title>Espera en Dios | Velad y orad</title>
+<title>Espera en Dios</title>
 <style>
-:root{--ink:#24352d;--green:#29483b;--green2:#426653;--gold:#b58d55;--cream:#f6f3eb;--paper:#fffefa;--muted:#758078;--line:#e7e2d7;--rose:#a95f5f;--shadow:0 12px 35px rgba(37,52,43,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{background:var(--green);color:#fff;padding:18px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #172a2030}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:3px}.brand small{display:block;font:10px system-ui;letter-spacing:2px;color:#d9c8a9}
-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}nav button{border:0;background:transparent;color:#e9eee9;padding:9px 11px;border-radius:20px;font-size:13px}nav button.active,nav button:hover{background:#ffffff20;color:white}
-main{max-width:1120px;margin:28px auto;padding:0 20px 70px}.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(115deg,#203b30,#496b55);color:white;border-radius:24px;padding:42px 38px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:after{content:"✝";position:absolute;right:7%;top:-35px;font:180px Georgia;color:#ffffff12}
-.eyebrow{color:#e1c99f;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
-h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:clamp(34px,6vw,54px);max-width:650px;margin:12px 0}h2{font-size:30px;margin:0 0 8px}h3{font-size:21px;margin:0 0 7px}
-p{margin:8px 0}.hero p{max-width:600px;color:#e5ebe5}.verse{font:italic 20px Georgia;max-width:660px;margin:24px 0 4px}.ref{font-size:12px;color:#ddc69e}
-.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:650}.btn:hover{filter:brightness(1.1)}.btn.gold{background:var(--gold);color:#1f3028}.btn.light{background:#fff;color:var(--green)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#9e5959}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 16px}.section-head p{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid.two{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}.card .icon{font-size:25px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px}.card button{margin-top:12px}
-.notice{background:#f0e9da;border-left:4px solid var(--gold);padding:14px 16px;border-radius:9px;color:#5d503e;font-size:14px;margin:18px 0}
-.pill{display:inline-block;background:#edf1eb;color:var(--green);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;color:var(--ink)}textarea{min-height:110px;resize:vertical}
-.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}.calendar div{text-align:center;padding:10px 2px;border-radius:9px;font-size:13px}.calendar .dow{color:var(--muted);font-weight:700}.calendar button{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 2px;color:var(--ink)}.calendar button.marked{background:#dce9dd;border-color:#9bb99e;color:#254a34;font-weight:800}.calendar button.today{outline:2px solid var(--gold)}
-.entry,.post{border-top:1px solid var(--line);padding:14px 0}.entry:first-child,.post:first-child{border-top:0}.entry small,.post small{color:var(--muted)}
-.modal{position:fixed;inset:0;background:#101b16a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{background:var(--paper);max-width:560px;width:100%;padding:28px;border-radius:20px;max-height:90vh;overflow:auto}.steps{display:flex;gap:6px;margin:18px 0}.steps span{height:5px;flex:1;background:#e6e1d7;border-radius:5px}.steps span.done{background:var(--gold)}
-footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:25px}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column;padding:14px 18px}nav{justify-content:flex-start}nav button{font-size:12px;padding:7px 9px}main{margin:18px auto;padding:0 14px 50px}.hero{padding:30px 22px}.grid,.grid.two{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.calendar{gap:3px}.calendar button,.calendar div{padding:8px 1px}}
-
-.more-wrap{position:relative}.more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);z-index:20}.more-menu[hidden]{display:none}.more-menu button{display:block;width:100%;text-align:left;color:var(--ink);border-radius:9px;padding:10px 12px}.more-menu button:hover{background:#edf1eb;color:var(--green)}
-.end-card{background:linear-gradient(120deg,#f1e8d5,#fffefa);border:1px solid #e1d3b8}
-@media(max-width:760px){body{padding-bottom:76px}header{position:sticky;top:0;padding:12px 16px}header .brand{font-size:20px}header .brand small{font-size:9px}#nav{position:fixed;left:0;right:0;bottom:0;top:auto;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #172a2014;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:30}#nav>button,#nav .more-wrap>button{color:var(--muted);font-size:11px;padding:10px 2px;border-radius:10px;width:100%}#nav>button.active{background:#edf1eb;color:var(--green)}#nav .more-wrap{display:block}#nav .more-menu{position:absolute;bottom:calc(100% + 10px);top:auto;right:5px;min-width:210px}.more-menu button{font-size:13px!important;text-align:left!important;padding:10px 12px!important}.end-card{margin-top:14px}}
-
-/* Nueva dirección visual: portada editorial e iconografía original */
-.hero-home{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:12px;min-height:390px;padding:42px 44px;background:radial-gradient(circle at 78% 45%,#6e7958 0,#3f604b 32%,#203b30 72%)}
-.hero-home:after{content:none}.hero-copy{position:relative;z-index:1}.hero-home h1{font-size:clamp(42px,6vw,66px);letter-spacing:-1.5px}.hero-home .verse{font-size:22px}.hero-art{max-width:390px;justify-self:end;width:100%;filter:drop-shadow(0 18px 22px #172a2030)}.hero-art svg{display:block;width:100%;height:auto}
-.daily-word{margin-top:18px;padding:25px 30px;background:linear-gradient(110deg,#f0e5cf,#fbf8f0);border:1px solid #e3d4b8;border-radius:18px;box-shadow:var(--shadow)}.daily-label{font-size:10px;letter-spacing:2px;font-weight:800;color:#98713f}.daily-quote{font:italic 24px/1.35 Georgia,serif;color:#304638;margin:10px 0}.daily-ref{font-size:11px;letter-spacing:1.5px;color:#98713f;font-weight:800}.daily-word p{max-width:760px;color:#657166;font-size:14px;margin-top:12px}
-#inicio .section-head{margin-top:28px}
-@media(max-width:760px){.hero-home{grid-template-columns:1fr;padding:28px 22px;gap:0}.hero-home h1{font-size:44px}.hero-art{width:72%;max-width:270px;justify-self:center;margin-top:8px}.daily-word{padding:21px}.daily-quote{font-size:21px}}
-
-.progress-track{height:9px;background:#e9e3d8;border-radius:20px;overflow:hidden;margin:16px 0 20px}.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7444,#d4b77c);border-radius:20px;transition:width .25s}.challenge-day{background:#f7f3e9;border:1px solid #e8dfce;border-radius:14px;padding:20px;margin:12px 0 18px;min-height:145px}.challenge-day p{color:#667267;font-size:14px}.card{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,52,43,.11)}
-:root{color-scheme:light}
-html[data-theme="dark"]{color-scheme:dark;--ink:#e8e7df;--green:#182b24;--green2:#385546;--cream:#171f1b;--paper:#222c26;--muted:#aab5ac;--line:#39483e;--rose:#d28b8b;--shadow:0 12px 35px rgba(0,0,0,.2)}
-html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
-html[data-theme="dark"] header{background:#15271f}
-html[data-theme="dark"] .card,html[data-theme="dark"] .panel{background:var(--paper);border-color:var(--line)}
-html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#18231d;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .daily-word,html[data-theme="dark"] .end-card{background:linear-gradient(110deg,#30382e,#26332b);border-color:#4b5947}
-html[data-theme="dark"] .daily-quote{color:#e8dfc9}
-html[data-theme="dark"] .daily-word p,html[data-theme="dark"] .card p{color:#b4beb5}
-html[data-theme="dark"] .notice{background:#393426;color:#e8dfc9;border-color:#b58d55}
-html[data-theme="dark"] .pill{background:#35463a;color:#e4eadf}
-html[data-theme="dark"] .calendar button{background:#26332b;color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .calendar button.marked{background:#3a5943;color:#e9f1e8}
-html[data-theme="dark"] .more-menu{background:var(--paper);border-color:var(--line)}
-html[data-theme="dark"] .more-menu button{color:var(--ink)}
-html[data-theme="dark"] .challenge-day{background:#2b352d;border-color:#465448}
-html[data-theme="dark"] .modal-box{background:var(--paper)}
-@media(prefers-color-scheme:dark){html[data-theme="auto"]{color-scheme:dark;--ink:#e8e7df;--green:#182b24;--cream:#171f1b;--paper:#222c26;--muted:#aab5ac;--line:#39483e;--shadow:0 12px 35px rgba(0,0,0,.2)}html[data-theme="auto"] body{background:var(--cream);color:var(--ink)}html[data-theme="auto"] header{background:#15271f}html[data-theme="auto"] .card,html[data-theme="auto"] .panel{background:var(--paper);border-color:var(--line)}html[data-theme="auto"] input,html[data-theme="auto"] textarea,html[data-theme="auto"] select{background:#18231d;color:var(--ink);border-color:var(--line)}html[data-theme="auto"] .daily-word,html[data-theme="auto"] .end-card{background:linear-gradient(110deg,#30382e,#26332b);border-color:#4b5947}html[data-theme="auto"] .daily-quote{color:#e8dfc9}html[data-theme="auto"] .daily-word p,html[data-theme="auto"] .card p{color:#b4beb5}html[data-theme="auto"] .notice{background:#393426;color:#e8dfc9}html[data-theme="auto"] .pill{background:#35463a;color:#e4eadf}html[data-theme="auto"] .calendar button{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme="auto"] .more-menu{background:var(--paper);border-color:var(--line)}html[data-theme="auto"] .more-menu button{color:var(--ink)}html[data-theme="auto"] .challenge-day{background:#2b352d;border-color:#465448}html[data-theme="auto"] .modal-box{background:var(--paper)}}
-.checkline{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:550}.checkline input{width:18px;height:18px;accent-color:var(--green)}#dailyCheckin .grid{margin:12px 0}
-.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#203b30;padding:12px 16px;border-radius:10px;font-weight:700;box-shadow:var(--shadow)}.skip-link:focus{top:12px}
-:focus-visible{outline:3px solid #d5ad66;outline-offset:3px}
-.breathing-panel{margin:22px 0;background:linear-gradient(145deg,var(--paper),#f1eadb);border-color:#e3d4b8}
-.breathing-stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px 8px;min-height:220px;justify-content:center}
-.breathing-orb{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e9d7ad,#b58d55 70%);color:#24352d;font:36px Georgia,serif;box-shadow:0 0 0 12px #b58d551c,0 12px 30px #24352d20;transition:transform 1s ease}
-.breathing-orb.inhale{transform:scale(1.16)}.breathing-orb.hold{transform:scale(1.16)}.breathing-orb.exhale{transform:scale(.88)}
-.breathing-instruction{font:22px Georgia,serif;margin:18px 0 2px;color:var(--ink)}
-.breathing-track{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0 18px}
-.breathing-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .3s linear}
-.breathing-controls{justify-content:center}
-html[data-theme="dark"] .breathing-panel{background:linear-gradient(145deg,#222c26,#30382e);border-color:#4b5947}
-@media(prefers-reduced-motion:reduce){.breathing-orb,.breathing-track span{transition:none}}
-button:disabled{opacity:.55;cursor:not-allowed}
-.modal.show .modal-box{animation:modal-enter .18s ease-out}.modal-box:focus{outline:none}@keyframes modal-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.modal.show .modal-box{animation:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+:root{color-scheme:light;--bg:#f4f1e8;--paper:#fffdf8;--ink:#26382f;--muted:#718076;--green:#29483b;--green2:#426653;--gold:#bd995d;--line:#e6dfd1;--red:#a64d46;--shadow:0 12px 32px #26382f12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--green);color:white;padding:15px max(20px,calc((100% - 1040px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #172a2020}.brand{font:22px Georgia,serif;letter-spacing:2px}.brand small{display:block;color:#ddcba9;font:10px system-ui;letter-spacing:2px}.header-note{font-size:12px;color:#e0e8e1}
+main{max-width:1040px;margin:26px auto;padding:0 18px 70px}.hero{background:radial-gradient(circle at 85% 50%,#64775a,#3c5d48 38%,#203b30 78%);color:white;border-radius:24px;padding:35px clamp(22px,5vw,48px);position:relative;overflow:hidden;box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#e4c995;font-weight:800}.hero h1{font:clamp(35px,6vw,58px)/1.08 Georgia,serif;max-width:620px;margin:12px 0}.hero p{max-width:600px;color:#e7eee8}.verse{font:italic 20px Georgia,serif;margin:20px 0 3px}.ref{font-size:12px;color:#e4c995}.hero:after{content:"✝";position:absolute;right:7%;top:-35px;font:190px Georgia;color:#ffffff12;pointer-events:none}
+.tabs{display:flex;gap:9px;margin:22px 0 18px}.tab{border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:11px 18px;border-radius:999px;font-weight:700}.tab[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}
+.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:17px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:var(--shadow)}h2{font:27px Georgia,serif;margin:0 0 5px}h3{font:21px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 12px}.monthbar strong{font:20px Georgia,serif;text-transform:capitalize}.iconbtn{border:1px solid var(--line);background:white;color:var(--green);width:38px;height:38px;border-radius:50%;font-size:20px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dow{text-align:center;color:var(--muted);font-size:12px;font-weight:800;padding:7px 0}.day{min-height:48px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-weight:650;position:relative}.day:disabled{opacity:.3;cursor:default}.day.marked{background:#f6e5e1;border-color:#d6a49d;color:#843d37}.day.marked:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--red);bottom:5px;left:calc(50% - 3px)}.day.today{outline:2px solid var(--gold);outline-offset:1px}.legend{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block}.btn{border:0;border-radius:999px;padding:11px 17px;background:var(--green);color:white;font-weight:750}.btn.gold{background:var(--gold);color:#26382f}.btn.soft{background:#edf1eb;color:var(--green)}.btn.danger{background:#f5e6e2;color:#843d37}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.stat{font:34px Georgia,serif;color:var(--green);margin:7px 0}.notice{background:#f2ecdf;border-left:4px solid var(--gold);border-radius:9px;padding:13px 15px;color:#66573e;font-size:13px;margin-top:15px}.help-list{display:grid;gap:11px;margin:18px 0}.help-step{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}.num{flex:0 0 29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e9eee7;color:var(--green);font-weight:800}.prayer{background:linear-gradient(120deg,#f1e8d5,#fffdf8);border:1px solid #e3d5bb;border-radius:15px;padding:19px;margin-top:17px}.prayer blockquote{font:italic 19px/1.5 Georgia,serif;margin:8px 0;color:#3d5545}.breath{border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-top:16px}.orb{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8d7a9,#b58d55 70%);margin:15px auto;transform:scale(.8);transition:transform 4s ease-in-out;box-shadow:0 8px 30px #bd995d35}.orb.in{transform:scale(1.08)}.breath-phase{font:22px Georgia,serif}.breath-time{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px;border-top:1px solid var(--line)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){header{padding:12px 16px}.header-note{display:none}main{margin:17px auto;padding:0 13px 40px}.layout{grid-template-columns:1fr}.hero{padding:28px 22px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}.day{min-height:43px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+html[data-theme=dark]{color-scheme:dark;--bg:#171f1b;--paper:#222c26;--ink:#e8e7df;--muted:#aab5ac;--green:#29483b;--line:#39483e;--shadow:0 12px 32px #0003}html[data-theme=dark] .iconbtn,html[data-theme=dark] .day,html[data-theme=dark] .help-step{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme=dark] .day.marked{background:#51322f;color:#f1d8d2}html[data-theme=dark] .prayer{background:#30382e;border-color:#4b5947}html[data-theme=dark] .prayer blockquote{color:#e8dfc9}html[data-theme=dark] .notice{background:#393426;color:#e8dfc9}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#mainContent">Saltar al contenido</a>
-<header>
-  <div class="brand">ESPERA EN DIOS<small>«VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN» · MT 26, 41</small></div>
-  <nav id="nav" aria-label="Navegación principal">
-    <button class="active" data-page="inicio">Inicio</button>
-    <button data-page="oracion">Oración</button>
-    <button data-page="comunidad">Comunidad</button>
-    <button data-page="progreso">Mi progreso</button>
-    <div class="more-wrap">
-      <button type="button" id="moreToggle" aria-expanded="false" aria-controls="moreMenu">Más ▾</button>
-      <div id="moreMenu" class="more-menu" hidden>
-        <button data-page="ayuda">Necesito ayuda</button>
-        <button data-page="formacion">Formación</button>
-        <button data-page="noche">Termina el día con Dios</button><button data-page="biblia">La Biblia</button><button data-page="rosario">Santo Rosario</button><button data-page="reto">Reto de 30 días</button><button data-page="historias">Historias de esperanza</button><button data-page="comunicados">Comunicados</button><button data-page="musica">Música</button><button data-page="ajustes">Apariencia y datos</button>
-      </div>
-    </div>
-  </nav>
-</header>
-<main id="mainContent" tabindex="-1">
-<section class="page active" id="inicio">
-  <div class="hero hero-home">
-    <div class="hero-copy">
-      <div class="eyebrow">ESPERA EN DIOS · UN PASO CADA DÍA</div>
-      <h1>Permanece en mí.</h1>
-      <p>Un lugar para detenerte, encontrarte con Dios y seguir caminando. No tienes que hacerlo todo hoy. Solo dar el siguiente paso.</p>
-      <div class="verse">«Velad y orad para no caer en la tentación».</div><div class="ref">MATEO 26, 41</div>
-      <div class="actions"><button class="btn gold" onclick="showPage('ayuda')">Necesito ayuda ahora</button><button class="btn light" onclick="showPage('oracion')">Quiero rezar</button></div>
-    </div>
-    <div class="hero-art" role="img" aria-label="Ilustración simbólica de un camino que conduce a una cruz bajo la luz del amanecer">
-      <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9b66f"/><stop offset="1" stop-color="#f2dfb6"/></linearGradient><linearGradient id="path" x2="0" y2="1"><stop stop-color="#d6b77e"/><stop offset="1" stop-color="#8f6947"/></linearGradient></defs>
-        <circle cx="210" cy="142" r="105" fill="url(#sky)" opacity=".95"/>
-        <path d="M0 245 Q90 190 170 235 Q255 185 420 235 V340 H0Z" fill="#6f805e"/>
-        <path d="M0 275 Q100 230 180 260 Q300 215 420 270 V340 H0Z" fill="#3c5a45"/>
-        <path d="M178 340 Q205 270 198 220 Q194 185 210 166 Q226 185 222 220 Q215 280 250 340Z" fill="url(#path)"/>
-        <path d="M110 245 Q150 190 210 166 Q270 190 310 245" fill="none" stroke="#f3e5c4" stroke-width="9" opacity=".8"/>
-        <path d="M130 250 Q160 205 210 185 Q260 205 290 250" fill="none" stroke="#d8c29a" stroke-width="3"/>
-        <path d="M210 78 V159 M190 103 H230" stroke="#fff9e9" stroke-width="9" stroke-linecap="round"/>
-        <path d="M210 78 V159 M190 103 H230" stroke="#8e563d" stroke-width="2" opacity=".65"/>
-        <path d="M40 265 Q90 215 145 250 M280 245 Q340 210 390 260" fill="none" stroke="#d1b16e" stroke-width="4" opacity=".8"/>
-        <g fill="#e7c982" opacity=".85"><circle cx="70" cy="90" r="3"/><circle cx="330" cy="70" r="4"/><circle cx="355" cy="130" r="2"/><circle cx="90" cy="150" r="2"/></g>
-      </svg>
-    </div>
-  </div>
-  <div class="daily-word">
-    <div class="daily-label">✦ LA PALABRA QUE TE ACOMPAÑA</div>
-    <div class="daily-quote">«No temas, porque yo estoy contigo; no te angusties, porque yo soy tu Dios».</div>
-    <div class="daily-ref">ISAÍAS 41, 10</div>
-    <p>Cuando sientas que no puedes más, recuerda que no caminas solo. Pide ayuda, respira y vuelve a confiar.</p>
-  </div>
-  <div class="section-head"><div><h2>Tu espacio de hoy</h2><p>Pequeños pasos, sin comparaciones ni condenas.</p></div><span class="pill" id="todayLabel"></span></div>
-  <div class="grid">
-    <article class="card"><div class="icon">🕊️</div><h3>Oración del día</h3><p>Detente, respira y pon este día en manos de Dios.</p><button class="btn outline" onclick="showPage('oracion')">Ir a oración</button></article>
-    <article class="card"><div class="icon">📖</div><h3>Formación</h3><p>Aprende sobre castidad, libertad, hábitos y dignidad personal.</p><button class="btn outline" onclick="showPage('formacion')">Explorar lecturas</button></article>
-    <article class="card"><div class="icon">🌱</div><h3>Mi progreso</h3><p>Revisa tus objetivos personales de forma privada.</p><button class="btn outline" onclick="showPage('progreso')">Ver mi calendario</button></article>
-  </div>
-  <article class="card end-card"><div class="icon">🌙</div><h3>Termina el día con Dios</h3><p>Un momento tranquilo para agradecer, poner el día en sus manos y descansar en su paz.</p><button class="btn outline" onclick="showPage('noche')">Cerrar el día en oración</button></article>
-  <div class="notice"><strong>Una idea para recordar:</strong> tu dignidad no depende de una racha ni de un registro. Si hoy ha sido difícil, puedes volver a empezar con paciencia y pedir apoyo.</div>
-</section>
-
-<section class="page" id="ayuda">
-  <div class="section-head"><div><span class="eyebrow">Pausa y elige</span><h2>Necesito ayuda ahora</h2><p>Un impulso puede ser intenso y aun así pasar. No tienes que actuar sobre él.</p></div></div>
-  <div class="hero"><h2>Detente un momento.</h2><p>Aléjate de la pantalla si puedes. Cambia de espacio, respira despacio y date unos minutos antes de tomar una decisión.</p><div class="verse">«Velad y orad para no caer en tentación».</div><div class="ref">Mateo 26, 41</div><div class="actions"><button class="btn gold" onclick="startPrayer()">Iniciar pausa guiada de 3 minutos</button><button class="btn light" onclick="showPage('oracion')">Quiero rezar</button></div></div>
-  <section class="panel breathing-panel" aria-labelledby="breathingTitle">
-    <div class="row"><div><span class="eyebrow">Un minuto para recuperar la calma</span><h3 id="breathingTitle">Respira y vuelve al presente</h3></div><span class="pill">60 segundos</span></div>
-    <p class="muted">Sigue un ritmo suave, sin forzar la respiración. Si te resulta incómodo, respira con normalidad y detén el ejercicio.</p>
-    <div class="breathing-stage" id="breathingStage">
-      <div class="breathing-orb" id="breathingOrb" aria-hidden="true"><span id="breathingCount">60</span></div>
-      <p class="breathing-instruction" id="breathingInstruction" aria-live="polite">Cuando estés preparado, pulsa comenzar.</p>
-      <p class="muted" id="breathingCycle">Cinco ciclos · Inhala 4 · Pausa 2 · Exhala 6</p>
-    </div>
-    <div class="breathing-track" role="progressbar" aria-label="Progreso de la pausa" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="breathingProgress"><span id="breathingProgressFill"></span></div>
-    <div class="row breathing-controls">
-      <button class="btn gold" id="breathingStart" type="button" onclick="breathingStart()">Comenzar</button>
-      <button class="btn outline" id="breathingPause" type="button" onclick="breathingPause()" disabled>Pausar</button>
-      <button class="btn outline" id="breathingReset" type="button" onclick="breathingReset()">Reiniciar</button>
-    </div>
-    <p class="muted" id="breathingStatus" role="status">No hay prisa. Puedes detenerte en cualquier momento.</p>
-  </section>
-  <div class="grid two">
-    <article class="card"><h3>1. Cambia el contexto</h3><p>Deja el dispositivo, sal de la habitación o ve a un lugar compartido y tranquilo.</p></article>
-    <article class="card"><h3>2. Pon nombre a lo que sientes</h3><p>¿Aburrimiento, estrés, soledad, cansancio? Reconocerlo puede ayudarte a elegir otra respuesta.</p></article>
-    <article class="card"><h3>3. Haz algo concreto</h3><p>Bebe agua, da un paseo, ordena algo o realiza una actividad breve que te conecte con el presente.</p></article>
-    <article class="card"><h3>4. Busca apoyo</h3><p>Habla con una persona adulta de confianza, un acompañante espiritual o un profesional si lo necesitas.</p></article>
-  </div>
-  <div class="notice">Esta herramienta ofrece apoyo espiritual y hábitos generales; no sustituye la ayuda psicológica o médica. Si sientes pérdida de control o sufrimiento persistente, pedir ayuda profesional es un acto de fortaleza.</div>
-</section>
-
-<section class="page" id="formacion">
- <div class="section-head"><div><span class="eyebrow">Aprender y crecer</span><h2>Formación</h2><p>Fe católica, libertad personal y hábitos saludables, explicados con respeto y sin vergüenza.</p></div></div>
- <div class="grid">
-  <article class="card"><div class="icon">🤍</div><h3>Castidad y pureza del corazón</h3><p>Una virtud que integra afectos, deseos y decisiones en el amor.</p><button class="btn outline" onclick="openReading('castidad')">Abrir tema</button></article>
-  <article class="card"><div class="icon">🌿</div><h3>Sexualidad según la Iglesia católica</h3><p>Dignidad de la persona, cuerpo, afectividad y vocación al amor.</p><button class="btn outline" onclick="openReading('sexualidad')">Abrir tema</button></article>
-  <article class="card"><div class="icon">🙏</div><h3>Oración y relación con Dios</h3><p>Aprender a rezar y cultivar una relación confiada con el Señor.</p><button class="btn outline" onclick="openReading('oracion')">Abrir tema</button></article>
-  <article class="card"><div class="icon">🌹</div><h3>Virgen María y los santos</h3><p>Ejemplos de fe, entrega, perseverancia y confianza en Dios.</p><button class="btn outline" onclick="openReading('maria')">Abrir tema</button></article>
-  <article class="card"><div class="icon">🛡️</div><h3>Lucha contra las tentaciones</h3><p>Discernimiento, libertad, decisiones concretas y búsqueda de apoyo.</p><button class="btn outline" onclick="openReading('tentaciones')">Abrir tema</button></article>
-  <article class="card"><div class="icon">🧠</div><h3>Psicología, hábitos y autocontrol</h3><p>Emociones, desencadenantes y herramientas para construir hábitos.</p><button class="btn outline" onclick="openReading('habitos')">Abrir tema</button></article>
- </div>
- <div class="panel" id="readingPanel"><h3>Una formación sin miedo ni vergüenza</h3><p class="muted">Selecciona un tema para leer una introducción. Los materiales completos se revisarán con fuentes fiables, diferenciando doctrina católica y conocimiento psicológico.</p></div>
-</section>
-
-<section class="page" id="oracion">
-  <div class="section-head"><div><span class="eyebrow">Mi momento con Dios</span><h2>Oración</h2><p>Oraciones escritas y momentos guiados para distintas circunstancias.</p></div></div>
-  <div class="grid">
-    <article class="card"><div class="icon">🛡️</div><h3>En un momento de tentación</h3><p>Una oración para pedir serenidad, libertad interior y fortaleza.</p><button class="btn outline" onclick="showPrayer('tentacion')">Abrir oración</button></article>
-    <article class="card"><div class="icon">🕯️</div><h3>Cuando necesito empezar de nuevo</h3><p>Una oración de confianza, misericordia y esperanza.</p><button class="btn outline" onclick="showPrayer('esperanza')">Abrir oración</button></article>
-    <article class="card"><div class="icon">🙏</div><h3>Oración guiada</h3><p>Un recorrido breve de silencio, Palabra, oración y compromiso.</p><button class="btn outline" onclick="startPrayer()">Comenzar</button></article>
-  </div>
-  <div class="section-head"><div><h2>Oraciones tradicionales</h2><p>Textos de oración para rezar con calma, también en comunidad.</p></div></div>
-  <div class="grid">
-   <article class="card"><h3>Padrenuestro</h3><p>La oración que Jesús enseñó a sus discípulos.</p><button class="btn outline" onclick="showTraditionalPrayer('padrenuestro')">Rezar</button></article>
-   <article class="card"><h3>Avemaría</h3><p>Oración de saludo y petición a María.</p><button class="btn outline" onclick="showTraditionalPrayer('avemaria')">Rezar</button></article>
-   <article class="card"><h3>Credo de los Apóstoles</h3><p>Una profesión de fe cristiana.</p><button class="btn outline" onclick="showTraditionalPrayer('credo')">Rezar</button></article>
-   <article class="card"><h3>Salve</h3><p>Una súplica confiada a la Virgen María.</p><button class="btn outline" onclick="showTraditionalPrayer('salve')">Rezar</button></article>
-   <article class="card"><h3>Acto de contrición</h3><p>Una oración para expresar arrepentimiento y deseo de conversión.</p><button class="btn outline" onclick="showTraditionalPrayer('contricion')">Rezar</button></article>
-  </div>
-  <div class="panel"><h3>Palabra para meditar</h3><p class="verse" style="color:var(--green)">«Mi gracia te basta, que mi fuerza se realiza en la debilidad».</p><p class="ref">2 Corintios 12, 9 · Traducción y puntuación pueden variar según la edición bíblica.</p></div>
-</section>
-
-<section class="page" id="progreso">
-  <div class="section-head"><div><span class="eyebrow">Mi camino personal</span><h2>Mi progreso</h2><p>Un registro privado de objetivos y hábitos. No es una medida de tu valor.</p></div></div>
-  <div class="notice"><strong>Privacidad en esta demo:</strong> las marcas se guardan únicamente en este navegador. No se envían a ningún servidor ni se comparten. Para usuarios menores no habilitamos registros de conductas sexuales. En una versión pública, cualquier función de seguimiento sensible requerirá un diseño legal y de protección específico.</div>
-  <div class="panel">
-    <div class="row"><button class="btn outline" onclick="changeMonth(-1)">← Anterior</button><h3 id="monthTitle" style="margin:0"></h3><button class="btn outline" onclick="changeMonth(1)">Siguiente →</button><span class="spacer"></span><span class="pill">Solo este dispositivo</span></div>
-    <p class="muted">Marca los días en los que has cumplido un objetivo saludable que tú elijas. Puedes desmarcarlos cuando quieras.</p>
-    <div class="calendar" id="calendar"></div>
-    <div class="row" style="margin-top:16px"><span class="pill" id="markedCount">0 días marcados</span><button class="btn outline" onclick="clearMarks()">Borrar mis marcas</button></div>
-  </div>
-  <div class="panel" id="dailyCheckin"><div class="row"><div><span class="eyebrow">Pequeños pasos de hoy</span><h3>Mi día con Dios</h3></div><span class="spacer"></span><span class="pill" id="dailyDate"></span></div><p class="muted">Registro personal y privado en este navegador. Puedes dejar cualquier apartado sin marcar.</p><div class="grid two"><div><label for="prayerMinutes">Tiempo de oración (minutos)</label><input id="prayerMinutes" type="number" min="0" max="1440" inputmode="numeric" placeholder="Ej.: 10"></div><div><label for="dailyMood">¿Cómo me encuentro?</label><select id="dailyMood"><option value="">Prefiero no indicarlo</option><option>En paz</option><option>Con ánimo</option><option>Agradecido</option><option>Cansado</option><option>Preocupado</option><option>Triste</option></select></div></div><div class="grid two"><label class="checkline"><input type="checkbox" id="dailyBible"> He dedicado un momento a la Biblia</label><label class="checkline"><input type="checkbox" id="dailyActivity"> He realizado una actividad espiritual</label><label class="checkline"><input type="checkbox" id="dailyGoal"> He avanzado en mi objetivo personal</label><label class="checkline"><input type="checkbox" id="dailyThanks"> He dedicado un momento a dar gracias</label></div><label for="dailyTomorrow">¿Qué pequeño paso quiero dar mañana? (opcional)</label><textarea id="dailyTomorrow" rows="2" placeholder="Una intención sencilla para mañana..."></textarea><div class="row"><button class="btn" onclick="saveDailyCheckin()">Guardar mi día</button><span class="muted" id="dailySaved" aria-live="polite"></span></div><div class="notice">Tu estado de ánimo y esta nota son privados en esta demostración. No se muestran en la comunidad.</div></div><div class="panel"><h3>Mi objetivo personal</h3><label for="goal">Un hábito positivo que quiero cultivar</label><input id="goal" placeholder="Ej.: dejar el móvil fuera del dormitorio"><button class="btn" style="margin-top:12px" onclick="saveGoal()">Guardar objetivo</button><p class="muted" id="goalSaved"></p></div>
-</section>
-
-
-
-<section class="page" id="noche">
-  <div class="section-head"><div><span class="eyebrow">Antes de descansar</span><h2>Termina el día con Dios</h2><p>Un momento voluntario y privado. No hay nada que demostrar.</p></div></div>
-  <div class="hero"><div class="eyebrow">Palabra para esta noche</div><h2>«En paz me acuesto y enseguida me duermo, porque tú solo, Señor, me haces vivir tranquilo».</h2><div class="ref">Salmo 4, 9</div></div>
-  <div class="panel"><h3>Una pequeña reflexión</h3><p>Antes de dormir, deja por un momento las prisas y las preocupaciones. No necesitas que el día haya sido perfecto para acercarte a Dios. Puedes agradecer lo bueno, reconocer lo que te ha costado y confiarle aquello que no sabes resolver.</p></div>
-  <div class="panel"><h3>Una oración para terminar</h3><p class="verse" style="color:var(--green)">Señor, gracias por acompañarme durante este día. Te entrego mis alegrías, mis preocupaciones y también aquello que no he sabido hacer bien. Enséñame a descansar en tu amor, a aprender sin desesperarme y a comenzar mañana con esperanza. Cuida a las personas que quiero y concede paz a quienes sufren. Amén.</p></div>
-  <div class="panel"><h3>Para pensar en silencio</h3><p>¿Qué pequeño motivo tengo hoy para dar gracias?</p><textarea id="nightReflection" placeholder="Si quieres, escribe una reflexión personal. Se queda en este dispositivo y puedes dejarlo en blanco." aria-label="Reflexión privada de la noche"></textarea><p class="muted">Esta reflexión no se envía ni se comparte. En este prototipo solo permanece en el almacenamiento local de este navegador.</p><div class="row"><button class="btn" onclick="saveNightReflection()">Guardar en este dispositivo</button><span class="muted" id="nightSaved" aria-live="polite"></span></div></div>
-</section>
-
-<section class="page" id="comunidad">
-  <div class="section-head"><div><span class="eyebrow">Caminamos juntos</span><h2>Comunidad</h2><p>Un espacio de ánimo, respeto y oración entre amigos.</p></div></div>
-  <div class="notice"><strong>Vista de demostración:</strong> las publicaciones de abajo son ejemplos. Todavía no hay cuentas, servidor, moderación real ni publicación entre usuarios. Antes de abrir esta zona a menores habrá que implementar controles de seguridad, moderación, denuncia y protección adecuados.</div>
-  <div class="panel"><h3>Mensajes de apoyo</h3>
-    <div class="post"><small>Mensaje de ejemplo · Comunidad</small><p>«No tienes que resolverlo todo hoy. Da el siguiente paso con paciencia y no tengas miedo de pedir ayuda».</p></div>
-    <div class="post"><small>Petición de oración · Comunidad</small><p>«Pidamos por quienes están pasando una semana difícil, para que encuentren paz, esperanza y personas que les acompañen».</p></div>
-    <div class="post"><small>Reflexión · Comunidad</small><p>«La constancia también consiste en volver a intentarlo después de un día complicado».</p></div>
-  </div>
-  <div class="panel"><h3>Compartir una reflexión (próximamente)</h3><p class="muted">La publicación real se habilitará cuando exista inicio de sesión, revisión de contenido y controles de privacidad. Los datos personales no se mostrarán en la comunidad.</p><button class="btn" disabled>Publicar reflexión</button></div>
-</section>
-
-<section class="page" id="biblia"><div class="section-head"><div><span class="eyebrow">Alimento para el camino</span><h2>La Biblia</h2><p>Acércate a la Palabra de Dios, sin prisas.</p></div></div><div class="daily-word"><div class="daily-label">PROPUESTA PARA HOY</div><div class="daily-quote">Salmo 27 · El Señor es luz y salvación</div><p>Lee el salmo completo en una edición bíblica autorizada. Quédate con una frase y pregúntate qué significa para tu día.</p></div><div class="grid two"><article class="card"><h3>Evangelios</h3><p>Mateo, Marcos, Lucas y Juan: la vida y las palabras de Jesús.</p><button class="btn outline" onclick="bibleShow('Evangelios','Comienza por Marcos 1. Observa cómo Jesús se acerca a las personas y las llama a caminar con Él.')">Explorar</button></article><article class="card"><h3>Salmos</h3><p>Oraciones de alabanza, confianza, súplica y agradecimiento.</p><button class="btn outline" onclick="bibleShow('Salmos','Puedes empezar por el Salmo 23, el 27 o el 51. Lee despacio y convierte tus propias palabras en oración.')">Explorar</button></article><article class="card"><h3>Cartas del Nuevo Testamento</h3><p>Consejos para vivir la fe, la caridad y la esperanza.</p><button class="btn outline" onclick="bibleShow('Cartas','Lee Romanos 8 o 1 Corintios 13 en una Biblia autorizada. Fíjate en cómo se habla del amor.')">Explorar</button></article><article class="card"><h3>Buscar por temas</h3><p>Referencias sobre esperanza, miedo, perdón, fortaleza y oración.</p><select id="bibleTopic"><option value="esperanza">Esperanza</option><option value="miedo">Miedo y confianza</option><option value="perdon">Perdón</option><option value="fortaleza">Fortaleza</option><option value="oracion">Oración</option></select><button class="btn outline" onclick="bibleSearch()">Buscar</button></article></div><div class="panel" id="bibleResult"><h3>Un comienzo sencillo</h3><p class="muted">Los textos completos se consultarán en una edición con derechos autorizados.</p></div></section>
-<section class="page" id="rosario"><div class="section-head"><div><span class="eyebrow">Con María, hacia Jesús</span><h2>Santo Rosario</h2><p>Una guía sencilla para rezar los misterios.</p></div></div><div class="hero"><h2>Contemplar la vida de Cristo.</h2><p>El Rosario es una oración meditativa. María nos acompaña a contemplar los momentos principales de la vida de Jesús.</p></div><div class="grid"><article class="card"><h3>Misterios gozosos</h3><p>Lunes y sábado · Anunciación, Visitación, Nacimiento, Presentación y Jesús perdido y hallado.</p><button class="btn outline" onclick="rosaryShow('gozosos')">Rezar</button></article><article class="card"><h3>Misterios luminosos</h3><p>Jueves · Bautismo, Caná, Reino, Transfiguración y Eucaristía.</p><button class="btn outline" onclick="rosaryShow('luminosos')">Rezar</button></article><article class="card"><h3>Misterios dolorosos</h3><p>Martes y viernes · Getsemaní, flagelación, coronación, camino de la cruz y crucifixión.</p><button class="btn outline" onclick="rosaryShow('dolorosos')">Rezar</button></article><article class="card"><h3>Misterios gloriosos</h3><p>Miércoles y domingo · Resurrección, Ascensión, Pentecostés, Asunción y Coronación.</p><button class="btn outline" onclick="rosaryShow('gloriosos')">Rezar</button></article></div><div class="panel" id="rosaryGuide"><h3>¿Cómo se reza?</h3><p>Comienza con la señal de la cruz, el Credo, un Padrenuestro y tres Avemarías. Después anuncia cada misterio, reza un Padrenuestro, diez Avemarías y un Gloria. Termina con la Salve.</p></div></section>
-<section class="page" id="reto"><div class="section-head"><div><span class="eyebrow">Un camino personal</span><h2>Reto de 30 días</h2><p>Un itinerario flexible para crecer poco a poco. No hay rachas ni castigos.</p></div></div><div class="hero"><h2>La fidelidad también es volver a empezar.</h2><p>Si un día no puedes realizar la actividad, continúa cuando estés preparado.</p><button class="btn gold" onclick="challengeStart()">Comenzar mi reto</button></div><div class="panel"><div class="row"><h3>Mi recorrido</h3><span class="spacer"></span><span class="pill" id="challengeCount">Día 1 de 30</span></div><div class="progress-track"><span id="challengeBar"></span></div><div id="challengeDay" class="challenge-day"></div><div class="row"><button class="btn outline" onclick="challengeMove(-1)">Anterior</button><span class="spacer"></span><button class="btn" onclick="challengeDoneToday()">Marcar actividad realizada</button><button class="btn outline" onclick="challengeMove(1)">Siguiente</button></div><p class="muted">Demostración local: se guarda solo en este navegador. La sincronización requerirá cuentas y servidor.</p></div></section>
-<section class="page" id="historias"><div class="section-head"><div><span class="eyebrow">Dios sigue actuando</span><h2>Historias de esperanza</h2><p>Reflexiones para recordar que nadie camina solo.</p></div></div><div class="notice"><strong>Contenido de muestra:</strong> estos textos son reflexiones editoriales, no testimonios atribuidos a personas reales.</div><div class="grid two"><article class="card"><h3>Volver a levantarse</h3><p>Un día difícil no tiene por qué definir toda tu historia. La esperanza invita a levantarse, pedir ayuda y dar un paso posible.</p></article><article class="card"><h3>Aprender a pedir ayuda</h3><p>Hablar con alguien prudente puede romper el aislamiento. No hace falta contar detalles íntimos para dejarse acompañar.</p></article><article class="card"><h3>Pequeños comienzos</h3><p>Los cambios profundos crecen a través de decisiones pequeñas, repetidas con paciencia.</p></article><article class="card"><h3>Una comunidad que escucha</h3><p>La amistad cristiana no consiste en juzgar ni comparar, sino en escuchar, rezar y ayudar.</p></article></div></section>
-<section class="page" id="comunicados"><div class="section-head"><div><span class="eyebrow">Información del grupo</span><h2>Comunicados</h2><p>Avisos importantes y novedades de Espera en Dios.</p></div></div><div class="notice">Vista previa. Solo el administrador podrá publicar cuando existan cuentas y panel de administración.</div><article class="card"><span class="pill">Bienvenida</span><h3>Comenzamos este camino juntos</h3><p>Este espacio nace para ayudarnos a crecer en la fe, acompañarnos con respeto y recordar que siempre podemos volver a Dios.</p><small class="muted">Comunicado de bienvenida · Ejemplo</small></article></section><section class="page" id="musica"><div class="section-head"><div><span class="eyebrow">Cantar y orar</span><h2>Música</h2><p>Cantos para acompañar la oración, la adoración, la alegría y la confianza en Dios.</p></div></div><div class="grid two"><article class="card"><div class="icon">🎶</div><h3>Hakuna Group Music</h3><p>Descubre sus canciones y sesiones desde sus canales y plataformas oficiales. La reproducción se realiza en su propia web, respetando sus derechos.</p><a class="btn outline" href="https://hakuna.org/hakuna-group-music/" target="_blank" rel="noopener noreferrer">Escuchar en Hakuna</a></article><article class="card"><div class="icon">🎼</div><h3>Cantos del Camino Neocatecumenal</h3><p>Consulta el cantoral «Resucitó» desde el recurso oficial del Camino Neocatecumenal. Las letras, audios y acordes pertenecen a sus titulares.</p><a class="btn outline" href="https://neocatechumenaleiter.org/noticias/disponible-la-app-del-libro-de-cantos-resucito/" target="_blank" rel="noopener noreferrer">Conocer Resucitó</a></article></div><div class="notice">No alojaremos ni copiaremos canciones, letras o grabaciones protegidas sin autorización. Si no existe un reproductor oficial que permita integrarse gratuitamente, se abrirá la fuente autorizada en su propia página.</div><div class="panel"><h3>Momentos para elegir música</h3><div class="grid"><div><strong>Oración</strong><p class="muted">Cantos tranquilos para recogerse.</p></div><div><strong>Adoración</strong><p class="muted">Música para acompañar el silencio ante el Señor.</p></div><div><strong>Agradecimiento</strong><p class="muted">Cantos de alabanza y alegría.</p></div><div><strong>Conversión y confianza</strong><p class="muted">Cantos para volver a Dios y perseverar.</p></div></div></div></section><section class="page" id="ajustes"><div class="section-head"><div><span class="eyebrow">Tu espacio, a tu manera</span><h2>Apariencia y datos</h2><p>Personaliza esta demostración y administra lo que se guarda en este navegador.</p></div></div><div class="grid two"><article class="card"><div class="icon">🌗</div><h3>Aspecto de la web</h3><p>Elige cómo quieres ver Espera en Dios en este dispositivo.</p><label for="themeChoice">Tema</label><select id="themeChoice" onchange="setTheme(this.value)"><option value="auto">Automático (según el dispositivo)</option><option value="light">Claro</option><option value="dark">Oscuro</option></select><p class="muted" id="themeStatus" aria-live="polite">La preferencia se guarda solo en este navegador.</p></article><article class="card"><div class="icon">📦</div><h3>Exportar mis datos locales</h3><p>Descarga una copia de las marcas, objetivos y reflexiones guardadas en esta demostración.</p><button class="btn outline" onclick="exportLocalData()">Descargar copia</button><p class="muted" id="exportStatus" aria-live="polite"></p></article></div><div class="notice"><strong>Importante:</strong> estos datos no están en una cuenta ni se sincronizan con otros dispositivos. La exportación se genera en tu navegador. No guardes aquí información íntima que no quieras conservar en el dispositivo.</div><div class="panel"><h3>Borrar los datos de esta demostración</h3><p class="muted">Puedes eliminar las marcas del calendario, objetivos, reflexión nocturna, preferencias y progreso del reto guardados por Espera en Dios en este navegador.</p><button class="btn danger" onclick="clearLocalData()">Borrar mis datos locales</button><p id="clearStatus" class="muted" aria-live="polite"></p></div><div class="panel"><h3>Qué falta para la comunidad privada</h3><p>El acceso por invitación, perfiles, sincronización entre dispositivos, publicaciones moderadas y notificaciones requieren un servidor seguro y controles de acceso. No se simulan aquí para no dar la impresión de que ya protegen información real.</p></div></section></main>
-<footer>ESPERA EN DIOS · Primera versión de demostración · Contenido espiritual y educativo, no sustituto de acompañamiento profesional.</footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody" tabindex="-1">
- <div class="modal-box"><div class="row"><span class="pill">Momento de oración</span><span class="spacer"></span><button class="btn outline" id="closePrayerModal" onclick="closeModal()">Cerrar</button></div><h2 id="modalTitle">Oración</h2><div id="modalBody" aria-live="polite" aria-atomic="true"></div><div class="steps" id="stepBars"></div><div class="row"><button class="btn outline" id="prevStep" onclick="stepPrayer(-1)">Anterior</button><span class="spacer"></span><button class="btn" id="nextStep" onclick="stepPrayer(1)">Siguiente</button></div></div>
+<header><div class="brand">ESPERA EN DIOS<small>VELAD Y ORAD · MT 26,41</small></div><div class="header-note">Un camino de esperanza, paso a paso</div></header>
+<main>
+<section class="hero" aria-labelledby="welcomeTitle"><div class="eyebrow">Un día a la vez</div><h1 id="welcomeTitle">No caminas solo.</h1><p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p><div class="verse">«Velad y orad para no caer en la tentación»</div><div class="ref">MATEO 26, 41</div></section>
+<div class="tabs" role="tablist" aria-label="Secciones principales"><button class="tab" id="tabCalendar" role="tab" aria-selected="true" aria-controls="calendarView">Mi calendario</button><button class="tab" id="tabHelp" role="tab" aria-selected="false" aria-controls="helpView">Necesito ayuda</button></div>
+<section class="view active" id="calendarView" role="tabpanel" aria-labelledby="tabCalendar">
+<div class="layout">
+<div class="card"><h2>Calendario personal</h2><p class="muted">Marca únicamente los días en los que has caído. Puedes cambiar una marca cuando quieras.</p>
+<div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Mes anterior">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="Mes siguiente">›</button></div>
+<div class="calendar" id="calendarGrid" aria-label="Calendario mensual"></div><div class="legend"><span class="dot"></span> Día marcado como caída</div>
+<div class="btnrow"><button class="btn soft" id="todayBtn">Ir a hoy</button><button class="btn danger" id="clearMonthBtn">Borrar marcas de este mes</button></div>
+<p class="muted" id="calendarStatus" role="status" aria-live="polite"></p></div>
+<aside class="card"><h3>Tu camino, sin juicios</h3><div class="stat" id="markedTotal">0</div><p class="muted">Días marcados en este dispositivo</p><div class="notice">Una marca no define quién eres. Este calendario no mide tu valor ni sustituye el acompañamiento de una persona de confianza.</div><h3 style="margin-top:20px">Un paso para hoy</h3><p class="muted">Si has tenido un día difícil, no te quedes atrapado en la culpa. Respira, pide ayuda si la necesitas y vuelve a empezar.</p><button class="btn" id="goHelp">Abrir ayuda</button></aside>
 </div>
+<div class="notice"><strong>Privacidad en esta primera versión:</strong> las marcas se guardan solo en este navegador. Todavía no se comparten con los demás miembros ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div>
+</section>
+<section class="view" id="helpView" role="tabpanel" aria-labelledby="tabHelp" hidden>
+<div class="layout">
+<div class="card"><h2>Detente. Respira. Elige.</h2><p class="muted">No tienes que resolverlo todo ahora. Concéntrate en el siguiente paso seguro y posible.</p>
+<div class="help-list">
+<div class="help-step"><span class="num">1</span><div><strong>Cambia de contexto</strong><div class="muted">Levántate, sal de la habitación o ve a un lugar compartido y tranquilo.</div></div></div>
+<div class="help-step"><span class="num">2</span><div><strong>Aparta lo que te está haciendo daño</strong><div class="muted">Deja el móvil, cierra la página o aplicación y aléjate un momento de aquello que alimenta la tentación.</div></div></div>
+<div class="help-step"><span class="num">3</span><div><strong>Haz algo concreto</strong><div class="muted">Camina unos minutos, bebe agua, ordena algo o habla con alguien de confianza.</div></div></div>
+<div class="help-step"><span class="num">4</span><div><strong>No te aísles</strong><div class="muted">Si lo necesitas, busca a una persona adulta de confianza o alguien que pueda acompañarte.</div></div></div>
+</div>
+<div class="breath"><h3>Respiración tranquila · 1 minuto</h3><p class="muted">Inhala suavemente, haz una pausa cómoda y exhala despacio. No fuerces el aire.</p><div class="orb" id="breathOrb" aria-hidden="true"></div><div class="breath-phase" id="breathPhase" aria-live="polite">Cuando quieras, comenzamos</div><div class="breath-time" id="breathTime">60 segundos</div><div class="btnrow" style="justify-content:center"><button class="btn" id="breathStart">Comenzar</button><button class="btn soft" id="breathPause" disabled>Pausar</button><button class="btn soft" id="breathReset">Reiniciar</button></div></div>
+</div>
+<aside class="card"><h3>Una oración breve</h3><div class="prayer"><div class="eyebrow">Para este momento</div><blockquote>Señor, dame serenidad para detenerme y libertad para elegir el bien. Ayúdame a dar ahora el siguiente paso bueno. Recuérdame que tu misericordia es más grande que mi debilidad. Amén.</blockquote></div><h3 style="margin-top:22px">La Palabra te acompaña</h3><div class="prayer"><blockquote>«Mi gracia te basta, que mi fuerza se realiza en la debilidad».</blockquote><span class="ref">2 CORINTIOS 12, 9</span></div><p class="muted" style="margin-top:18px">Si sientes que puedes hacerte daño o estás en peligro, busca ayuda inmediata de una persona adulta de confianza o de los servicios de emergencia de tu país.</p><button class="btn soft" id="backCalendar">Volver al calendario</button></aside>
+</div>
+<div class="notice"><strong>Sobre el apoyo del grupo:</strong> el aviso anónimo a los demás miembros todavía no está conectado. No enviaremos notificaciones falsas ni mostraremos que alguien ha pedido ayuda cuando no existe ese sistema.</div>
+</section>
+</main>
+<footer>ESPERA EN DIOS · «Velad y orad» (Mt 26, 41)<br>Primera versión básica · Tus marcas permanecen en este dispositivo.</footer>
 <script>
-let breathingTimer=null,breathingElapsed=0,breathingRunning=false;
-const breathingPhases=[{name:'Inhala suavemente',duration:4,kind:'inhale'},{name:'Haz una pausa cómoda',duration:2,kind:'hold'},{name:'Exhala despacio',duration:6,kind:'exhale'}];
-function breathingRender(){
- const remaining=Math.max(0,60-breathingElapsed),phaseTime=breathingElapsed%12;
- let phase=breathingPhases.find(p=>phaseTime<p.duration);
- if(!phase)phase=breathingPhases[2];
- const phaseElapsed=phaseTime-breathingPhases.slice(0,breathingPhases.indexOf(phase)).reduce((n,p)=>n+p.duration,0);
- const phaseRemaining=phase.duration-phaseElapsed;
- document.getElementById('breathingCount').textContent=String(remaining);
- document.getElementById('breathingInstruction').textContent=breathingElapsed>=60?'Has completado tu pausa. Sigue con calma.':breathingRunning?phase.name+' · '+phaseRemaining+' s':breathingElapsed===0?'Cuando estés preparado, pulsa comenzar.':'Pausa · '+phase.name;
- const orb=document.getElementById('breathingOrb');orb.classList.remove('inhale','hold','exhale');if(breathingRunning&&breathingElapsed<60)orb.classList.add(phase.kind);
- document.getElementById('breathingProgressFill').style.width=(breathingElapsed/60*100)+'%';
- document.getElementById('breathingProgress').setAttribute('aria-valuenow',String(breathingElapsed));
- document.getElementById('breathingStart').textContent=breathingElapsed>=60?'Completado':breathingElapsed>0?'Continuar':'Comenzar';
- document.getElementById('breathingStart').disabled=breathingRunning||breathingElapsed>=60;
- document.getElementById('breathingPause').disabled=!breathingRunning;
- document.getElementById('breathingStatus').textContent=breathingElapsed>=60?'Un minuto para detenerte y elegir tu siguiente paso.':breathingRunning?'Sigue el ritmo solo si te resulta cómodo.':breathingElapsed>0?'La pausa está detenida. Puedes continuar cuando quieras.':'Cinco ciclos · Inhala 4 · Pausa 2 · Exhala 6';
+(function(){
+const $=id=>document.getElementById(id);
+const storageKey='espera_mvp_falls_v1';
+let marks={};
+try{marks=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){marks={}}
+let shown=new Date();shown.setDate(1);
+const pad=n=>String(n).padStart(2,'0');
+const key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(marks))}catch(e){$('calendarStatus').textContent='No se han podido guardar los cambios en este navegador.'}}
+function render(){
+const y=shown.getFullYear(),m=shown.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
+$('monthLabel').textContent=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(shown);
+const grid=$('calendarGrid');grid.innerHTML='';
+['L','M','X','J','V','S','D'].forEach(x=>{const el=document.createElement('div');el.className='dow';el.textContent=x;grid.append(el)});
+for(let i=0;i<first;i++){const blank=document.createElement('div');blank.setAttribute('aria-hidden','true');grid.append(blank)}
+const now=new Date();
+for(let d=1;d<=total;d++){
+const k=key(y,m,d),b=document.createElement('button');b.type='button';b.className='day'+(marks[k]?' marked':'')+(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?' today':'');b.textContent=d;b.setAttribute('aria-pressed',String(!!marks[k]));b.setAttribute('aria-label',d+' de '+$('monthLabel').textContent+(marks[k]?', marcado como caída':', sin marcar'));b.addEventListener('click',()=>{if(marks[k])delete marks[k];else marks[k]=true;save();render();$('calendarStatus').textContent='Marca actualizada para el día '+d+'.'});grid.append(b);
 }
-function breathingTick(){if(breathingElapsed>=60){breathingElapsed=60;breathingPause();breathingRender();return}breathingElapsed++;breathingRender();if(breathingElapsed>=60){breathingPause();breathingRender()}}
-function breathingStart(){if(breathingRunning||breathingElapsed>=60)return;breathingRunning=true;breathingRender();breathingTimer=setInterval(breathingTick,1000)}
-function breathingPause(){if(breathingTimer!==null){clearInterval(breathingTimer);breathingTimer=null}breathingRunning=false;breathingRender()}
-function breathingReset(){breathingPause();breathingElapsed=0;breathingRender()}
-breathingRender();
-const pages=[...document.querySelectorAll('.page')];
-function showPage(id){if(id!=='ayuda'&&typeof breathingPause==='function'&&breathingRunning)breathingPause();pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.getElementById('mainContent').focus({preventScroll:true})}
-document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);document.getElementById('moreMenu').hidden=true;document.getElementById('moreToggle').setAttribute('aria-expanded','false')}));
-const moreToggle=document.getElementById('moreToggle');const moreMenu=document.getElementById('moreMenu');
-moreToggle.addEventListener('click',()=>{const open=moreMenu.hidden;moreMenu.hidden=!open;moreToggle.setAttribute('aria-expanded',String(open))});
-document.addEventListener('click',e=>{if(!e.target.closest('.more-wrap')){moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false')}});
-document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('es-ES',{dateStyle:'long'}).format(new Date());
-
-const readings={
-castidad:['Castidad y dignidad','En la tradición católica, la castidad no significa despreciar el cuerpo ni negar la sexualidad. Es una virtud que integra deseos, afectos y decisiones en el amor y el respeto a la dignidad propia y ajena. El Catecismo de la Iglesia Católica, especialmente los números 2337–2350, desarrolla esta enseñanza.'],
-sexualidad:['Sexualidad y dignidad humana','La enseñanza católica presenta la sexualidad como una dimensión de la persona, llamada a vivirse desde el amor, el respeto y la responsabilidad. Este tema se desarrollará con referencias al Catecismo y evitando simplificaciones o culpabilizar a nadie.'],
-oracion:['Oración y relación con Dios','La oración puede ser alabanza, petición, acción de gracias, intercesión o silencio. No consiste en encontrar siempre palabras perfectas, sino en presentarse ante Dios con sinceridad y aprender a escuchar su Palabra.'],
-maria:['María y los santos','La Iglesia propone a María y a los santos como compañeros y ejemplos de seguimiento de Cristo. La devoción auténtica conduce a Jesús y anima a vivir la fe en lo cotidiano.'],
-tentaciones:['Afrontar las tentaciones','Reconocer una situación difícil, detenerse, cambiar de contexto y buscar apoyo son pasos concretos que pueden ayudar. La vida espiritual no se basa en el miedo, sino en la libertad, la gracia y la perseverancia.'],
-habitos:['Comprender los hábitos','Los hábitos se relacionan con contextos, emociones y recompensas. Puede ayudar observar qué ocurre antes de una conducta: cansancio, estrés, soledad o aburrimiento. Cambiar el entorno, preparar alternativas y pedir apoyo son estrategias útiles. Si existe sufrimiento persistente, un profesional cualificado puede acompañarte.'],
-ayuda:['Pedir ayuda también es fortaleza','Puedes hablar con una persona adulta de confianza, un sacerdote prudente o un profesional de la psicología. No necesitas compartir detalles íntimos con un grupo para recibir apoyo.']
-};
-function openReading(k){let r=readings[k];document.getElementById('readingPanel').innerHTML='<h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="muted">Material introductorio. La versión definitiva incorporará fuentes y revisión especializada.</p>'}
-
-const traditionalPrayers={
-padrenuestro:['Padrenuestro','Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.'],
-avemaria:['Avemaría','Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.'],
-credo:['Credo de los Apóstoles','Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.'],
-salve:['Salve','Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María! Ruega por nosotros, Santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.'],
-contricion:['Acto de contrición','Señor mío, Jesucristo, Dios y hombre verdadero, Creador, Padre y Redentor mío; por ser tú quien eres, Bondad infinita, y porque te amo sobre todas las cosas, me pesa de todo corazón haberte ofendido. También me pesa porque puedes castigarme con las penas del infierno. Ayudado de tu divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.']
-};
-function showTraditionalPrayer(k){const p=traditionalPrayers[k];document.getElementById('modalTitle').textContent=p[0];document.getElementById('modalBody').innerHTML='<p style="font:19px/1.8 Georgia,serif;white-space:pre-line">'+p[1]+'</p><p class="muted">Puedes rezarla despacio, haciendo una pausa al final de cada frase.</p>';document.getElementById('stepBars').innerHTML='';document.getElementById('prevStep').style.display='none';document.getElementById('nextStep').textContent='Cerrar';document.getElementById('nextStep').onclick=closeModal;document.getElementById('modal').classList.add('show')}
-
-const prayers={
-tentacion:['En un momento de tentación','Señor, dame serenidad para detenerme y libertad para elegir el bien. Ayúdame a reconocer lo que necesito de verdad, a cuidar mi corazón y a tratarme con dignidad. Muéstrame el siguiente paso bueno y dame humildad para pedir ayuda si la necesito. Amén.'],
-esperanza:['Cuando necesito empezar de nuevo','Padre bueno, me acerco a Ti con confianza. Ayúdame a aprender de lo vivido sin quedarme atrapado en la culpa. Dame esperanza, paciencia y valentía para dar un nuevo paso. Que tu misericordia me enseñe a vivir con más amor y libertad. Amén.']
-};
-function showPrayer(k){document.getElementById('modalTitle').textContent=prayers[k][0];document.getElementById('modalBody').innerHTML='<p style="font:20px/1.7 Georgia">'+prayers[k][1]+'</p>';document.getElementById('stepBars').innerHTML='';document.getElementById('prevStep').style.display='none';document.getElementById('nextStep').textContent='Cerrar';document.getElementById('nextStep').onclick=closeModal;document.getElementById('modal').classList.add('show')}
-const prayerSteps=[
-['1. Haz silencio','Busca un lugar tranquilo. Deja el móvil a un lado si puedes. Respira con calma y date permiso para estar aquí, sin exigirte sentir algo especial.'],
-['2. Ponte en presencia de Dios','Recuerda que puedes acercarte a Dios con sinceridad. No necesitas esconder tus preocupaciones ni fingir que todo está bien.'],
-['3. Escucha la Palabra','«Mi gracia te basta, que mi fuerza se realiza en la debilidad» (2 Corintios 12, 9). Lee despacio y piensa qué palabra necesitas llevar contigo hoy.'],
-['4. Habla con Dios','Cuéntale con tus propias palabras qué estás viviendo, qué deseas cambiar y qué ayuda necesitas. Puedes permanecer en silencio si lo prefieres.'],
-['5. Elige un paso concreto','Piensa en una acción pequeña y posible para hoy: cambiar de entorno, descansar, salir a caminar o hablar con alguien de confianza. Termina con un Padre Nuestro, si lo deseas.']
-];let currentStep=0;let prayerReturnFocus=null;
-function startPrayer(){prayerReturnFocus=document.activeElement;currentStep=0;renderPrayerStep();document.getElementById('modal').classList.add('show');document.getElementById('closePrayerModal').focus()}
-function keepPrayerFocus(e){if(e.key==='Escape'){e.preventDefault();closeModal();return}if(e.key!=='Tab')return;const modal=document.getElementById('modal'),items=[...modal.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
-function renderPrayerStep(){let s=prayerSteps[currentStep];document.getElementById('modalTitle').textContent=s[0];document.getElementById('modalBody').innerHTML='<p style="font-size:18px">'+s[1]+'</p><p class="muted">Paso '+(currentStep+1)+' de '+prayerSteps.length+'</p>';document.getElementById('stepBars').innerHTML=prayerSteps.map((_,i)=>'<span class="'+(i<=currentStep?'done':'')+'"></span>').join('');document.getElementById('prevStep').style.display=currentStep===0?'none':'inline-block';document.getElementById('nextStep').textContent=currentStep===prayerSteps.length-1?'Terminar':'Siguiente';document.getElementById('nextStep').onclick=()=>stepPrayer(1)}
-function stepPrayer(d){currentStep+=d;if(currentStep>=prayerSteps.length){closeModal();return}if(currentStep<0)currentStep=0;renderPrayerStep()}
-function closeModal(){document.getElementById('modal').classList.remove('show');document.getElementById('nextStep').onclick=()=>stepPrayer(1);if(prayerReturnFocus&&typeof prayerReturnFocus.focus==='function')prayerReturnFocus.focus();prayerReturnFocus=null}
-document.getElementById('modal').addEventListener('keydown',keepPrayerFocus);
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-
-let viewDate=new Date();let marks=JSON.parse(localStorage.getItem('espera_en_dios_marks')||'{}');
-function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();document.getElementById('monthTitle').textContent=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(viewDate);let el=document.getElementById('calendar');el.innerHTML=['L','M','X','J','V','S','D'].map(x=>'<div class="dow">'+x+'</div>').join('');for(let i=0;i<first;i++)el.innerHTML+='<div></div>';for(let d=1;d<=total;d++){let key=`${y}-${m+1}-${d}`,today=new Date(),isToday=y===today.getFullYear()&&m===today.getMonth()&&d===today.getDate();el.innerHTML+=`<button class="${marks[key]?'marked':''} ${isToday?'today':''}" onclick="toggleMark('${key}')">${d}${marks[key]?' ✓':''}</button>`}document.getElementById('markedCount').textContent=Object.values(marks).filter(Boolean).length+' días marcados'}
-function toggleMark(k){marks[k]=!marks[k];if(!marks[k])delete marks[k];localStorage.setItem('espera_en_dios_marks',JSON.stringify(marks));renderCalendar()}
-function changeMonth(d){viewDate.setMonth(viewDate.getMonth()+d);renderCalendar()}
-function clearMarks(){if(confirm('¿Borrar todas las marcas guardadas en este navegador?')){marks={};localStorage.removeItem('espera_en_dios_marks');renderCalendar()}}
-renderCalendar();
-
-const dailyFields=['prayerMinutes','dailyMood','dailyBible','dailyActivity','dailyGoal','dailyThanks','dailyTomorrow'];
-function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function loadDailyCheckin(){const key=todayKey(),all=JSON.parse(localStorage.getItem('espera_daily_logs')||'{}'),v=all[key]||{};document.getElementById('dailyDate').textContent=new Intl.DateTimeFormat('es-ES',{dateStyle:'medium'}).format(new Date());document.getElementById('prayerMinutes').value=v.prayerMinutes??'';document.getElementById('dailyMood').value=v.mood||'';document.getElementById('dailyBible').checked=!!v.bible;document.getElementById('dailyActivity').checked=!!v.activity;document.getElementById('dailyGoal').checked=!!v.goal;document.getElementById('dailyThanks').checked=!!v.thanks;document.getElementById('dailyTomorrow').value=v.tomorrow||''}
-function saveDailyCheckin(){const minutes=Number(document.getElementById('prayerMinutes').value||0);if(!Number.isFinite(minutes)||minutes<0||minutes>1440){document.getElementById('dailySaved').textContent='Introduce un tiempo entre 0 y 1440 minutos.';return}const all=JSON.parse(localStorage.getItem('espera_daily_logs')||'{}');all[todayKey()]={prayerMinutes:minutes,mood:document.getElementById('dailyMood').value,bible:document.getElementById('dailyBible').checked,activity:document.getElementById('dailyActivity').checked,goal:document.getElementById('dailyGoal').checked,thanks:document.getElementById('dailyThanks').checked,tomorrow:document.getElementById('dailyTomorrow').value};localStorage.setItem('espera_daily_logs',JSON.stringify(all));document.getElementById('dailySaved').textContent='Guardado solo en este dispositivo.'}
-loadDailyCheckin();
-
-function saveGoal(){let v=document.getElementById('goal').value.trim();localStorage.setItem('espera_en_dios_goal',v);document.getElementById('goalSaved').textContent=v?'Objetivo guardado en este navegador.':'Escribe un objetivo antes de guardar.'}
-const nightField=document.getElementById('nightReflection');nightField.value=localStorage.getItem('espera_en_dios_night_reflection')||'';
-function saveNightReflection(){localStorage.setItem('espera_en_dios_night_reflection',nightField.value);document.getElementById('nightSaved').textContent='Guardado solo en este dispositivo.'}
-document.getElementById('goal').value=localStorage.getItem('espera_en_dios_goal')||'';
-
-const bibleRefs={esperanza:'Isaías 40, 28-31 · Romanos 15, 13 · Salmo 27',miedo:'Isaías 41, 10 · Salmo 23 · Marcos 4, 35-41',perdon:'Lucas 15, 11-32 · Salmo 51 · Colosenses 3, 12-13',fortaleza:'Filipenses 4, 13 · 2 Corintios 12, 9-10 · Efesios 6, 10-18',oracion:'Mateo 6, 5-13 · Lucas 11, 1-13 · 1 Tesalonicenses 5, 17-18'};
-function bibleShow(t,b){document.getElementById('bibleResult').innerHTML='<h3>'+t+'</h3><p>'+b+'</p>'}function bibleSearch(){let k=document.getElementById('bibleTopic').value;bibleShow('Referencias: '+k,bibleRefs[k]+'<p class="muted">Consulta estas referencias en una Biblia católica autorizada y lee el contexto completo.</p>')}
-const rosaryData={gozosos:['La Anunciación','La Visitación','El Nacimiento de Jesús','La Presentación en el templo','Jesús perdido y hallado'],luminosos:['El Bautismo de Jesús','Las bodas de Caná','El anuncio del Reino','La Transfiguración','La institución de la Eucaristía'],dolorosos:['La oración en Getsemaní','La flagelación','La coronación de espinas','Jesús carga con la cruz','La crucifixión y muerte'],gloriosos:['La Resurrección','La Ascensión','Pentecostés','La Asunción de María','La Coronación de María']};
-function rosaryShow(k){document.getElementById('rosaryGuide').innerHTML='<h3>Misterios '+k+'</h3><ol>'+rosaryData[k].map(x=>'<li>'+x+'</li>').join('')+'</ol><p>En cada decena: Padrenuestro, diez Avemarías y Gloria.</p>'}
-
-const challengeTasks=[["Comenzar con sinceridad","Dedica unos minutos a reconocer cómo llegas hoy. No necesitas escribir nada íntimo ni juzgarte.","Pedir luz y sinceridad.","Salmo 139, 1-6"],["Cinco minutos de silencio","Deja el móvil a un lado y permanece cinco minutos en silencio. Si te distraes, vuelve con calma.","Aprender a detenerme.","1 Reyes 19, 11-13"],["Dar gracias","Recuerda tres cosas concretas por las que puedes dar gracias hoy.","Cultivar la gratitud.","1 Tesalonicenses 5, 16-18"],["Cuidar el descanso","Piensa qué pequeño cambio puede ayudarte a descansar mejor esta noche.","Cuidar el cuerpo y el descanso.","Marcos 6, 30-32"],["Ordenar mi entorno","Prepara un espacio que favorezca una actividad buena: leer, estudiar, rezar o descansar.","Facilitar las buenas decisiones.","1 Corintios 14, 40"],["Buscar compañía sana","Comparte un rato con alguien que te haga bien o sal a un espacio común.","No aislarme.","Eclesiastés 4, 9-10"],["Revisar sin condenarme","Reconoce algo que hayas aprendido esta semana y elige un paso pequeño para mañana.","Perseverar con esperanza.","Filipenses 3, 13-14"],["Comenzar el día con Dios","Antes de mirar las notificaciones, dedica un minuto a ofrecer el día al Señor.","Poner a Dios en el centro.","Salmo 5, 4"],["Leer un pasaje despacio","Lee Marcos 4, 35-41 y observa qué hacen los discípulos cuando sienten miedo.","Confiar en medio de la dificultad.","Marcos 4, 35-41"],["Pedir lo que necesito","Formula una oración sencilla y concreta, sin intentar encontrar palabras perfectas.","Hablar con confianza.","Mateo 7, 7-11"],["Rezar por otra persona","Piensa en alguien que esté pasando un momento difícil y encomiéndalo a Dios.","Crecer en la intercesión.","Colosenses 1, 9"],["Hacer una pausa consciente","Cuando notes tensión o cansancio, detente, respira y decide qué necesitas realmente.","Responder en vez de reaccionar.","Salmo 46, 11"],["Un gesto de servicio","Haz una tarea sencilla para ayudar en casa o a alguien cercano.","Amar con obras concretas.","Gálatas 5, 13"],["Volver a la Palabra","Lee Lucas 15, 11-32 y fíjate en cómo recibe el padre a su hijo.","Confiar en la misericordia.","Lucas 15, 11-32"],["Agradecer el camino","Revisa estos días: ¿qué pequeño cambio te está haciendo bien?","Reconocer el crecimiento.","Salmo 116, 12"],["Cuidar lo que consumo","Revisa una costumbre digital y decide un límite realista que te ayude a vivir con más libertad.","Usar la tecnología con intención.","1 Corintios 6, 12"],["Elegir una alternativa","Piensa en una actividad breve y saludable para esos momentos en que sueles aburrirte.","Preparar opciones buenas.","Filipenses 4, 8"],["Mover el cuerpo","Da un paseo, estira o realiza una actividad física adecuada para ti.","Cuidar cuerpo y mente.","1 Corintios 6, 19-20"],["Aprender a decir basta","Identifica una situación que te roba tiempo o paz y piensa cómo poner un límite amable.","Practicar la libertad.","Mateo 5, 37"],["Pedir ayuda a tiempo","Piensa a quién podrías acudir si un día se te hace cuesta arriba. No tienes que esperar a estar al límite.","Construir una red de apoyo.","Gálatas 6, 2"],["Practicar la paciencia","Elige una tarea cotidiana y hazla sin prisas, prestando atención a lo que estás haciendo.","Crecer en paciencia.","Santiago 1, 19"],["Cuidar mis palabras","Evita hoy una crítica innecesaria y busca una ocasión para animar a alguien.","Construir relaciones buenas.","Efesios 4, 29"],["Reconocer mis límites","Acepta que no puedes con todo a la vez. Elige una prioridad y deja espacio para descansar.","Vivir con realismo y paz.","Mateo 11, 28-30"],["Mirar a Jesús","Lee Juan 15, 1-9 y elige una frase para repetir durante el día.","Permanecer unido a Cristo.","Juan 15, 1-9"],["Agradecer a alguien","Da las gracias expresamente a una persona por algo concreto que haya hecho.","Cultivar la gratitud compartida.","Colosenses 3, 15"],["Reconciliarme cuando sea posible","Si hay una pequeña tensión que puedas resolver con prudencia, da un paso hacia el diálogo.","Buscar la paz con respeto.","Romanos 12, 18"],["Renovar mi propósito","Vuelve a leer el propósito con el que comenzaste y ajústalo si hace falta.","Elegir un objetivo realista.","Hebreos 12, 1-2"],["Preparar una semana buena","Elige una práctica sencilla que quieras mantener: oración, descanso, lectura o servicio.","Consolidar hábitos saludables.","Proverbios 16, 3"],["Celebrar lo aprendido","Reconoce los pasos que has dado, incluso si han sido pequeños o irregulares.","Valorar el proceso sin compararme.","Salmo 126, 3"],["Seguir caminando","Escribe o piensa una frase de compromiso para continuar. Recuerda que siempre puedes volver a empezar.","Perseverar acompañado por Dios.","Filipenses 1, 6"]];
-let challengeDay=Math.max(1,Math.min(30,Number(localStorage.getItem('espera_challenge_day')||1))),challengeMarks=JSON.parse(localStorage.getItem('espera_challenge_done')||'{}');
-function challengeRender(){const phases=challengeDay<=7?'Conocerme y comenzar':challengeDay<=15?'Fortalecer mi oración':challengeDay<=23?'Crear hábitos saludables':'Perseverar con esperanza';const task=challengeTasks[challengeDay-1];document.getElementById('challengeCount').textContent='Día '+challengeDay+' de 30'+(challengeMarks[challengeDay]?' · Completado':'');document.getElementById('challengeBar').style.width=(Object.keys(challengeMarks).length/30*100)+'%';document.getElementById('challengeDay').innerHTML='<span class="pill">'+phases+'</span><h3 style="margin-top:12px">'+task[0]+'</h3><p>'+task[1]+'</p><p><strong>Propósito:</strong> '+task[2]+'</p><p class="muted">Lectura bíblica sugerida: '+task[3]+'. Consulta el pasaje en una Biblia autorizada.</p>';localStorage.setItem('espera_challenge_day',String(challengeDay))}
-function challengeStart(){showPage('reto');challengeRender()}function challengeMove(d){challengeDay=Math.max(1,Math.min(30,challengeDay+d));challengeRender()}function challengeDoneToday(){challengeMarks[challengeDay]=true;localStorage.setItem('espera_challenge_done',JSON.stringify(challengeMarks));if(challengeDay<30)challengeDay++;challengeRender()}
-function setTheme(value){document.documentElement.dataset.theme=value;localStorage.setItem('espera_theme',value);document.getElementById('themeStatus').textContent='Tema '+(value==='auto'?'automático':value==='dark'?'oscuro':'claro')+' guardado en este navegador.'}
-function exportLocalData(){const data={exportedAt:new Date().toISOString(),note:'Datos locales de demostración; no son una cuenta sincronizada.',items:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('espera_'))data.items[k]=localStorage.getItem(k)}const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='espera-en-dios-datos-locales.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);document.getElementById('exportStatus').textContent='Copia descargada. Guárdala en un lugar privado.'}
-function clearLocalData(){if(!confirm('Se borrarán los datos locales de Espera en Dios en este navegador. ¿Continuar?'))return;for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('espera_'))localStorage.removeItem(k)}document.getElementById('clearStatus').textContent='Datos locales borrados. La página se actualizará.';setTimeout(()=>location.reload(),500)}
-const savedTheme=localStorage.getItem('espera_theme')||'auto';document.documentElement.dataset.theme=savedTheme;document.getElementById('themeChoice').value=savedTheme;challengeRender();
-
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+$('markedTotal').textContent=Object.values(marks).filter(Boolean).length;
 }
+function monthMove(delta){shown.setMonth(shown.getMonth()+delta);render()}
+$('prevMonth').addEventListener('click',()=>monthMove(-1));$('nextMonth').addEventListener('click',()=>monthMove(1));
+$('todayBtn').addEventListener('click',()=>{shown=new Date();shown.setDate(1);render()});
+$('clearMonthBtn').addEventListener('click',()=>{const y=shown.getFullYear(),m=shown.getMonth();if(!confirm('¿Borrar todas las marcas de '+$('monthLabel').textContent+'?'))return;Object.keys(marks).forEach(k=>{const p=k.split('-').map(Number);if(p[0]===y&&p[1]===m+1)delete marks[k]});save();render();$('calendarStatus').textContent='Se han borrado las marcas de este mes.'});
+function show(which){const cal=which==='calendar';$('calendarView').hidden=!cal;$('helpView').hidden=cal;$('calendarView').classList.toggle('active',cal);$('helpView').classList.toggle('active',!cal);$('tabCalendar').setAttribute('aria-selected',String(cal));$('tabHelp').setAttribute('aria-selected',String(!cal));$('tabCalendar').tabIndex=cal?0:-1;$('tabHelp').tabIndex=cal?-1:0;stopBreath()}
+$('tabCalendar').addEventListener('click',()=>show('calendar'));$('tabHelp').addEventListener('click',()=>show('help'));$('goHelp').addEventListener('click',()=>show('help'));$('backCalendar').addEventListener('click',()=>show('calendar'));
+let timer=null,remaining=60,phase='ready',running=false;
+function breathUI(){ $('breathTime').textContent=remaining+' segundos';$('breathOrb').classList.toggle('in',phase==='in');$('breathPhase').textContent=phase==='in'?'Inhala suavemente':phase==='hold'?'Pausa cómoda':phase==='out'?'Exhala despacio':phase==='done'?'Has terminado. Sigue con calma.':phase==='paused'?'Pausa':'Cuando quieras, comenzamos';$('breathStart').disabled=running||phase==='done';$('breathPause').disabled=!running}
+function tick(){if(remaining<=0){phase='done';running=false;clearInterval(timer);timer=null;breathUI();return}const elapsed=60-remaining,cycle=elapsed%12;phase=cycle<4?'in':cycle<6?'hold':'out';remaining--;breathUI()}
+function stopBreath(){if(timer){clearInterval(timer);timer=null}running=false;phase='ready';remaining=60;breathUI()}
+$('breathStart').addEventListener('click',()=>{if(phase==='done')stopBreath();if(phase==='paused'){running=true;phase='in';timer=setInterval(tick,1000);breathUI();return}if(running)return;running=true;phase='in';timer=setInterval(tick,1000);breathUI()});
+$('breathPause').addEventListener('click',()=>{if(!running)return;clearInterval(timer);timer=null;running=false;phase='paused';breathUI()});
+$('breathReset').addEventListener('click',stopBreath);
+$('tabCalendar').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('tabHelp').focus();show('help')}});$('tabHelp').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('tabCalendar').focus();show('calendar')}});
+render();breathUI();
+})();
 </script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
