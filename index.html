@@ -130,7 +130,7 @@ $('breathPause').addEventListener('click',()=>{if(!running)return;clearInterval(
 $('breathReset').addEventListener('click',stopBreath);
 $('tabCalendar').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('tabHelp').focus();show('help')}});$('tabHelp').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('tabCalendar').focus();show('calendar')}});
 render();breathUI();
-window.ESPERA_APPLY_REMOTE_MARKS=(nextMarks,selectedId,ownId)=>{remoteMode=true;remoteSelectedId=selectedId;remoteOwnId=ownId;marks=nextMarks||{};$('calendarMemberWrap').hidden=false;$('storageNotice').innerHTML='<strong>Calendario compartido:</strong> todos los miembros activos pueden ver las fechas marcadas. Solo tú puedes modificar tus marcas. No se guardan motivos ni detalles.';$('footerStorageNote').textContent='Calendario sincronizado con tu cuenta privada.';$('markedTotal').parentElement.querySelector('.muted').textContent='Días marcados en el calendario seleccionado';render()};
+window.ESPERA_APPLY_REMOTE_MARKS=(nextMarks,selectedId,ownId)=>{remoteMode=true;remoteSelectedId=selectedId;remoteOwnId=ownId;marks=nextMarks||{};$('calendarMemberWrap').hidden=false;$('storageNotice').innerHTML='<strong>Calendario compartido:</strong> todos los miembros activos pueden ver las fechas marcadas. Marca solo si estás de acuerdo con compartirlas. Solo tú puedes modificar tus marcas; no se guardan motivos ni detalles.';$('footerStorageNote').textContent='Calendario sincronizado con tu cuenta privada.';$('markedTotal').parentElement.querySelector('.muted').textContent='Días marcados en el calendario seleccionado';render()};
 window.ESPERA_REMOTE_ERROR=(message)=>{$('calendarStatus').textContent=message};
 })();
 </script>
