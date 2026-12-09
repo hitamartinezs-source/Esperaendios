@@ -68,9 +68,15 @@ html[data-theme="dark"] .more-menu button{color:var(--ink)}
 html[data-theme="dark"] .challenge-day{background:#2b352d;border-color:#465448}
 html[data-theme="dark"] .modal-box{background:var(--paper)}
 @media(prefers-color-scheme:dark){html[data-theme="auto"]{color-scheme:dark;--ink:#e8e7df;--green:#182b24;--cream:#171f1b;--paper:#222c26;--muted:#aab5ac;--line:#39483e;--shadow:0 12px 35px rgba(0,0,0,.2)}html[data-theme="auto"] body{background:var(--cream);color:var(--ink)}html[data-theme="auto"] header{background:#15271f}html[data-theme="auto"] .card,html[data-theme="auto"] .panel{background:var(--paper);border-color:var(--line)}html[data-theme="auto"] input,html[data-theme="auto"] textarea,html[data-theme="auto"] select{background:#18231d;color:var(--ink);border-color:var(--line)}html[data-theme="auto"] .daily-word,html[data-theme="auto"] .end-card{background:linear-gradient(110deg,#30382e,#26332b);border-color:#4b5947}html[data-theme="auto"] .daily-quote{color:#e8dfc9}html[data-theme="auto"] .daily-word p,html[data-theme="auto"] .card p{color:#b4beb5}html[data-theme="auto"] .notice{background:#393426;color:#e8dfc9}html[data-theme="auto"] .pill{background:#35463a;color:#e4eadf}html[data-theme="auto"] .calendar button{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme="auto"] .more-menu{background:var(--paper);border-color:var(--line)}html[data-theme="auto"] .more-menu button{color:var(--ink)}html[data-theme="auto"] .challenge-day{background:#2b352d;border-color:#465448}html[data-theme="auto"] .modal-box{background:var(--paper)}}
-.checkline{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:550}.checkline input{width:18px;height:18px;accent-color:var(--green)}#dailyCheckin .grid{margin:12px 0}</style>
+.checkline{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:550}.checkline input{width:18px;height:18px;accent-color:var(--green)}#dailyCheckin .grid{margin:12px 0}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#203b30;padding:12px 16px;border-radius:10px;font-weight:700;box-shadow:var(--shadow)}.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #d5ad66;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Saltar al contenido</a>
 <header>
   <div class="brand">ESPERA EN DIOS<small>«VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN» · MT 26, 41</small></div>
   <nav id="nav" aria-label="Navegación principal">
@@ -88,7 +94,7 @@ html[data-theme="dark"] .modal-box{background:var(--paper)}
     </div>
   </nav>
 </header>
-<main>
+<main id="mainContent" tabindex="-1">
 <section class="page active" id="inicio">
   <div class="hero hero-home">
     <div class="hero-copy">
