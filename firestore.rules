@@ -28,7 +28,7 @@ service cloud.firestore {
           'memberId', 'role', 'active', 'createdAt', 'inviteId', 'deviceCodeId'
         ])
         && request.resource.data.memberId is string
-        && request.resource.data.role == 'member'
+        && request.resource.data.role in ['admin', 'member']
         && request.resource.data.active == true
         && request.resource.data.createdAt == request.time;
     }
@@ -46,7 +46,8 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId))
         && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.used == true
         && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.claimedByUid == request.auth.uid
-        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.memberId == request.resource.data.memberId;
+        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.memberId == request.resource.data.memberId
+        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.role == request.resource.data.role;
     }
 
     // Public, non-sensitive member card. Never put auth UIDs or recovery data here.
@@ -102,6 +103,7 @@ service cloud.firestore {
         && validAccessShape()
         && ((('inviteId' in request.resource.data)
           && !('deviceCodeId' in request.resource.data)
+          && request.resource.data.role == 'member'
           && claimedInvitation())
           || (('deviceCodeId' in request.resource.data)
           && !('inviteId' in request.resource.data)
@@ -156,8 +158,9 @@ service cloud.firestore {
 
       allow create: if ownsMember(request.resource.data.memberId)
         && codeId.matches('^[A-Za-z0-9_-]{32,64}$')
-        && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'used', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['memberId', 'role', 'expiresAt', 'used', 'createdAt'])
         && request.resource.data.memberId is string
+        && request.resource.data.role == get(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.role
         && request.resource.data.expiresAt is timestamp
         && request.resource.data.expiresAt > request.time
         && request.resource.data.expiresAt <= request.time + duration.value(30, 'm')
@@ -173,7 +176,8 @@ service cloud.firestore {
         && request.resource.data.usedAt == request.time
         && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
         && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == resource.data.memberId
-        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.deviceCodeId == codeId;
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.deviceCodeId == codeId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.role == resource.data.role;
 
       allow delete: if ownsMember(resource.data.memberId);
     }
