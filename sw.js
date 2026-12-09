@@ -1,10 +1,12 @@
 // Caché exclusiva del prototipo público estático.
 // No añadir rutas privadas ni respuestas de API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v2";
+const CACHE_NAME = "espera-en-dios-static-v3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./firebase-config.js",
+  "./firebase-app.js",
   "./icons/icon.svg"
 ];
 
