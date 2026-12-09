@@ -404,7 +404,12 @@ if (!firebaseConfigured) {
         if (marked) {
           const [year, month, date] = day.split("-").map(Number);
           const dayDate = new Date(year, month - 1, date);
-          await dbSdk.setDoc(ref, { day: dbSdk.Timestamp.fromDate(dayDate), marked: true });
+          await dbSdk.runTransaction(db, async transaction => {
+            const existing = await transaction.get(ref);
+            if (!existing.exists()) {
+              transaction.set(ref, { day: dbSdk.Timestamp.fromDate(dayDate), marked: true });
+            }
+          });
         } else {
           await dbSdk.deleteDoc(ref);
         }
