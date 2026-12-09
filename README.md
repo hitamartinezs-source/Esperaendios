@@ -2,70 +2,46 @@
 
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
-Proyecto web católico privado para un grupo inicial de diez miembros. Su propósito es ofrecer oración, formación, acompañamiento y herramientas para crecer en la fe, sin juicios ni comparaciones.
+Proyecto web católico para acompañarse en la fe, con una primera versión deliberadamente reducida a dos herramientas: calendario personal y ayuda inmediata.
 
 ## Estado actual
 
-**Fase 1 — prototipo visual ampliado; backend y publicación privada todavía pendientes.**
+**Primera versión básica en construcción.** El prototipo actual contiene:
 
-- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración (incluye Padrenuestro, Avemaría, Credo, Salve y acto de contrición), Mi progreso, Comunidad, Biblia, Santo Rosario, Reto de 30 días, Historias de esperanza, Comunicados, Música y Apariencia y datos.
-- La navegación se adapta a móvil con barra inferior y menú Más; al cambiar de sección actualiza el estado accesible de navegación y devuelve el foco al contenido principal.
-- La sección «Necesito ayuda» incorpora una pausa guiada de respiración de 60 segundos, con fases visuales, cuenta atrás, progreso y controles para comenzar, pausar y reiniciar. Se detiene al salir de la sección y no envía ni guarda datos.
-- La oración guiada abre un diálogo accesible: foco inicial en Cerrar, navegación por teclado contenida en la ventana, cierre con Escape y retorno del foco al control que la abrió.
-- La reflexión nocturna, los registros diarios (minutos de oración, lectura bíblica, actividad espiritual, objetivos, estado de ánimo y propósito para mañana), el calendario y el objetivo personal se guardan solo en el dispositivo; no se sincronizan ni se comparten.
-- El reto de 30 días tiene 30 actividades diferenciadas y registra el avance solo en el navegador.
-- Se puede elegir tema claro, oscuro o automático y exportar o borrar los datos locales de la demostración.
-- Se ha añadido una primera estructura PWA (`manifest.webmanifest`, `sw.js` e `icons/icon.svg`) para instalación y caché básica del prototipo cuando se sirva mediante HTTPS. El service worker limita la caché a recursos estáticos conocidos y no intercepta rutas API; sigue sin equivaler a sincronización ni a una aplicación privada.
-- Los datos de progreso y preferencias se guardan únicamente en el almacenamiento local del navegador.
-- La sección Comunidad contiene ejemplos ficticios. No hay cuentas, servidor, moderación ni publicaciones compartidas.
-- No existe todavía autenticación, invitaciones funcionales, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
-- Este repositorio contiene código de desarrollo y documentación; no debe confundirse con una web privada ya publicada.
+- **Calendario personal:** vista mensual, navegación entre meses y marcas de los días en los que el usuario indica que ha caído. Se puede desmarcar un día y borrar las marcas del mes.
+- **Ayuda inmediata:** pasos concretos para cambiar de contexto, apartarse del estímulo, hacer algo saludable y buscar compañía de confianza.
+- **Respiración guiada:** ejercicio de 60 segundos con controles para comenzar, pausar y reiniciar.
+- **Acompañamiento espiritual:** oración breve y cita bíblica.
+- Diseño adaptable a móvil y ordenador, controles accesibles y tema del sistema.
 
-## Requisitos que guían el desarrollo
+### Limitaciones que se muestran en la propia web
 
-1. **Coste total de 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni habilitar ampliaciones automáticas de pago.
-2. Comunidad inicialmente limitada a diez miembros mediante invitaciones individuales de un solo uso. Sin registro público ni correo obligatorio.
-3. Diseñar privacidad y seguridad desde el principio. El grupo incluye menores y adultos.
-4. No incluir mensajería privada ni chat grupal en la primera versión.
-5. Diarios, estado de ánimo y reflexiones íntimas privados. No recopilar datos sexuales identificables.
-6. Las publicaciones comunitarias requieren aprobación del administrador.
-7. El progreso compartido nunca debe convertirse en una clasificación. Un día sin registro no significa fracaso.
-8. No publicar pinturas protegidas sin permiso. Usar recursos con licencia adecuada o ilustraciones originales.
-9. La interfaz inicial será en castellano y adaptable a móvil, tablet y ordenador.
+- Las marcas se guardan únicamente en el almacenamiento local del navegador.
+- No hay todavía cuentas, invitaciones, sincronización entre dispositivos ni calendario compartido entre los diez miembros.
+- El botón de apoyo grupal anónimo todavía no está conectado; la web lo indica expresamente y no simula notificaciones.
+- No se ha desplegado como web privada. No publicar datos personales ni utilizar esta versión como sistema de registro compartido.
 
-## Documentación del proyecto
+## Prioridades inmediatas
 
-- [Decisiones técnicas](docs/DECISIONES_TECNICAS.md)
-- [Alternativas de infraestructura gratuita](docs/ALTERNATIVAS_INFRAESTRUCTURA_GRATUITA.md)
-- [Modelo de datos y permisos](docs/MODELO_DATOS_Y_PERMISOS.md)
-- [Diseño de autenticación, invitaciones y recuperación sin correo](docs/AUTENTICACION_E_INVITACIONES.md)
-- [Pruebas de aceptación de seguridad y privacidad](docs/PRUEBAS_ACEPTACION_SEGURIDAD.md)
+1. Confirmar una infraestructura gratuita de verdad, sin tarjeta, sin facturación automática y sin posibilidad de cargos.
+2. Implementar acceso privado por invitación individual, sin correo obligatorio.
+3. Implementar almacenamiento compartido y autorización por miembro; cada usuario solo podrá modificar sus propias marcas.
+4. Implementar el aviso de apoyo anónimo y temporal, sin conservar un historial identificable.
+5. Probar seguridad, privacidad y funcionamiento en móvil antes de invitar a nadie.
 
-## Hoja de ruta
+## Condiciones no negociables
 
-- [x] Incorporar el prototipo inicial y una estructura PWA con caché estática básica.
-- [x] Añadir navegación móvil y una primera experiencia privada para terminar el día con Dios.
-- [x] Documentar el modelo lógico de datos y la matriz de permisos.
-- [x] Diseñar el flujo de autenticación sin correo, invitaciones de un solo uso y recuperación administrada.
-- [x] Crear una lista de pruebas de aceptación para seguridad, privacidad y coste.
-- [x] Ampliar el prototipo con las secciones de Biblia, Rosario, reto, historias, comunicados y música.
-- [x] Añadir ajustes de apariencia, exportación y borrado de datos locales.
-- [x] Añadir registro diario privado y 30 actividades diferenciadas para el reto.
-- [x] Incorporar oraciones tradicionales católicas en la interfaz de oración.
-- [ ] Revisar y consolidar el prototipo visual con la identidad artística acordada.
-- [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y sin facturación automática.
-- [ ] Validar el alta del proveedor y sus límites antes de activar cualquier servicio.
-- [ ] Implementar perfiles, roles y control de invitaciones.
-- [ ] Implementar almacenamiento y sincronización con reglas de acceso verificables.
-- [ ] Añadir contenido diario, Biblia, oración, Rosario, formación y reto de 30 días.
-- [ ] Añadir comunidad con aprobación previa, denuncias y controles adecuados para menores.
-- [ ] Añadir progreso compartido limitado y datos personales privados.
-- [ ] Crear panel de administración, copias de seguridad y registro de cambios.
-- [ ] Ejecutar las pruebas de seguridad, privacidad y accesibilidad antes de invitar al grupo.
-- [ ] Publicar solo cuando exista una solución de acceso privado real. No activar GitHub Pages como sitio público para datos o funciones privadas.
+- **Coste total: 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni activar facturación.
+- Comunidad inicial de diez miembros, incluidos menores y adultos.
+- No recopilar detalles íntimos ni explicaciones sobre las caídas.
+- No crear clasificaciones ni comparaciones entre miembros.
+- Un día sin marca no debe interpretarse automáticamente como un día sin caída.
+- No habilitar el acceso público a los datos del grupo.
 
-## Desarrollo
+## Estructura
 
-Por ahora basta con abrir `index.html` en un navegador. No se necesita instalar dependencias.
+- `index.html`: interfaz de la primera versión.
+- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA básico.
+- `docs/`: decisiones técnicas, modelo de permisos y especificaciones de seguridad de las fases posteriores.
 
-Toda funcionalidad marcada como futura debe seguir identificándose como no implementada hasta que esté construida y probada.
+Para probar el prototipo local, abre `index.html` en un navegador. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
