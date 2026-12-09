@@ -47,6 +47,7 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 
 ## Documentación y pruebas
 
+- Ejecutar `npm run check` para comprobar sintaxis y estructura básica (sin instalar dependencias).
 - [Configuración de Firebase Spark y despliegue sin coste](docs/CONFIGURACION_FIREBASE_MVP.md)
 - [Pruebas de aceptación del MVP](docs/PRUEBAS_MVP.md)
 - [Modelo de datos y permisos](docs/MODELO_DATOS_Y_PERMISOS.md)
