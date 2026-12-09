@@ -51,13 +51,13 @@ if (!firebaseConfigured) {
       document.body.classList.remove("auth-required");
     }
 
-    function stopCalendarSync() {
+    function stopCalendarSync(keepOwnAccess = false) {
       if (membersUnsub) membersUnsub();
       membersUnsub = null;
       if (accessUnsub) accessUnsub();
       accessUnsub = null;
-      if (ownAccessUnsub) ownAccessUnsub();
-      ownAccessUnsub = null;
+      if (!keepOwnAccess && ownAccessUnsub) ownAccessUnsub();
+      if (!keepOwnAccess) ownAccessUnsub = null;
       accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
       calendarUnsubs.clear();
@@ -176,9 +176,12 @@ if (!firebaseConfigured) {
       if (ownAccessUnsub) ownAccessUnsub();
       ownAccessUnsub = dbSdk.onSnapshot(dbSdk.doc(db, "memberAccess", userId), snapshot => {
         if (!snapshot.exists() || snapshot.data().active !== true) {
-          stopCalendarSync();
-          authSdk.signOut(auth).catch(() => {});
+          stopCalendarSync(true);
           showGate("El acceso de este dispositivo ha sido revocado. Contacta con el administrador.");
+          return;
+        }
+        if (document.body.classList.contains("auth-required") && ownMemberId) {
+          loadAccount(auth.currentUser).catch(() => showGate("No se ha podido restaurar el acceso. Comprueba la conexión."));
           return;
         }
         const updatedRole = snapshot.data().role;
@@ -205,10 +208,11 @@ if (!firebaseConfigured) {
         return;
       }
       if (accessSnap.data().active !== true) {
-        stopCalendarSync();
-        ownMemberId = null;
-        await authSdk.signOut(auth);
-        showGate("El acceso de este dispositivo ha sido revocado. Solicita una nueva invitación o vinculación.");
+        const revokedAccess = accessSnap.data();
+        ownMemberId = revokedAccess.memberId;
+        currentRole = revokedAccess.role;
+        showGate("El acceso de este dispositivo está revocado. Contacta con el administrador para reactivarlo.");
+        watchOwnAccess(user.uid);
         return;
       }
       const access = accessSnap.data();
