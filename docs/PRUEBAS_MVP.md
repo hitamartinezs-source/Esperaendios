@@ -76,6 +76,8 @@ Estas pruebas deben ejecutarse con Firebase Emulator Suite. La existencia de `fi
 - [ ] La pantalla de acceso solo solicita nombre visible y código; no solicita correo ni contraseña.
 - [ ] Un código de invitación válido crea un perfil y una sesión anónima.
 - [ ] Una invitación ya utilizada, caducada o inventada no permite entrar.
+- [ ] El aviso explica que todos los miembros activos pueden ver las fechas marcadas y que compartirlas es voluntario.
+- [ ] Antes de cargar datos reales, cada miembro ha entendido y aceptado esa visibilidad; nadie recibe presión para marcar.
 - [ ] El selector muestra los calendarios de los miembros activos.
 - [ ] Al consultar el calendario de otra persona, los controles de edición quedan desactivados.
 - [ ] Al consultar el calendario propio, marcar o desmarcar una fecha se guarda en Firestore y se refleja en los demás dispositivos autorizados.
