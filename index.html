@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#263b32">
-<meta name="description" content="Espera en Dios: un espacio privado de oración, formación y acompañamiento para caminar juntos en la fe.">
+<meta name="description" content="Espera en Dios: un espacio de oración, formación y acompañamiento para caminar juntos en la fe.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
 <title>Espera en Dios | Velad y orad</title>
 <style>
 :root{--ink:#24352d;--green:#29483b;--green2:#426653;--gold:#b58d55;--cream:#f6f3eb;--paper:#fffefa;--muted:#758078;--line:#e7e2d7;--rose:#a95f5f;--shadow:0 12px 35px rgba(37,52,43,.08)}
@@ -165,5 +168,10 @@ function clearMarks(){if(confirm('¿Borrar todas las marcas guardadas en este na
 renderCalendar();
 function saveGoal(){let v=document.getElementById('goal').value.trim();localStorage.setItem('espera_en_dios_goal',v);document.getElementById('goalSaved').textContent=v?'Objetivo guardado en este navegador.':'Escribe un objetivo antes de guardar.'}
 document.getElementById('goal').value=localStorage.getItem('espera_en_dios_goal')||'';
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 </script>
 </body></html>
