@@ -42,7 +42,7 @@ La integración no está comprobada contra un proyecto real. No hay todavía dat
    - `REEMPLAZAR_PROJECT_ID`
    - `REEMPLAZAR_APP_ID`
 
-La configuración web (apiKey, authDomain, projectId y appId) identifica el proyecto y es pública por diseño. **No** copiar claves privadas, archivos de cuenta de servicio ni credenciales de administrador al repositorio.
+La configuración web (apiKey, authDomain, projectId y appId) identifica el proyecto y es pública por diseño. **No** copiar claves privadas, archivos de cuenta de servicio ni credenciales de administrador al repositorio. Antes de la primera publicación, dejar esta configuración ya rellenada. Si se cambia después de haber abierto la web en un dispositivo, incrementar también la versión de caché en `sw.js` para que no se reutilice una configuración antigua.
 
 5. En Authentication → Sign-in method, habilitar **Anonymous**.
 6. Crear Cloud Firestore en modo de producción. Elegir con cuidado la ubicación europea disponible más adecuada, ya que la ubicación de la base de datos no se puede cambiar después.
