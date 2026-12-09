@@ -41,6 +41,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 .more-wrap{position:relative}.more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);z-index:20}.more-menu[hidden]{display:none}.more-menu button{display:block;width:100%;text-align:left;color:var(--ink);border-radius:9px;padding:10px 12px}.more-menu button:hover{background:#edf1eb;color:var(--green)}
 .end-card{background:linear-gradient(120deg,#f1e8d5,#fffefa);border:1px solid #e1d3b8}
 @media(max-width:760px){body{padding-bottom:76px}header{position:sticky;top:0;padding:12px 16px}header .brand{font-size:20px}header .brand small{font-size:9px}#nav{position:fixed;left:0;right:0;bottom:0;top:auto;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #172a2014;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:30}#nav>button,#nav .more-wrap>button{color:var(--muted);font-size:11px;padding:10px 2px;border-radius:10px;width:100%}#nav>button.active{background:#edf1eb;color:var(--green)}#nav .more-wrap{display:block}#nav .more-menu{position:absolute;bottom:calc(100% + 10px);top:auto;right:5px;min-width:210px}.more-menu button{font-size:13px!important;text-align:left!important;padding:10px 12px!important}.end-card{margin-top:14px}}
+
+/* Nueva dirección visual: portada editorial e iconografía original */
+.hero-home{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:12px;min-height:390px;padding:42px 44px;background:radial-gradient(circle at 78% 45%,#6e7958 0,#3f604b 32%,#203b30 72%)}
+.hero-home:after{content:none}.hero-copy{position:relative;z-index:1}.hero-home h1{font-size:clamp(42px,6vw,66px);letter-spacing:-1.5px}.hero-home .verse{font-size:22px}.hero-art{max-width:390px;justify-self:end;width:100%;filter:drop-shadow(0 18px 22px #172a2030)}.hero-art svg{display:block;width:100%;height:auto}
+.daily-word{margin-top:18px;padding:25px 30px;background:linear-gradient(110deg,#f0e5cf,#fbf8f0);border:1px solid #e3d4b8;border-radius:18px;box-shadow:var(--shadow)}.daily-label{font-size:10px;letter-spacing:2px;font-weight:800;color:#98713f}.daily-quote{font:italic 24px/1.35 Georgia,serif;color:#304638;margin:10px 0}.daily-ref{font-size:11px;letter-spacing:1.5px;color:#98713f;font-weight:800}.daily-word p{max-width:760px;color:#657166;font-size:14px;margin-top:12px}
+#inicio .section-head{margin-top:28px}
+@media(max-width:760px){.hero-home{grid-template-columns:1fr;padding:28px 22px;gap:0}.hero-home h1{font-size:44px}.hero-art{width:72%;max-width:270px;justify-self:center;margin-top:8px}.daily-word{padding:21px}.daily-quote{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -63,12 +71,35 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 </header>
 <main>
 <section class="page active" id="inicio">
-  <div class="hero">
-    <div class="eyebrow">Un paso cada día</div>
-    <h1>Un camino hacia la libertad.</h1>
-    <p>Un espacio de fe, formación y apoyo para crecer en la virtud, cuidar tus hábitos y acercarte cada día más a Dios.</p>
-    <div class="verse">«Bienaventurados los limpios de corazón, porque ellos verán a Dios».</div><div class="ref">Mateo 5, 8</div>
-    <div class="actions"><button class="btn gold" onclick="showPage('ayuda')">Necesito ayuda ahora</button><button class="btn light" onclick="showPage('oracion')">Dedicar un momento a Dios</button></div>
+  <div class="hero hero-home">
+    <div class="hero-copy">
+      <div class="eyebrow">ESPERA EN DIOS · UN PASO CADA DÍA</div>
+      <h1>Permanece en mí.</h1>
+      <p>Un lugar para detenerte, encontrarte con Dios y seguir caminando. No tienes que hacerlo todo hoy. Solo dar el siguiente paso.</p>
+      <div class="verse">«Velad y orad para no caer en la tentación».</div><div class="ref">MATEO 26, 41</div>
+      <div class="actions"><button class="btn gold" onclick="showPage('ayuda')">Necesito ayuda ahora</button><button class="btn light" onclick="showPage('oracion')">Quiero rezar</button></div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Ilustración simbólica de un camino que conduce a una cruz bajo la luz del amanecer">
+      <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9b66f"/><stop offset="1" stop-color="#f2dfb6"/></linearGradient><linearGradient id="path" x2="0" y2="1"><stop stop-color="#d6b77e"/><stop offset="1" stop-color="#8f6947"/></linearGradient></defs>
+        <circle cx="210" cy="142" r="105" fill="url(#sky)" opacity=".95"/>
+        <path d="M0 245 Q90 190 170 235 Q255 185 420 235 V340 H0Z" fill="#6f805e"/>
+        <path d="M0 275 Q100 230 180 260 Q300 215 420 270 V340 H0Z" fill="#3c5a45"/>
+        <path d="M178 340 Q205 270 198 220 Q194 185 210 166 Q226 185 222 220 Q215 280 250 340Z" fill="url(#path)"/>
+        <path d="M110 245 Q150 190 210 166 Q270 190 310 245" fill="none" stroke="#f3e5c4" stroke-width="9" opacity=".8"/>
+        <path d="M130 250 Q160 205 210 185 Q260 205 290 250" fill="none" stroke="#d8c29a" stroke-width="3"/>
+        <path d="M210 78 V159 M190 103 H230" stroke="#fff9e9" stroke-width="9" stroke-linecap="round"/>
+        <path d="M210 78 V159 M190 103 H230" stroke="#8e563d" stroke-width="2" opacity=".65"/>
+        <path d="M40 265 Q90 215 145 250 M280 245 Q340 210 390 260" fill="none" stroke="#d1b16e" stroke-width="4" opacity=".8"/>
+        <g fill="#e7c982" opacity=".85"><circle cx="70" cy="90" r="3"/><circle cx="330" cy="70" r="4"/><circle cx="355" cy="130" r="2"/><circle cx="90" cy="150" r="2"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="daily-word">
+    <div class="daily-label">✦ LA PALABRA QUE TE ACOMPAÑA</div>
+    <div class="daily-quote">«No temas, porque yo estoy contigo; no te angusties, porque yo soy tu Dios».</div>
+    <div class="daily-ref">ISAÍAS 41, 10</div>
+    <p>Cuando sientas que no puedes más, recuerda que no caminas solo. Pide ayuda, respira y vuelve a confiar.</p>
   </div>
   <div class="section-head"><div><h2>Tu espacio de hoy</h2><p>Pequeños pasos, sin comparaciones ni condenas.</p></div><span class="pill" id="todayLabel"></span></div>
   <div class="grid">
