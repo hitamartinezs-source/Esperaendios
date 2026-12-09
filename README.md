@@ -8,7 +8,7 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 
 **Fase 1 — prototipo visual ampliado; backend y publicación privada todavía pendientes.**
 
-- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso, Comunidad, Biblia, Santo Rosario, Reto de 30 días, Historias de esperanza, Comunicados, Música y Apariencia y datos.
+- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración (incluye Padrenuestro, Avemaría, Credo, Salve y acto de contrición), Mi progreso, Comunidad, Biblia, Santo Rosario, Reto de 30 días, Historias de esperanza, Comunicados, Música y Apariencia y datos.
 - La navegación se adapta a móvil con barra inferior y menú Más.
 - La reflexión nocturna, los registros diarios (minutos de oración, lectura bíblica, actividad espiritual, objetivos, estado de ánimo y propósito para mañana), el calendario y el objetivo personal se guardan solo en el dispositivo; no se sincronizan ni se comparten.
 - El reto de 30 días tiene 30 actividades diferenciadas y registra el avance solo en el navegador.
@@ -49,6 +49,7 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 - [x] Ampliar el prototipo con las secciones de Biblia, Rosario, reto, historias, comunicados y música.
 - [x] Añadir ajustes de apariencia, exportación y borrado de datos locales.
 - [x] Añadir registro diario privado y 30 actividades diferenciadas para el reto.
+- [x] Incorporar oraciones tradicionales católicas en la interfaz de oración.
 - [ ] Revisar y consolidar el prototipo visual con la identidad artística acordada.
 - [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y sin facturación automática.
 - [ ] Validar el alta del proveedor y sus límites antes de activar cualquier servicio.
