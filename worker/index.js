@@ -181,6 +181,7 @@ export default {
       return json({ ok: true }, 200, { "set-cookie": cookieHeader("", 0) });
     }
 
-    return json({ error: "No encontrado." }, 404);
+    if (url.pathname.startsWith("/api/")) return json({ error: "No encontrado." }, 404);
+    return env.ASSETS.fetch(request);
   }
 };
