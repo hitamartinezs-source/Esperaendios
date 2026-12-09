@@ -11,7 +11,7 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 - `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso, Comunidad y una experiencia nocturna privada.
 - La navegación se adapta a móvil con barra inferior y menú Más.
 - La reflexión nocturna se guarda solo en el dispositivo; no se sincroniza ni se comparte.
-- Se ha añadido una primera estructura PWA (`manifest.webmanifest`, `sw.js` e `icons/icon.svg`) para instalación y caché básica del prototipo cuando se sirva mediante HTTPS. Todavía no equivale a sincronización ni a una aplicación privada.
+- Se ha añadido una primera estructura PWA (`manifest.webmanifest`, `sw.js` e `icons/icon.svg`) para instalación y caché básica del prototipo cuando se sirva mediante HTTPS. El service worker limita la caché a recursos estáticos conocidos y no intercepta rutas API; sigue sin equivaler a sincronización ni a una aplicación privada.
 - El calendario y el objetivo personal se guardan únicamente en el almacenamiento local del navegador.
 - La sección Comunidad contiene ejemplos ficticios. No hay cuentas, servidor, moderación ni publicaciones compartidas.
 - No existe todavía autenticación, invitaciones funcionales, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
