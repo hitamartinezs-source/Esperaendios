@@ -41,6 +41,9 @@ Proyecto web católico para acompañarse en la fe, con una primera versión deli
 ## Pruebas
 
 - [Lista de comprobación de la primera versión](docs/PRUEBAS_MVP.md)
+- [Preparación de Firebase para el MVP](docs/CONFIGURACION_FIREBASE_MVP.md)
+- `firestore.rules`: borrador restrictivo, pendiente de pruebas en emulador (no desplegar todavía).
+- `firebase.json`: configuración inicial de Hosting y Firestore.
 
 ## Estructura
 
