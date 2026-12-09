@@ -6,7 +6,7 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 
 ## Estado actual
 
-**Fase 0 — prototipo visual inicial.**
+**Fase 0 — prototipo visual y especificaciones técnicas.**
 
 - `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso, Comunidad y una experiencia nocturna privada.
 - La navegación se adapta a móvil con barra inferior y menú Más.
@@ -14,12 +14,12 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 - Se ha añadido una primera estructura PWA (`manifest.webmanifest`, `sw.js` e `icons/icon.svg`) para instalación y caché básica del prototipo cuando se sirva mediante HTTPS. Todavía no equivale a sincronización ni a una aplicación privada.
 - El calendario y el objetivo personal se guardan únicamente en el almacenamiento local del navegador.
 - La sección Comunidad contiene ejemplos ficticios. No hay cuentas, servidor, moderación ni publicaciones compartidas.
-- No existe todavía autenticación, invitaciones, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
-- Este repositorio contiene código de desarrollo; no debe confundirse con una web privada ya publicada.
+- No existe todavía autenticación, invitaciones funcionales, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
+- Este repositorio contiene código de desarrollo y documentación; no debe confundirse con una web privada ya publicada.
 
 ## Requisitos que guían el desarrollo
 
-1. **Coste total: 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni habilitar ampliaciones automáticas de pago.
+1. **Coste total de 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni habilitar ampliaciones automáticas de pago.
 2. Comunidad inicialmente limitada a diez miembros mediante invitaciones individuales de un solo uso. Sin registro público ni correo obligatorio.
 3. Diseñar privacidad y seguridad desde el principio. El grupo incluye menores y adultos.
 4. No incluir mensajería privada ni chat grupal en la primera versión.
@@ -29,21 +29,31 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 8. No publicar pinturas protegidas sin permiso. Usar recursos con licencia adecuada o ilustraciones originales.
 9. La interfaz inicial será en castellano y adaptable a móvil, tablet y ordenador.
 
-## Próximas fases
+## Documentación del proyecto
+
+- [Decisiones técnicas](docs/DECISIONES_TECNICAS.md)
+- [Alternativas de infraestructura gratuita](docs/ALTERNATIVAS_INFRAESTRUCTURA_GRATUITA.md)
+- [Modelo de datos y permisos](docs/MODELO_DATOS_Y_PERMISOS.md)
+- [Diseño de autenticación, invitaciones y recuperación sin correo](docs/AUTENTICACION_E_INVITACIONES.md)
+- [Pruebas de aceptación de seguridad y privacidad](docs/PRUEBAS_ACEPTACION_SEGURIDAD.md)
+
+## Hoja de ruta
 
 - [x] Incorporar el prototipo inicial y una estructura PWA con caché estática básica.
 - [x] Añadir navegación móvil y una primera experiencia privada para terminar el día con Dios.
 - [x] Documentar el modelo lógico de datos y la matriz de permisos.
+- [x] Diseñar el flujo de autenticación sin correo, invitaciones de un solo uso y recuperación administrada.
+- [x] Crear una lista de pruebas de aceptación para seguridad, privacidad y coste.
 - [ ] Revisar y consolidar el prototipo visual con la identidad artística acordada.
-- [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y con límites de gasto imposibles de activar.
-- [ ] Diseñar autenticación sin correo y recuperación de cuenta mediante códigos, validando que sea segura.
+- [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y sin facturación automática.
+- [ ] Validar el alta del proveedor y sus límites antes de activar cualquier servicio.
 - [ ] Implementar perfiles, roles y control de invitaciones.
 - [ ] Implementar almacenamiento y sincronización con reglas de acceso verificables.
 - [ ] Añadir contenido diario, Biblia, oración, Rosario, formación y reto de 30 días.
 - [ ] Añadir comunidad con aprobación previa, denuncias y controles adecuados para menores.
 - [ ] Añadir progreso compartido limitado y datos personales privados.
 - [ ] Crear panel de administración, copias de seguridad y registro de cambios.
-- [ ] Probar seguridad, privacidad, accesibilidad y funcionamiento antes de invitar al grupo.
+- [ ] Ejecutar las pruebas de seguridad, privacidad y accesibilidad antes de invitar al grupo.
 - [ ] Publicar solo cuando exista una solución de acceso privado real. No activar GitHub Pages como sitio público para datos o funciones privadas.
 
 ## Desarrollo
