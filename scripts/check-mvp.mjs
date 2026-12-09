@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const read = path => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [html, app, config, rules, hosting, sw] = await Promise.all([
   read("index.html"),
   read("firebase-app.js"),
@@ -12,16 +12,16 @@ const [html, app, config, rules, hosting, sw] = await Promise.all([
   read("sw.js")
 ]);
 
-const inlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter(match => !/\\bsrc\\s*=/.test(match[1]))
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1]))
   .map(match => match[2])
   .filter(source => source.trim().length > 0);
 
 assert.ok(inlineScripts.length >= 1, "index.html debe tener sus scripts principales");
 for (const source of inlineScripts) new vm.Script(source);
 
-const appWithoutImports = app.replace(/^import\\s+[^;]+;\\s*$/gm, "");
-new vm.Script(`(async function(){\\n${appWithoutImports}\\n})`);
+const appWithoutImports = app.replace(/^import\s+[^;]+;\s*$/gm, "");
+new vm.Script("(async function(){\n" + appWithoutImports + "\n})");
 new vm.Script(config.replace(/^export const /gm, "const "));
 
 const firebase = JSON.parse(hosting);
@@ -36,7 +36,7 @@ assert.ok(html.includes('id="deviceAdminPanel"'), "Debe existir el panel de disp
 assert.ok(html.includes("Modo de prueba local"), "El modo local debe identificarse claramente");
 
 for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESPERA_REMOTE_TOGGLE", "createDeviceCodeBtn", "updateDoc"]) {
-  assert.ok(app.includes(feature), `Falta la función prevista: ${feature}`);
+  assert.ok(app.includes(feature), "Falta la función prevista: " + feature);
 }
 
 assert.ok(rules.includes("allow read, write: if false"), "Las reglas deben terminar en denegación por defecto");
@@ -44,9 +44,9 @@ assert.ok(rules.includes("inviteId.matches('^[A-Za-z0-9_-]{20,64}$')"), "Las inv
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
 
-const staticBlock = sw.match(/const STATIC_ASSETS = \\[([\\s\\S]*?)\\];/);
+const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
 assert.ok(staticBlock, "Debe existir una lista de recursos estáticos");
 assert.ok(staticBlock[1].includes("./firebase-app.js"), "El módulo Firebase debe estar en la caché del shell");
-assert.ok(!/firestore|api\\//i.test(staticBlock[1]), "No se deben cachear datos ni respuestas privadas");
+assert.ok(!/firestore|api\//i.test(staticBlock[1]), "No se deben cachear datos ni respuestas privadas");
 
 console.log("Comprobación estática correcta: interfaz, módulos, configuración, Hosting, reglas y caché.");
