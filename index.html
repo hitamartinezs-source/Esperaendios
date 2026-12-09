@@ -71,6 +71,16 @@ html[data-theme="dark"] .modal-box{background:var(--paper)}
 .checkline{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:550}.checkline input{width:18px;height:18px;accent-color:var(--green)}#dailyCheckin .grid{margin:12px 0}
 .skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#fff;color:#203b30;padding:12px 16px;border-radius:10px;font-weight:700;box-shadow:var(--shadow)}.skip-link:focus{top:12px}
 :focus-visible{outline:3px solid #d5ad66;outline-offset:3px}
+.breathing-panel{margin:22px 0;background:linear-gradient(145deg,var(--paper),#f1eadb);border-color:#e3d4b8}
+.breathing-stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px 8px;min-height:220px;justify-content:center}
+.breathing-orb{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e9d7ad,#b58d55 70%);color:#24352d;font:36px Georgia,serif;box-shadow:0 0 0 12px #b58d551c,0 12px 30px #24352d20;transition:transform 1s ease}
+.breathing-orb.inhale{transform:scale(1.16)}.breathing-orb.hold{transform:scale(1.16)}.breathing-orb.exhale{transform:scale(.88)}
+.breathing-instruction{font:22px Georgia,serif;margin:18px 0 2px;color:var(--ink)}
+.breathing-track{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.breathing-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .3s linear}
+.breathing-controls{justify-content:center}
+html[data-theme="dark"] .breathing-panel{background:linear-gradient(145deg,#222c26,#30382e);border-color:#4b5947}
+@media(prefers-reduced-motion:reduce){.breathing-orb,.breathing-track span{transition:none}}
 button:disabled{opacity:.55;cursor:not-allowed}
 .modal.show .modal-box{animation:modal-enter .18s ease-out}.modal-box:focus{outline:none}@keyframes modal-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.modal.show .modal-box{animation:none}}
@@ -141,6 +151,22 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="page" id="ayuda">
   <div class="section-head"><div><span class="eyebrow">Pausa y elige</span><h2>Necesito ayuda ahora</h2><p>Un impulso puede ser intenso y aun así pasar. No tienes que actuar sobre él.</p></div></div>
   <div class="hero"><h2>Detente un momento.</h2><p>Aléjate de la pantalla si puedes. Cambia de espacio, respira despacio y date unos minutos antes de tomar una decisión.</p><div class="verse">«Velad y orad para no caer en tentación».</div><div class="ref">Mateo 26, 41</div><div class="actions"><button class="btn gold" onclick="startPrayer()">Iniciar pausa guiada de 3 minutos</button><button class="btn light" onclick="showPage('oracion')">Quiero rezar</button></div></div>
+  <section class="panel breathing-panel" aria-labelledby="breathingTitle">
+    <div class="row"><div><span class="eyebrow">Un minuto para recuperar la calma</span><h3 id="breathingTitle">Respira y vuelve al presente</h3></div><span class="pill">60 segundos</span></div>
+    <p class="muted">Sigue un ritmo suave, sin forzar la respiración. Si te resulta incómodo, respira con normalidad y detén el ejercicio.</p>
+    <div class="breathing-stage" id="breathingStage">
+      <div class="breathing-orb" id="breathingOrb" aria-hidden="true"><span id="breathingCount">60</span></div>
+      <p class="breathing-instruction" id="breathingInstruction" aria-live="polite">Cuando estés preparado, pulsa comenzar.</p>
+      <p class="muted" id="breathingCycle">Cinco ciclos · Inhala 4 · Pausa 2 · Exhala 6</p>
+    </div>
+    <div class="breathing-track" role="progressbar" aria-label="Progreso de la pausa" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="breathingProgress"><span id="breathingProgressFill"></span></div>
+    <div class="row breathing-controls">
+      <button class="btn gold" id="breathingStart" type="button" onclick="breathingStart()">Comenzar</button>
+      <button class="btn outline" id="breathingPause" type="button" onclick="breathingPause()" disabled>Pausar</button>
+      <button class="btn outline" type="button" onclick="breathingReset()">Reiniciar</button>
+    </div>
+    <p class="muted" id="breathingStatus" role="status">No hay prisa. Puedes detenerte en cualquier momento.</p>
+  </section>
   <div class="grid two">
     <article class="card"><h3>1. Cambia el contexto</h3><p>Deja el dispositivo, sal de la habitación o ve a un lugar compartido y tranquilo.</p></article>
     <article class="card"><h3>2. Pon nombre a lo que sientes</h3><p>¿Aburrimiento, estrés, soledad, cansancio? Reconocerlo puede ayudarte a elegir otra respuesta.</p></article>
@@ -225,6 +251,29 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <div class="modal-box"><div class="row"><span class="pill">Momento de oración</span><span class="spacer"></span><button class="btn outline" id="closePrayerModal" onclick="closeModal()">Cerrar</button></div><h2 id="modalTitle">Oración</h2><div id="modalBody" aria-live="polite" aria-atomic="true"></div><div class="steps" id="stepBars"></div><div class="row"><button class="btn outline" id="prevStep" onclick="stepPrayer(-1)">Anterior</button><span class="spacer"></span><button class="btn" id="nextStep" onclick="stepPrayer(1)">Siguiente</button></div></div>
 </div>
 <script>
+let breathingTimer=null,breathingElapsed=0,breathingRunning=false;
+const breathingPhases=[{name:'Inhala suavemente',duration:4,kind:'inhale'},{name:'Haz una pausa cómoda',duration:2,kind:'hold'},{name:'Exhala despacio',duration:6,kind:'exhale'}];
+function breathingRender(){
+ const remaining=Math.max(0,60-breathingElapsed),phaseTime=breathingElapsed%12;
+ let phase=breathingPhases.find(p=>phaseTime<p.duration);
+ if(!phase)phase=breathingPhases[2];
+ const phaseElapsed=phaseTime-breathingPhases.slice(0,breathingPhases.indexOf(phase)).reduce((n,p)=>n+p.duration,0);
+ const phaseRemaining=phase.duration-phaseElapsed;
+ document.getElementById('breathingCount').textContent=String(remaining);
+ document.getElementById('breathingInstruction').textContent=breathingElapsed>=60?'Has completado tu pausa. Sigue con calma.':breathingRunning?phase.name+' · '+phaseRemaining+' s':breathingElapsed===0?'Cuando estés preparado, pulsa comenzar.':'Pausa · '+phase.name;
+ const orb=document.getElementById('breathingOrb');orb.classList.remove('inhale','hold','exhale');if(breathingRunning&&breathingElapsed<60)orb.classList.add(phase.kind);
+ document.getElementById('breathingProgressFill').style.width=(breathingElapsed/60*100)+'%';
+ document.getElementById('breathingProgress').setAttribute('aria-valuenow',String(breathingElapsed));
+ document.getElementById('breathingStart').textContent=breathingElapsed>=60?'Completado':breathingElapsed>0?'Continuar':'Comenzar';
+ document.getElementById('breathingStart').disabled=breathingRunning||breathingElapsed>=60;
+ document.getElementById('breathingPause').disabled=!breathingRunning;
+ document.getElementById('breathingStatus').textContent=breathingElapsed>=60?'Un minuto para detenerte y elegir tu siguiente paso.':breathingRunning?'Sigue el ritmo solo si te resulta cómodo.':breathingElapsed>0?'La pausa está detenida. Puedes continuar cuando quieras.':'Cinco ciclos · Inhala 4 · Pausa 2 · Exhala 6';
+}
+function breathingTick(){if(breathingElapsed>=60){breathingElapsed=60;breathingPause();breathingRender();return}breathingElapsed++;breathingRender();if(breathingElapsed>=60){breathingPause();breathingRender()}}
+function breathingStart(){if(breathingRunning||breathingElapsed>=60)return;breathingRunning=true;breathingRender();breathingTimer=setInterval(breathingTick,1000)}
+function breathingPause(){if(breathingTimer!==null){clearInterval(breathingTimer);breathingTimer=null}breathingRunning=false;breathingRender()}
+function breathingReset(){breathingPause();breathingElapsed=0;breathingRender()}
+breathingRender();
 const pages=[...document.querySelectorAll('.page')];
 function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button[data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});moreMenu.hidden=true;moreToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.getElementById('mainContent').focus({preventScroll:true})}
 document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{showPage(b.dataset.page);document.getElementById('moreMenu').hidden=true;document.getElementById('moreToggle').setAttribute('aria-expanded','false')}));
