@@ -1,7 +1,5 @@
 -- Espera en Dios · MVP compartido
--- Ejecutar como migración inicial de Cloudflare D1.
-
-PRAGMA foreign_keys = ON;
+-- D1 aplica las restricciones de claves foráneas por defecto.
 
 CREATE TABLE IF NOT EXISTS members (
   id TEXT PRIMARY KEY,
