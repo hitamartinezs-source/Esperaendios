@@ -8,14 +8,17 @@ Usaremos únicamente el plan **Spark**:
 
 - Firebase indica que no hace falta facilitar información de pago para empezar con Spark.
 - Authentication (incluido el acceso anónimo) está disponible sin coste.
+- Cloud Functions no está disponible en Spark. No se utilizará en esta versión.
+- No se usarán funciones de Firestore que requieren facturación, como TTL, copias de seguridad o recuperación a un punto en el tiempo.
 - Cloud Firestore y Hosting tienen cuotas gratuitas.
 - En Spark, al superar la cuota gratuita de un producto, ese producto se detiene durante el resto del periodo de cuota; no se factura automáticamente el exceso.
 - No vincular una cuenta de Cloud Billing. Vincularla cambia el proyecto a Blaze.
 - No activar Blaze, Cloud Functions ni productos de Google Cloud que exijan facturación.
+- No habilitar Cloud Storage for Firebase: para proyectos Spark nuevos requiere Blaze. La primera versión no necesita subir fotos ni archivos.
 - Si la consola pide tarjeta, datos de facturación o actualización a Blaze, cancelar y detener el proceso.
 
 Cuotas publicadas actualmente que afectan a esta aplicación:
-- Firestore: 50.000 lecturas de documentos al día y 20.000 escrituras al día.
+- Firestore: 1 GiB almacenado, 50.000 lecturas al día, 20.000 escrituras al día, 20.000 eliminaciones al día y 10 GiB/mes de transferencia saliente.
 - Hosting: 10 GB de almacenamiento y 10 GB/mes de transferencia.
 - Authentication anónima: disponible en Spark. No activar Identity Platform ni funciones de limpieza que requieran actualizar el proyecto.
 
