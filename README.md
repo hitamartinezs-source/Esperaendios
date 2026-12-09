@@ -8,8 +8,8 @@ Proyecto web católico para acompañarse en la fe, con una primera versión deli
 
 **Primera versión básica en construcción.** El prototipo actual contiene:
 
-- **Calendario personal:** vista mensual, navegación entre meses y marcas de los días en los que el usuario indica que ha caído. Se puede desmarcar un día y borrar las marcas del mes.
-- **Ayuda inmediata:** pasos concretos para cambiar de contexto, apartarse del estímulo, hacer algo saludable y buscar compañía de confianza.
+- **Calendario personal:** vista mensual, navegación entre meses, marcas que se pueden deshacer, botón para marcar o desmarcar hoy y recuento del mes y del total. Las fechas futuras no se pueden marcar.
+- **Ayuda inmediata:** pasos concretos para cambiar de contexto, apartarse del estímulo, hacer algo saludable y buscar compañía de confianza. Incluye una orientación compasiva para después de una caída, sin pedir detalles íntimos.
 - **Respiración guiada:** ejercicio de 60 segundos con controles para comenzar, pausar y reiniciar.
 - **Acompañamiento espiritual:** oración breve y cita bíblica.
 - Diseño adaptable a móvil y ordenador, controles accesibles y tema del sistema.
