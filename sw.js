@@ -1,28 +1,57 @@
-const CACHE_NAME = "espera-en-dios-static-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
+// Caché exclusiva del prototipo público estático.
+// No añadir rutas privadas ni respuestas de API a esta lista.
+const CACHE_NAME = "espera-en-dios-static-v2";
+const STATIC_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon.svg"
+];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith("espera-en-dios-static-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Las navegaciones siempre consultan la red. Solo se usa el HTML estático
+  // de demostración como alternativa offline; nunca se almacena la respuesta.
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then((response) => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-      return response;
-    }).catch(() => caches.match("./index.html")));
+    event.respondWith(
+      fetch(request).catch(() => caches.match("./index.html"))
+    );
     return;
   }
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+
+  // No interceptar ni almacenar API, datos de usuario o rutas desconocidas.
+  const staticUrl = STATIC_ASSETS
+    .map((asset) => new URL(asset, self.registration.scope).href)
+    .find((assetUrl) => assetUrl === url.href);
+
+  if (!staticUrl) return;
+
+  event.respondWith(
+    caches.match(staticUrl).then((cached) => cached || fetch(request))
+  );
 });
