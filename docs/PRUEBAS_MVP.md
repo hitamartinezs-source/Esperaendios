@@ -44,3 +44,23 @@ Esta lista sirve para comprobar el prototipo antes de compartirlo. Las pruebas s
 - [ ] Verificar que la solución sigue siendo 0 € y no requiere tarjeta ni facturación.
 
 **Criterio de salida:** no considerar la aplicación lista para el grupo hasta superar las pruebas de privacidad y autorización. El calendario local por sí solo no es un sistema compartido.
+
+
+## Pruebas obligatorias de reglas Firestore (antes de desplegar)
+
+- [ ] Un usuario sin sesión no puede leer ni escribir datos.
+- [ ] Una sesión anónima sin invitación no puede crear un perfil ni leer calendarios.
+- [ ] Una invitación activa y no caducada puede consumirse una sola vez.
+- [ ] Dos dispositivos que intenten consumir la misma invitación a la vez no pueden crear dos miembros.
+- [ ] Una invitación caducada o ya consumida se rechaza.
+- [ ] Un miembro activo puede consultar las marcas de los diez miembros.
+- [ ] Un miembro no puede crear, cambiar ni borrar marcas de otro miembro.
+- [ ] Un miembro puede crear y borrar únicamente sus propias marcas.
+- [ ] Las reglas rechazan cualquier campo adicional en una marca (texto, motivo o nota).
+- [ ] Una fecha futura se rechaza también en el servidor, aunque alguien manipule la interfaz.
+- [ ] Los documentos privados de autorización no se pueden listar ni leer por otros miembros.
+- [ ] Un código de dispositivo caducado o ya utilizado se rechaza.
+- [ ] El administrador puede revocar un dispositivo sin exponer los datos privados del calendario.
+- [ ] Los documentos y rutas no declarados quedan denegados por defecto.
+
+Estas pruebas deben ejecutarse con Firebase Emulator Suite. La existencia de `firestore.rules` no significa que las reglas estén validadas ni que el backend esté listo.
