@@ -210,7 +210,6 @@ if (!firebaseConfigured) {
 
     window.ESPERA_REMOTE_CLEAR_MONTH = async (year, month) => {
       if (!ownMemberId || selectedMemberId !== ownMemberId) return;
-      if (!confirm("¿Borrar todas tus marcas de este mes?")) return;
       try {
         const batch = dbSdk.writeBatch(db);
         const marks = calendars.get(ownMemberId) || {};
