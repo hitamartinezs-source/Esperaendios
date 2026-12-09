@@ -47,16 +47,27 @@ Datos publicados:
 - Al exceder la cuota de un producto con límite, ese producto se detiene hasta el siguiente ciclo; enlazar una cuenta de facturación puede cambiar el proyecto a Blaze.
 - Cloud Functions y algunos servicios de Google Cloud no están disponibles en Spark.
 
-Evaluación:
-- La autenticación estándar y notificaciones son atractivas, pero el requisito de acceso sin correo y recuperación por códigos propios exige backend seguro.
-- Como Cloud Functions no está disponible en Spark, Firebase no resuelve por sí solo esa lógica de servidor dentro del plan estrictamente gratuito.
-- No se debe enlazar facturación ni pasar a Blaze.
+Evaluación revisada:
+- Firebase Authentication admite cuentas anónimas mediante `signInAnonymously`; no exige correo ni contraseña para crear una sesión inicial.
+- Las reglas de seguridad de Firestore pueden validar identidad autenticada, consultar documentos auxiliares y exigir escrituras atómicas con `getAfter()`. Esto permite estudiar invitaciones de un solo uso y códigos de alta de dispositivo sin Cloud Functions.
+- Se puede separar el perfil público del grupo de los documentos privados de autorización, evitando exponer UID o datos de sesión al resto de miembros.
+- El plan Spark no requiere información de pago para empezar. Hosting ofrece cuotas gratuitas de 10 GB de almacenamiento y 10 GB/mes de transferencia; Firestore ofrece cuota gratuita (1 GiB almacenado, 20.000 escrituras y 50.000 lecturas diarias según la tabla vigente).
+- Si se excede una cuota Spark, el servicio afectado se detiene hasta el siguiente ciclo; no se debe enlazar facturación ni pasar a Blaze.
+- La recuperación y el acceso desde varios dispositivos podrían resolverse con códigos de dispositivo de un solo uso que añadan una nueva sesión anónima al mismo miembro. Debe probarse con reglas reales y emulador antes de usarlo con el grupo.
+- No habilitar limpieza automática de cuentas anónimas: podría borrar cuentas necesarias para la continuidad del acceso.
 
-## Propuesta provisional
+## Propuesta provisional actualizada
 
-Investigar primero **Cloudflare Workers Free + D1**, manteniendo la web estática como interfaz y toda la lógica privada en el servidor. No declararlo seleccionado hasta verificar el registro sin tarjeta, el control de facturación y las condiciones vigentes de la cuenta.
+Investigar primero **Firebase Spark + Firebase Authentication anónima + Cloud Firestore + Firebase Hosting**, porque la documentación oficial confirma que Spark no requiere información de pago y que Authentication anónima, Firestore y Hosting permiten cubrir el caso básico dentro de cuotas gratuitas.
 
-Firebase Spark queda como alternativa parcial, no como solución completa confirmada.
+No se considera seleccionado ni listo para producción hasta:
+1. Crear el proyecto sin añadir método de pago y comprobar que el panel permanece en Spark.
+2. Desactivar cualquier flujo que invite a enlazar facturación o pasar a Blaze.
+3. Diseñar y probar las reglas de Firestore en el emulador: invitación de un uso, diez miembros, lectura grupal y escritura exclusiva del calendario propio.
+4. Probar los códigos de acceso desde varios dispositivos y la revocación de dispositivos.
+5. Confirmar que no se guardan explicaciones ni detalles íntimos de las caídas.
+
+Cloudflare Workers Free + D1 sigue siendo alternativa técnica, pero el registro sin tarjeta no está verificado. Workers Paid cuesta al menos 5 USD/mes y queda expresamente descartado.
 
 ## Medidas de seguridad que se exigirán
 
@@ -73,3 +84,18 @@ Firebase Spark queda como alternativa parcial, no como solución completa confir
 ## Condición de despliegue
 
 No publicar todavía la aplicación como web privada. El sitio de demostración puede ser visible, pero no se deben introducir datos personales reales. La publicación para el grupo queda bloqueada hasta que autenticación, permisos, privacidad y recuperación se hayan probado.
+
+
+## Revisión oficial adicional — 9 de diciembre de 2026
+
+Fuentes oficiales:
+- Firebase Auth anónimo: https://firebase.google.com/docs/auth/web/anonymous-auth
+- Reglas de Firestore y operaciones atómicas: https://firebase.google.com/docs/firestore/security/rules-conditions
+- Cuotas de Hosting: https://firebase.google.com/docs/hosting/usage-quotas-pricing
+- Planes Firebase: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+- Cloudflare D1: https://developers.cloudflare.com/d1/platform/pricing/
+- Cloudflare Workers: https://developers.cloudflare.com/workers/platform/pricing/
+
+**Diseño que se debe validar para el MVP:** sesión anónima de Firebase por dispositivo; invitación secreta aleatoria de un solo uso; perfil público separado del documento privado de autorización; marcas diarias guardadas como registros mínimos (miembro + fecha + estado), sin texto libre; reglas que permitan leer el calendario del grupo a miembros activos y modificar únicamente las marcas propias. Un código de dispositivo de un solo uso permitiría añadir otro dispositivo al miembro, sin correo. Todo ello debe validarse con Firebase Emulator Suite antes de desplegar.
+
+No almacenar en el calendario comentarios, motivos, historial de tentaciones ni datos de salud. La señal de apoyo anónima se pospone hasta poder garantizar expiración y ausencia de historial identificable.
