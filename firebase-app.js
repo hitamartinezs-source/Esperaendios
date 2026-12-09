@@ -176,6 +176,7 @@ if (!firebaseConfigured) {
       ownAccessUnsub = dbSdk.onSnapshot(dbSdk.doc(db, "memberAccess", userId), snapshot => {
         if (!snapshot.exists() || snapshot.data().active !== true) {
           stopCalendarSync();
+          authSdk.signOut(auth).catch(() => {});
           showGate("El acceso de este dispositivo ha sido revocado. Contacta con el administrador.");
           return;
         }
@@ -193,10 +194,20 @@ if (!firebaseConfigured) {
     async function loadAccount(user) {
       const accessRef = dbSdk.doc(db, "memberAccess", user.uid);
       const accessSnap = await dbSdk.getDoc(accessRef);
-      if (!accessSnap.exists() || accessSnap.data().active !== true) {
+      if (!accessSnap.exists()) {
+        // During first-time invitation redemption, auth state can fire before
+        // the transaction creates memberAccess. Keep this anonymous session
+        // alive so the invitation transaction can finish.
         stopCalendarSync();
         ownMemberId = null;
         showGate("Esta sesión todavía no está vinculada a un miembro. Introduce una invitación válida.");
+        return;
+      }
+      if (accessSnap.data().active !== true) {
+        stopCalendarSync();
+        ownMemberId = null;
+        await authSdk.signOut(auth);
+        showGate("El acceso de este dispositivo ha sido revocado. Solicita una nueva invitación o vinculación.");
         return;
       }
       const access = accessSnap.data();
