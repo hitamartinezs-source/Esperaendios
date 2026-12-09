@@ -59,7 +59,10 @@ Esta lista sirve para comprobar el prototipo antes de compartirlo. Las pruebas s
 - [ ] Las reglas rechazan cualquier campo adicional en una marca (texto, motivo o nota).
 - [ ] Una fecha futura se rechaza también en el servidor, aunque alguien manipule la interfaz.
 - [ ] Los documentos privados de autorización no se pueden listar ni leer por otros miembros.
-- [ ] Un código de dispositivo caducado o ya utilizado se rechaza.
+- [ ] Un miembro activo puede generar un código de dispositivo de un solo uso, válido durante 30 minutos.
+- [ ] El código temporal permite vincular otro dispositivo al mismo miembro sin pedir correo ni contraseña.
+- [ ] El rol del miembro (incluido administrador) se conserva al vincular el dispositivo.
+- [ ] Un código de dispositivo caducado o ya utilizado se rechaza, incluso ante dos canjes simultáneos.
 - [ ] El administrador puede revocar un dispositivo sin exponer los datos privados del calendario.
 - [ ] Los documentos y rutas no declarados quedan denegados por defecto.
 
