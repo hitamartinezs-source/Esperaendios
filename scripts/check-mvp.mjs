@@ -29,7 +29,7 @@ new vm.Script(config.replace(/^export const /gm, "const "));
 const packageJson = JSON.parse(packageSource);
 assert.equal(packageJson.scripts.dev, "node scripts/serve.mjs", "Debe existir el comando de vista previa local");
 assert.equal(packageJson.scripts.check, "node scripts/check-mvp.mjs", "Debe existir el comando de comprobación");
-new vm.Script(serverSource.replace(/^import .*;\\s*$/gm, ""));
+new vm.Script(serverSource.replace(/^import .*;\s*$/gm, ""));
 
 const firebase = JSON.parse(hosting);
 assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raíz");
