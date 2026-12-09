@@ -38,6 +38,7 @@ if (!firebaseConfigured) {
     let inviteCodeToCopy = "";
     let deviceCodeToCopy = "";
     let currentRole = "member";
+    const pendingMarks = new Set();
 
     function showGate(message) {
       document.body.classList.add("auth-required");
@@ -395,6 +396,9 @@ if (!firebaseConfigured) {
 
     window.ESPERA_REMOTE_TOGGLE = async (day, marked) => {
       if (!ownMemberId || selectedMemberId !== ownMemberId) return;
+      const pendingKey = ownMemberId + ":" + day;
+      if (pendingMarks.has(pendingKey)) return;
+      pendingMarks.add(pendingKey);
       try {
         const ref = dbSdk.doc(db, "members", ownMemberId, "falls", day);
         if (marked) {
@@ -407,6 +411,8 @@ if (!firebaseConfigured) {
         $("calendarStatus").textContent = marked ? "Día guardado en tu calendario." : "Se ha quitado la marca.";
       } catch {
         window.ESPERA_REMOTE_ERROR?.("No se ha podido guardar la marca. No se ha modificado el calendario.");
+      } finally {
+        pendingMarks.delete(pendingKey);
       }
     };
 
