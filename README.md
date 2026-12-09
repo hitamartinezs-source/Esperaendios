@@ -1,0 +1,47 @@
+# Espera en Dios
+
+> «Velad y orad para no caer en la tentación» — Mateo 26, 41
+
+Proyecto web católico privado para un grupo inicial de diez miembros. Su propósito es ofrecer oración, formación, acompañamiento y herramientas para crecer en la fe, sin juicios ni comparaciones.
+
+## Estado actual
+
+**Fase 0 — prototipo visual inicial.**
+
+- `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración, Mi progreso y Comunidad.
+- El calendario y el objetivo personal se guardan únicamente en el almacenamiento local del navegador.
+- La sección Comunidad contiene ejemplos ficticios. No hay cuentas, servidor, moderación ni publicaciones compartidas.
+- No existe todavía autenticación, invitaciones, sincronización entre dispositivos, notificaciones, panel de administración ni protección real de acceso.
+- Este repositorio contiene código de desarrollo; no debe confundirse con una web privada ya publicada.
+
+## Requisitos que guían el desarrollo
+
+1. **Coste total: 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni habilitar ampliaciones automáticas de pago.
+2. Comunidad inicialmente limitada a diez miembros mediante invitaciones individuales de un solo uso. Sin registro público ni correo obligatorio.
+3. Diseñar privacidad y seguridad desde el principio. El grupo incluye menores y adultos.
+4. No incluir mensajería privada ni chat grupal en la primera versión.
+5. Diarios, estado de ánimo y reflexiones íntimas privados. No recopilar datos sexuales identificables.
+6. Las publicaciones comunitarias requieren aprobación del administrador.
+7. El progreso compartido nunca debe convertirse en una clasificación. Un día sin registro no significa fracaso.
+8. No publicar pinturas protegidas sin permiso. Usar recursos con licencia adecuada o ilustraciones originales.
+9. La interfaz inicial será en castellano y adaptable a móvil, tablet y ordenador.
+
+## Próximas fases
+
+- [ ] Revisar y consolidar el prototipo visual con la identidad artística acordada.
+- [ ] Elegir una arquitectura realmente gratuita, sin tarjeta y con límites de gasto imposibles de activar.
+- [ ] Diseñar autenticación sin correo y recuperación de cuenta mediante códigos, validando que sea segura.
+- [ ] Implementar perfiles, roles y control de invitaciones.
+- [ ] Implementar almacenamiento y sincronización con reglas de acceso verificables.
+- [ ] Añadir contenido diario, Biblia, oración, Rosario, formación y reto de 30 días.
+- [ ] Añadir comunidad con aprobación previa, denuncias y controles adecuados para menores.
+- [ ] Añadir progreso compartido limitado y datos personales privados.
+- [ ] Crear panel de administración, copias de seguridad y registro de cambios.
+- [ ] Probar seguridad, privacidad, accesibilidad y funcionamiento antes de invitar al grupo.
+- [ ] Publicar solo cuando exista una solución de acceso privado real. No activar GitHub Pages como sitio público para datos o funciones privadas.
+
+## Desarrollo
+
+Por ahora basta con abrir `index.html` en un navegador. No se necesita instalar dependencias.
+
+Toda funcionalidad marcada como futura debe seguir identificándose como no implementada hasta que esté construida y probada.
