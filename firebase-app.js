@@ -42,7 +42,6 @@ if (!firebaseConfigured) {
     function showApp() {
       gate.hidden = true;
       document.body.classList.remove("auth-required");
-      $("adminInvitePanel").hidden = false;
     }
 
     function stopCalendarSync() {
@@ -124,6 +123,7 @@ if (!firebaseConfigured) {
       }
       ownMemberId = access.memberId;
       selectedMemberId = ownMemberId;
+      window.ESPERA_APPLY_REMOTE_MARKS?.({}, ownMemberId, ownMemberId);
       showApp();
       $("adminInvitePanel").hidden = access.role !== "admin";
       startCalendarSync();
