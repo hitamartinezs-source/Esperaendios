@@ -10,6 +10,7 @@ Proyecto web católico privado para un grupo inicial de diez miembros. Su propó
 
 - `index.html` contiene una demostración navegable de Inicio, Necesito ayuda, Formación, Oración (incluye Padrenuestro, Avemaría, Credo, Salve y acto de contrición), Mi progreso, Comunidad, Biblia, Santo Rosario, Reto de 30 días, Historias de esperanza, Comunicados, Música y Apariencia y datos.
 - La navegación se adapta a móvil con barra inferior y menú Más; al cambiar de sección actualiza el estado accesible de navegación y devuelve el foco al contenido principal.
+- La sección «Necesito ayuda» incorpora una pausa guiada de respiración de 60 segundos, con fases visuales, cuenta atrás, progreso y controles para comenzar, pausar y reiniciar. Se detiene al salir de la sección y no envía ni guarda datos.
 - La oración guiada abre un diálogo accesible: foco inicial en Cerrar, navegación por teclado contenida en la ventana, cierre con Escape y retorno del foco al control que la abrió.
 - La reflexión nocturna, los registros diarios (minutos de oración, lectura bíblica, actividad espiritual, objetivos, estado de ánimo y propósito para mañana), el calendario y el objetivo personal se guardan solo en el dispositivo; no se sincronizan ni se comparten.
 - El reto de 30 días tiene 30 actividades diferenciadas y registra el avance solo en el navegador.
