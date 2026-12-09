@@ -138,7 +138,7 @@ if (!firebaseConfigured) {
         status.textContent = "El nombre visible debe tener entre 1 y 32 caracteres.";
         return;
       }
-      if (!/^[A-Za-z0-9_-]{32,64}$/.test(code)) {
+      if (!/^[A-Za-z0-9_-]{20,64}$/.test(code)) {
         status.textContent = "Comprueba el código de invitación.";
         return;
       }
