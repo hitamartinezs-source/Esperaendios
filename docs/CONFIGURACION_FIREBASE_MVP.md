@@ -1,75 +1,117 @@
-# Preparación de Firebase para el MVP
+# Configuración de Firebase para la primera versión
 
-**Estado: preparación técnica; todavía no está conectado ni desplegado.**
+**Estado: integración de frontend y reglas preparadas, todavía sin proyecto Firebase conectado ni desplegado.** No introducir datos reales hasta completar la configuración y las pruebas.
 
-El objetivo es una aplicación para diez miembros, sin correo ni contraseña, con calendario compartido y acceso privado.
+## Decisión de coste
 
-## Arquitectura candidata
+Usaremos únicamente el plan **Spark**:
 
-- Firebase Authentication con acceso anónimo: cada dispositivo obtiene una sesión autenticada sin pedir correo.
-- Cloud Firestore: guarda perfiles públicos mínimos, autorización privada por dispositivo e indicadores diarios del calendario.
-- Firebase Hosting: publica los archivos estáticos.
-- Firebase Spark: permanecer siempre en el plan gratuito. No añadir tarjeta, no vincular facturación y no cambiar a Blaze.
+- Firebase indica que no hace falta facilitar información de pago para empezar con Spark.
+- Authentication (incluido el acceso anónimo) está disponible sin coste.
+- Cloud Firestore y Hosting tienen cuotas gratuitas.
+- En Spark, al superar la cuota gratuita de un producto, ese producto se detiene durante el resto del periodo de cuota; no se factura automáticamente el exceso.
+- No vincular una cuenta de Cloud Billing. Vincularla cambia el proyecto a Blaze.
+- No activar Blaze, Cloud Functions ni productos de Google Cloud que exijan facturación.
+- Si la consola pide tarjeta, datos de facturación o actualización a Blaze, cancelar y detener el proceso.
 
-La autenticación anónima por sí sola no demuestra quién es el destinatario de una invitación. Los códigos se deben entregar manualmente a la persona prevista y ser secretos, aleatorios, de un solo uso y con caducidad.
+Cuotas publicadas actualmente que afectan a esta aplicación:
+- Firestore: 50.000 lecturas de documentos al día y 20.000 escrituras al día.
+- Hosting: 10 GB de almacenamiento y 10 GB/mes de transferencia.
+- Authentication anónima: disponible en Spark. No activar Identity Platform ni funciones de limpieza que requieran actualizar el proyecto.
 
-## Modelo mínimo previsto
+Con diez miembros y marcas simples de calendario, estas cuotas deberían ser suficientes para un uso moderado. Si se alcanzan, esperaremos al reinicio gratuito o reduciremos consultas; nunca pagaremos para ampliar.
 
-| Colección | Contenido | Acceso |
-|---|---|---|
-| `members` | Nombre visible y fecha de incorporación | Lectura por miembros activos; edición del propio perfil |
-| `memberAccess` | Relación privada UID de dispositivo → miembro, rol y estado | Solo el propio dispositivo y administración |
-| `invitations` | Código secreto, miembro previsto, caducidad y consumo | Alta/gestión por administración; consulta individual con código |
-| `members/{id}/falls` | Fecha y marca booleana, sin texto libre | Lectura del grupo; escritura y borrado solo por el titular |
-| `deviceCodes` | Código temporal para añadir otro dispositivo | Creación por el miembro; consumo una vez |
+## Qué está preparado en el repositorio
 
-No se guardan explicaciones, motivos, notas, estado de ánimo ni detalles íntimos asociados a las caídas.
+- `firebase-config.js`: plantilla para la configuración web pública del proyecto Firebase. No contiene secretos.
+- `firebase-app.js`: inicialización modular del SDK, entrada por invitación, sesión anónima, escucha de calendarios compartidos y creación de invitaciones para el administrador.
+- `firestore.rules`: borrador de reglas restrictivas. **No desplegar hasta probarlo en Emulator Suite.**
+- `firebase.json`: Hosting sirve los archivos de la raíz y excluye documentación y reglas.
+- `index.html`: si no se ha configurado Firebase, funciona como demostración local. Cuando Firebase está configurado, muestra una pantalla de acceso y no deja entrar a los datos en modo local si falla la conexión.
 
-## Flujo de invitación previsto
+La integración no está comprobada contra un proyecto real. No hay todavía datos compartidos activos ni una web privada desplegada.
 
-1. El administrador crea una invitación con identificador aleatorio de alta entropía y caducidad.
-2. La entrega directamente a la persona prevista, mediante QR o código.
-3. El dispositivo crea una sesión anónima de Firebase.
-4. En una operación atómica, se consume la invitación y se crea la relación privada entre UID y miembro.
-5. Se crea el perfil con un nombre visible elegido por el miembro.
-6. Las reglas impiden reutilizar la invitación.
+## Crear el proyecto gratuito
 
-El código acredita que se conoce la invitación; no verifica por sí solo la identidad civil del destinatario.
+1. Abrir [Firebase Console](https://console.firebase.google.com/) con la cuenta del propietario.
+2. Crear el proyecto **Espera en Dios** y mantener el plan Spark. Google Analytics es opcional; se puede desactivar para esta primera versión.
+3. Registrar una aplicación web desde el icono `</>`.
+4. Copiar el objeto de configuración web que proporciona Firebase en `firebase-config.js`, sustituyendo:
+   - `REEMPLAZAR_API_KEY`
+   - `REEMPLAZAR_AUTH_DOMAIN`
+   - `REEMPLAZAR_PROJECT_ID`
+   - `REEMPLAZAR_APP_ID`
 
-## Varios dispositivos y revocación
+La configuración web (apiKey, authDomain, projectId y appId) identifica el proyecto y es pública por diseño. **No** copiar claves privadas, archivos de cuenta de servicio ni credenciales de administrador al repositorio.
 
-Un miembro ya registrado podrá generar un código de dispositivo temporal y de un solo uso. En el nuevo dispositivo se crea otra sesión anónima y el código la vincula al mismo miembro. Cada dispositivo tendrá su propio UID y podrá revocarse desde administración.
+5. En Authentication → Sign-in method, habilitar **Anonymous**.
+6. Crear Cloud Firestore en modo de producción. Elegir con cuidado la ubicación europea disponible más adecuada, ya que la ubicación de la base de datos no se puede cambiar después.
+7. Mantener el proyecto en Spark. No añadir una cuenta de facturación.
 
-Este flujo necesita pruebas de concurrencia, caducidad, reutilización y revocación en el emulador antes de habilitarse.
+## Preparar el primer administrador
 
-## Reglas de Firestore
+La primera cuenta se inicializa manualmente para no dejar una puerta de administrador abierta en el código público.
 
-El archivo `firestore.rules` es un borrador restrictivo, con denegación por defecto y validaciones iniciales de invitación, dispositivo y calendario. **No se debe desplegar todavía.** Antes hay que:
-- instalar Firebase Emulator Suite en un entorno de desarrollo;
-- probar todos los casos permitidos y denegados;
-- probar transacciones de consumo simultáneo de una misma invitación;
-- comprobar que un miembro no puede escribir en el calendario de otro;
-- comprobar que ningún UID, código o dato privado se filtra al listado público;
-- revisar el lenguaje de reglas y corregir cualquier error del emulador.
+1. En Firestore Console, crear la colección `invitations`.
+2. Crear un documento con ID automático. Copiar ese ID: será el primer código de invitación. La aplicación acepta IDs de invitación de 20 a 64 caracteres.
+3. Añadir estos campos:
+   - `memberId`: string con un UUID aleatorio nuevo.
+   - `expiresAt`: timestamp futuro (por ejemplo, siete días).
+   - `status`: string `active`.
+   - `createdAt`: timestamp actual.
+4. Abrir la web con la configuración Firebase y canjear ese código con el nombre visible del administrador.
+5. En Firebase Console → Authentication → Users, localizar el usuario anónimo recién creado y copiar su UID.
+6. En Firestore, abrir `memberAccess/{UID}` y cambiar únicamente el campo `role` de `member` a `admin`.
+7. Recargar la web. El panel de invitaciones deberá aparecer para el administrador.
 
-## Preparación de Hosting
+La creación manual inicial se hace desde la consola del propietario, que tiene permisos de administración. Una vez activado el primer administrador, las siguientes invitaciones se crean desde la propia aplicación. No compartir el UID ni el código de invitación públicamente.
 
-`firebase.json` configura Hosting para servir los archivos de la raíz y excluir documentación, reglas y archivos locales. No existe aún un alias `.firebaserc` porque todavía no hay un proyecto Firebase creado.
+## Flujo de los miembros
 
-## Pasos que requieren intervención en la cuenta del propietario
+1. El administrador crea una invitación individual desde la aplicación.
+2. El código aleatorio se entrega directamente a la persona invitada. Caduca a los siete días y solo se puede usar una vez.
+3. El miembro introduce el código y elige su nombre visible. No se solicita correo ni contraseña.
+4. Firebase Authentication crea una identidad anónima para ese dispositivo.
+5. En una transacción de Firestore se consume la invitación y se crean el perfil y el permiso privado del dispositivo.
+6. El miembro puede consultar los calendarios del grupo, pero solo puede marcar o borrar sus propias fechas.
 
-1. Crear un proyecto Firebase en el plan Spark, sin añadir información de pago.
-2. Confirmar que el proyecto sigue en Spark y que no existe cuenta de facturación vinculada.
-3. Habilitar Authentication anónima y crear Firestore.
-4. Configurar el proyecto localmente con el ID real (no guardar claves de servicio ni secretos en el repositorio).
-5. Ejecutar Emulator Suite y superar las pruebas.
-6. Solo entonces desplegar Hosting y reglas; probar el acceso privado antes de invitar al grupo.
+**Importante:** una cuenta anónima de Firebase queda vinculada al dispositivo/navegador. El acceso desde otros dispositivos mediante códigos temporales está descrito en las reglas como fase posterior, pero la interfaz de recuperación y alta de dispositivos aún no está terminada.
 
-Si la consola ofrece actualizar a Blaze o vincular facturación, cancelar ese flujo. No aceptar pruebas gratuitas que soliciten tarjeta.
+## Reglas y pruebas obligatorias
+
+Antes de desplegar `firestore.rules`:
+- Probar en Firebase Emulator Suite las altas con invitación válida, caducada y ya utilizada.
+- Probar dos canjes simultáneos del mismo código: solo uno puede completarse.
+- Probar que una persona sin sesión no puede leer perfiles ni calendarios.
+- Probar que un miembro puede leer los calendarios del grupo.
+- Probar que un miembro no puede escribir ni borrar marcas de otro.
+- Probar que no se pueden añadir notas, explicaciones ni campos extra a una caída.
+- Probar que las fechas futuras se rechazan.
+- Probar revocación y acceso desde otro dispositivo.
+- Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
+
+La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad.
+
+## Despliegue cuando se hayan superado las pruebas
+
+Desde un ordenador con Node.js:
+1. Instalar o ejecutar Firebase CLI: `npx firebase-tools login`.
+2. Vincular el proyecto con el ID real: `npx firebase-tools use --add`.
+3. Ejecutar Emulator Suite y superar las pruebas.
+4. Desplegar únicamente Hosting y reglas:
+   ```bash
+   npx firebase-tools deploy --only hosting,firestore:rules
+   ```
+5. Usar la URL gratuita `web.app` o `firebaseapp.com`. No comprar dominio.
+6. Verificar el acceso desde una sesión sin invitación, con una invitación usada y con una cuenta miembro.
+7. Confirmar en la consola que el proyecto sigue en Spark y que no existe cuenta de facturación vinculada.
+
+No desplegar reglas sin pruebas ni invitar a los diez miembros mientras la autenticación y los permisos no estén comprobados.
 
 ## Fuentes oficiales
 
-- [Autenticación anónima web](https://firebase.google.com/docs/auth/web/anonymous-auth)
-- [Reglas de seguridad de Firestore](https://firebase.google.com/docs/firestore/security/rules-conditions)
-- [Planes Firebase](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)
-- [Cuotas de Firebase Hosting](https://firebase.google.com/docs/hosting/usage-quotas-pricing)
+- [Planes Firebase Spark y Blaze](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)
+- [Autenticación anónima en web](https://firebase.google.com/docs/auth/web/anonymous-auth)
+- [Cuotas y precios de Hosting](https://firebase.google.com/docs/hosting/usage-quotas-pricing)
+- [Configuración del SDK web](https://firebase.google.com/docs/web/setup)
+- [Reglas de seguridad de Firestore](https://firebase.google.com/docs/firestore/security/get-started)
