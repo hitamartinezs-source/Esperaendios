@@ -34,6 +34,7 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 - Si se alcanza una cuota gratuita, se acepta que la función quede temporalmente detenida; no se paga para ampliarla.
 - No se recogen explicaciones ni detalles íntimos de las caídas.
 - Los miembros pueden consultar el calendario del grupo, pero solo modificar sus propias marcas.
+- Las fechas marcadas son información personal delicada en este contexto. Debe explicarse claramente a todos antes de usar datos reales; marcar es voluntario y no se guardan motivos ni detalles.
 - No hay rankings ni comparaciones. Un día sin marca no demuestra por sí solo que no haya habido una caída.
 
 ## Próximos pasos
