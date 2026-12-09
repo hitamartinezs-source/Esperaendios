@@ -398,7 +398,8 @@ if (!firebaseConfigured) {
       try {
         const ref = dbSdk.doc(db, "members", ownMemberId, "falls", day);
         if (marked) {
-          const dayDate = new Date(day + "T00:00:00.000Z");
+          const [year, month, date] = day.split("-").map(Number);
+          const dayDate = new Date(year, month - 1, date);
           await dbSdk.setDoc(ref, { day: dbSdk.Timestamp.fromDate(dayDate), marked: true });
         } else {
           await dbSdk.deleteDoc(ref);
