@@ -2,53 +2,62 @@
 
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
-Proyecto web católico para acompañarse en la fe, con una primera versión deliberadamente reducida a dos herramientas: calendario personal y ayuda inmediata.
+Primera versión centrada en dos funciones: calendario de caídas y ayuda inmediata, con el objetivo de crear una comunidad privada de diez miembros.
 
-## Estado actual
+## Estado real
 
-**Primera versión básica en construcción.** El prototipo actual contiene:
+**Interfaz y primera integración Firebase preparadas; proyecto Firebase todavía no configurado ni desplegado.**
 
-- **Calendario personal:** vista mensual, navegación entre meses, marcas que se pueden deshacer, botón para marcar o desmarcar hoy y recuento del mes y del total. Las fechas futuras no se pueden marcar.
-- **Ayuda inmediata:** pasos concretos para cambiar de contexto, apartarse del estímulo, hacer algo saludable y buscar compañía de confianza. Incluye una orientación compasiva para después de una caída, sin pedir detalles íntimos.
-- **Respiración guiada:** ejercicio de 60 segundos con controles para comenzar, pausar y reiniciar.
-- **Acompañamiento espiritual:** oración breve y cita bíblica.
-- Diseño adaptable a móvil y ordenador, controles accesibles y tema del sistema.
+- **Calendario:** vista mensual, marcar/desmarcar días, botón para marcar hoy, recuento y bloqueo de fechas futuras.
+- **Necesito ayuda:** pasos concretos para salir de una situación de riesgo, respiración guiada de 60 segundos, oración breve y cita bíblica.
+- **Acceso privado preparado:** pantalla de invitación, alta con nombre visible y autenticación anónima de Firebase (sin correo ni contraseña).
+- **Calendario compartido preparado:** selector de miembros, lectura de calendarios del grupo y escritura limitada al calendario propio mediante Firestore.
+- **Administración básica preparada:** un miembro con rol de administrador puede crear invitaciones de un solo uso, con caducidad de siete días.
+- Diseño adaptable a móvil, controles accesibles y soporte PWA básico.
 
-### Limitaciones que se muestran en la propia web
+### Qué funciona hoy y qué no
 
-- Las marcas se guardan únicamente en el almacenamiento local del navegador.
-- No hay todavía cuentas, invitaciones, sincronización entre dispositivos ni calendario compartido entre los diez miembros.
-- El botón de apoyo grupal anónimo todavía no está conectado; la web lo indica expresamente y no simula notificaciones.
-- No se ha desplegado como web privada. No publicar datos personales ni utilizar esta versión como sistema de registro compartido.
+- Si `firebase-config.js` conserva los valores de ejemplo, la web funciona en **modo de demostración local**: las marcas solo se guardan en ese navegador.
+- El modo Firebase está programado, pero no puede funcionar hasta crear el proyecto, añadir su configuración web, habilitar Authentication anónima y Firestore, y desplegar reglas probadas.
+- `firestore.rules` es un borrador de seguridad. **No desplegarlo todavía sin probarlo con Firebase Emulator Suite.**
+- No hay aún proyecto Firebase, URL `web.app`, cuentas de miembros ni datos compartidos reales.
+- No está implementado el acceso desde varios dispositivos mediante código temporal ni la recuperación de cuenta.
+- El aviso anónimo al grupo cuando alguien necesita apoyo todavía no está conectado.
+- No se ha publicado la aplicación como web privada. No introducir datos reales ni invitar al grupo hasta superar las pruebas.
 
-## Prioridades inmediatas
+## Coste y privacidad
 
-1. Confirmar una infraestructura gratuita de verdad, sin tarjeta, sin facturación automática y sin posibilidad de cargos.
-2. Implementar acceso privado por invitación individual, sin correo obligatorio.
-3. Implementar almacenamiento compartido y autorización por miembro; cada usuario solo podrá modificar sus propias marcas.
-4. Implementar el aviso de apoyo anónimo y temporal, sin conservar un historial identificable.
-5. Probar seguridad, privacidad y funcionamiento en móvil antes de invitar a nadie.
+- **Coste total previsto: 0 €.** Mantener Firebase en Spark; no vincular facturación, no introducir tarjeta y no actualizar a Blaze.
+- Hosting, Authentication anónima y Firestore se usarán únicamente dentro de las cuotas gratuitas.
+- Si se alcanza una cuota gratuita, se acepta que la función quede temporalmente detenida; no se paga para ampliarla.
+- No se recogen explicaciones ni detalles íntimos de las caídas.
+- Los miembros pueden consultar el calendario del grupo, pero solo modificar sus propias marcas.
+- No hay rankings ni comparaciones. Un día sin marca no demuestra por sí solo que no haya habido una caída.
 
-## Condiciones no negociables
+## Próximos pasos
 
-- **Coste total: 0 €.** No contratar dominios, hosting, bases de datos, servicios, licencias ni planes de pago. No introducir tarjetas ni activar facturación.
-- Comunidad inicial de diez miembros, incluidos menores y adultos.
-- No recopilar detalles íntimos ni explicaciones sobre las caídas.
-- No crear clasificaciones ni comparaciones entre miembros.
-- Un día sin marca no debe interpretarse automáticamente como un día sin caída.
-- No habilitar el acceso público a los datos del grupo.
+1. Configurar el proyecto Firebase Spark del propietario.
+2. Probar reglas de invitaciones, sesiones y calendarios en Emulator Suite.
+3. Inicializar la cuenta administradora y probar la creación/caducidad/uso único de invitaciones.
+4. Probar aislamiento de datos, móvil y sesiones antes de invitar a los nueve amigos.
+5. Terminar el flujo para añadir dispositivos y recuperar el acceso.
+6. Implementar el aviso anónimo de apoyo solo después de diseñar y probar su caducidad y privacidad.
 
-## Pruebas
+## Documentación y pruebas
 
-- [Lista de comprobación de la primera versión](docs/PRUEBAS_MVP.md)
-- [Preparación de Firebase para el MVP](docs/CONFIGURACION_FIREBASE_MVP.md)
-- `firestore.rules`: borrador restrictivo, pendiente de pruebas en emulador (no desplegar todavía).
-- `firebase.json`: configuración inicial de Hosting y Firestore.
+- [Configuración de Firebase Spark y despliegue sin coste](docs/CONFIGURACION_FIREBASE_MVP.md)
+- [Pruebas de aceptación del MVP](docs/PRUEBAS_MVP.md)
+- [Modelo de datos y permisos](docs/MODELO_DATOS_Y_PERMISOS.md)
+- [Autenticación e invitaciones](docs/AUTENTICACION_E_INVITACIONES.md)
+- [Pruebas de seguridad y privacidad](docs/PRUEBAS_ACEPTACION_SEGURIDAD.md)
 
-## Estructura
+## Archivos principales
 
-- `index.html`: interfaz de la primera versión.
-- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA básico.
-- `docs/`: decisiones técnicas, modelo de permisos y especificaciones de seguridad de las fases posteriores.
+- `index.html`: interfaz.
+- `firebase-config.js`: plantilla de configuración pública Firebase (no contiene secretos).
+- `firebase-app.js`: acceso por invitación y sincronización preparada.
+- `firestore.rules`: borrador pendiente de pruebas.
+- `firebase.json`: Hosting.
+- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA.
 
-Para probar el prototipo local, abre `index.html` en un navegador. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
+Para probar el prototipo local sin Firebase, abre `index.html` en un navegador. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
