@@ -1,4 +1,5 @@
-// BORRADOR DE SEGURIDAD: no desplegar hasta superar las pruebas con Firebase Emulator Suite.\nrules_version = '2';
+// BORRADOR DE SEGURIDAD: no desplegar hasta superar las pruebas con Firebase Emulator Suite.
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -99,7 +100,12 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.auth.uid == uid
         && validAccessShape()
-        && ((('inviteId' in request.resource.data)\n          && !('deviceCodeId' in request.resource.data)\n          && claimedInvitation())\n          || (('deviceCodeId' in request.resource.data)\n          && !('inviteId' in request.resource.data)\n          && claimedDeviceCode()));
+        && ((('inviteId' in request.resource.data)
+          && !('deviceCodeId' in request.resource.data)
+          && claimedInvitation())
+          || (('deviceCodeId' in request.resource.data)
+          && !('inviteId' in request.resource.data)
+          && claimedDeviceCode()));
 
       // Only the administrator can revoke a device or change its role.
       allow update: if admin()
