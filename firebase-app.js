@@ -3,6 +3,7 @@ import { firebaseConfig, firebaseConfigured } from "./firebase-config.js";
 const $ = id => document.getElementById(id);
 const gate = $("accessGate");
 const form = $("inviteForm");
+const deviceForm = $("deviceForm");
 const status = $("accessStatus");
 
 if (!firebaseConfigured) {
@@ -32,6 +33,8 @@ if (!firebaseConfigured) {
     let calendarUnsubs = new Map();
     let membersUnsub = null;
     let inviteCodeToCopy = "";
+    let deviceCodeToCopy = "";
+    let currentRole = "member";
 
     function showGate(message) {
       document.body.classList.add("auth-required");
@@ -125,7 +128,9 @@ if (!firebaseConfigured) {
       selectedMemberId = ownMemberId;
       window.ESPERA_APPLY_REMOTE_MARKS?.({}, ownMemberId, ownMemberId);
       showApp();
+      currentRole = access.role;
       $("adminInvitePanel").hidden = access.role !== "admin";
+      $("deviceCodePanel").hidden = false;
       startCalendarSync();
       status.textContent = "";
     }
@@ -184,6 +189,106 @@ if (!firebaseConfigured) {
           : (error?.message || "No se ha podido completar el acceso. Inténtalo de nuevo.");
       } finally {
         submit.disabled = false;
+      }
+    });
+
+    $("showDeviceForm").addEventListener("click", () => {
+      form.hidden = true;
+      $("showDeviceForm").hidden = true;
+      deviceForm.hidden = false;
+      status.textContent = "Introduce el código temporal generado desde tu otro dispositivo.";
+      $("deviceCode").focus();
+    });
+
+    $("backInviteForm").addEventListener("click", () => {
+      deviceForm.hidden = true;
+      form.hidden = false;
+      $("showDeviceForm").hidden = false;
+      status.textContent = "";
+    });
+
+    deviceForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const code = $("deviceCode").value.trim();
+      if (!/^[A-Za-z0-9_-]{32,64}$/.test(code)) {
+        status.textContent = "Comprueba el código temporal.";
+        return;
+      }
+      const submit = $("deviceSubmit");
+      submit.disabled = true;
+      status.textContent = "Vinculando este dispositivo…";
+      try {
+        if (!auth.currentUser) await authSdk.signInAnonymously(auth);
+        const user = auth.currentUser;
+        const codeRef = dbSdk.doc(db, "deviceCodes", code);
+        const accessRef = dbSdk.doc(db, "memberAccess", user.uid);
+        await dbSdk.runTransaction(db, async transaction => {
+          const codeSnap = await transaction.get(codeRef);
+          const accessSnap = await transaction.get(accessRef);
+          if (accessSnap.exists()) throw new Error("Esta sesión ya está vinculada a una cuenta.");
+          if (!codeSnap.exists()) throw new Error("El código no existe o ya se ha utilizado.");
+          const deviceCode = codeSnap.data();
+          if (deviceCode.used !== false || !deviceCode.expiresAt || deviceCode.expiresAt.toMillis() <= Date.now())
+            throw new Error("El código ha caducado o ya se ha utilizado.");
+          if (typeof deviceCode.memberId !== "string" || !["admin", "member"].includes(deviceCode.role))
+            throw new Error("El código temporal no es válido.");
+          transaction.update(codeRef, {
+            used: true,
+            claimedByUid: user.uid,
+            usedAt: dbSdk.serverTimestamp()
+          });
+          transaction.set(accessRef, {
+            memberId: deviceCode.memberId,
+            role: deviceCode.role,
+            active: true,
+            createdAt: dbSdk.serverTimestamp(),
+            deviceCodeId: code
+          });
+        });
+        await loadAccount(user);
+      } catch (error) {
+        status.textContent = error?.message?.includes("permission")
+          ? "No se ha podido vincular el dispositivo. Comprueba las reglas de seguridad."
+          : (error?.message || "No se ha podido vincular el dispositivo.");
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    $("createDeviceCodeBtn").addEventListener("click", async () => {
+      const button = $("createDeviceCodeBtn");
+      button.disabled = true;
+      $("deviceCodeStatus").textContent = "Generando código temporal…";
+      try {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        const code = btoa(String.fromCharCode(...bytes)).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        const expiresAt = dbSdk.Timestamp.fromDate(new Date(Date.now() + 30 * 60 * 1000));
+        await dbSdk.setDoc(dbSdk.doc(db, "deviceCodes", code), {
+          memberId: ownMemberId,
+          role: currentRole,
+          expiresAt,
+          used: false,
+          createdAt: dbSdk.serverTimestamp()
+        });
+        deviceCodeToCopy = code;
+        $("deviceCodeOutput").textContent = code;
+        $("deviceCodeOutput").hidden = false;
+        $("copyDeviceCodeBtn").hidden = false;
+        $("deviceCodeStatus").textContent = "Código válido durante 30 minutos y para un solo uso. Introdúcelo únicamente en tu otro dispositivo.";
+      } catch {
+        $("deviceCodeStatus").textContent = "No se ha podido generar el código. Inténtalo de nuevo.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("copyDeviceCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(deviceCodeToCopy);
+        $("deviceCodeStatus").textContent = "Código copiado. Úsalo en tu otro dispositivo antes de que caduque.";
+      } catch {
+        $("deviceCodeStatus").textContent = "Selecciona y copia el código que aparece arriba.";
       }
     });
 
