@@ -1,0 +1,180 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function activeMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && get(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.active == true;
+    }
+
+    function admin() {
+      return activeMember()
+        && get(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function ownsMember(memberId) {
+      return activeMember()
+        && get(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == memberId;
+    }
+
+    function validAccessShape() {
+      return request.resource.data.keys().hasOnly([
+          'memberId', 'role', 'active', 'createdAt', 'inviteId', 'deviceCodeId'
+        ])
+        && request.resource.data.memberId is string
+        && request.resource.data.role == 'member'
+        && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function claimedInvitation() {
+      return 'inviteId' in request.resource.data
+        && existsAfter(/databases/$(database)/documents/invitations/$(request.resource.data.inviteId))
+        && getAfter(/databases/$(database)/documents/invitations/$(request.resource.data.inviteId)).data.status == 'used'
+        && getAfter(/databases/$(database)/documents/invitations/$(request.resource.data.inviteId)).data.claimedByUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/invitations/$(request.resource.data.inviteId)).data.memberId == request.resource.data.memberId;
+    }
+
+    function claimedDeviceCode() {
+      return 'deviceCodeId' in request.resource.data
+        && existsAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId))
+        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.used == true
+        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.claimedByUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/deviceCodes/$(request.resource.data.deviceCodeId)).data.memberId == request.resource.data.memberId;
+    }
+
+    // Public, non-sensitive member card. Never put auth UIDs or recovery data here.
+    match /members/{memberId} {
+      allow get, list: if activeMember();
+
+      allow create: if signedIn()
+        && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == memberId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.inviteId is string
+        && request.resource.data.keys().hasOnly(['displayName', 'joinedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.joinedAt == request.time;
+
+      allow update: if ownsMember(memberId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32;
+
+      allow delete: if false;
+
+      match /falls/{dateId} {
+        // Every active member may see the group's calendar.
+        allow get, list: if activeMember();
+
+        // A member may only create a simple date marker in their own calendar.
+        // No explanation, notes, diagnosis or other sensitive detail is accepted.
+        allow create: if ownsMember(memberId)
+          && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['day', 'marked'])
+          && request.resource.data.keys().hasAll(['day', 'marked'])
+          && request.resource.data.day is timestamp
+          && request.resource.data.day <= request.time
+          && request.resource.data.marked == true;
+
+        // Toggling a mark is a delete followed by a create.
+        allow update: if false;
+        allow delete: if ownsMember(memberId);
+      }
+    }
+
+    // Private authorization record: one per device/session. Members cannot list
+    // other devices' records or change their own role/permissions.
+    match /memberAccess/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || admin());
+      allow list: if admin();
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && validAccessShape()
+        && (claimedInvitation() || claimedDeviceCode());
+
+      // Only the administrator can revoke a device or change its role.
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active', 'role'])
+        && request.resource.data.active is bool
+        && request.resource.data.role in ['admin', 'member'];
+
+      allow delete: if admin();
+    }
+
+    // Invitation IDs are high-entropy secret codes. No listing is permitted.
+    match /invitations/{inviteId} {
+      allow get: if signedIn()
+        && resource.data.status == 'active'
+        && resource.data.expiresAt > request.time;
+
+      allow list: if admin();
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'status', 'createdAt'])
+        && request.resource.data.memberId is string
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.status == 'active'
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedByUid', 'usedAt'])
+        && request.resource.data.status == 'used'
+        && request.resource.data.claimedByUid == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == resource.data.memberId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.inviteId == inviteId;
+
+      allow delete: if admin();
+    }
+
+    // One-use code created by an existing member to add another device.
+    // The code itself is the random document ID and must never be listed.
+    match /deviceCodes/{codeId} {
+      allow get: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time;
+
+      allow list: if false;
+
+      allow create: if ownsMember(request.resource.data.memberId)
+        && codeId.matches('^[A-Za-z0-9_-]{32,64}$')
+        && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'used', 'createdAt'])
+        && request.resource.data.memberId is string
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(30, 'm')
+        && request.resource.data.used == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'claimedByUid', 'usedAt'])
+        && request.resource.data.used == true
+        && request.resource.data.claimedByUid == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == resource.data.memberId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.deviceCodeId == codeId;
+
+      allow delete: if ownsMember(resource.data.memberId);
+    }
+
+    // Default deny for every collection not explicitly described above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
