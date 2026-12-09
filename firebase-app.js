@@ -33,6 +33,7 @@ if (!firebaseConfigured) {
     let calendarUnsubs = new Map();
     let membersUnsub = null;
     let accessUnsub = null;
+    let ownAccessUnsub = null;
     let accessRecords = [];
     let inviteCodeToCopy = "";
     let deviceCodeToCopy = "";
@@ -54,6 +55,8 @@ if (!firebaseConfigured) {
       membersUnsub = null;
       if (accessUnsub) accessUnsub();
       accessUnsub = null;
+      if (ownAccessUnsub) ownAccessUnsub();
+      ownAccessUnsub = null;
       accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
       calendarUnsubs.clear();
@@ -168,6 +171,25 @@ if (!firebaseConfigured) {
       });
     }
 
+    function watchOwnAccess(userId) {
+      if (ownAccessUnsub) ownAccessUnsub();
+      ownAccessUnsub = dbSdk.onSnapshot(dbSdk.doc(db, "memberAccess", userId), snapshot => {
+        if (!snapshot.exists() || snapshot.data().active !== true) {
+          stopCalendarSync();
+          showGate("El acceso de este dispositivo ha sido revocado. Contacta con el administrador.");
+          return;
+        }
+        const updatedRole = snapshot.data().role;
+        if (updatedRole && updatedRole !== currentRole) {
+          currentRole = updatedRole;
+          $("adminInvitePanel").hidden = updatedRole !== "admin";
+          $("deviceAdminPanel").hidden = updatedRole !== "admin";
+          if (updatedRole === "admin") startDeviceAdminWatch();
+          else if (accessUnsub) { accessUnsub(); accessUnsub = null; }
+        }
+      }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido comprobar el estado de este dispositivo."));
+    }
+
     async function loadAccount(user) {
       const accessRef = dbSdk.doc(db, "memberAccess", user.uid);
       const accessSnap = await dbSdk.getDoc(accessRef);
@@ -194,6 +216,7 @@ if (!firebaseConfigured) {
       $("deviceAdminPanel").hidden = access.role !== "admin";
       startCalendarSync();
       if (access.role === "admin") startDeviceAdminWatch();
+      watchOwnAccess(user.uid);
       status.textContent = "";
     }
 
