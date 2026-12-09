@@ -58,13 +58,14 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 ## Archivos principales
 
 - `index.html`: interfaz.
+- `scripts/serve.mjs`: servidor local sin dependencias para probar la web en el navegador.
 - `firebase-config.js`: plantilla de configuración pública Firebase (no contiene secretos).
 - `firebase-app.js`: acceso por invitación y sincronización preparada.
 - `firestore.rules`: borrador pendiente de pruebas.
 - `firebase.json`: Hosting.
 - `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA.
 
-Para probar el prototipo local sin Firebase, abre `index.html` en un navegador. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
+Para probar el prototipo local sin Firebase, instala Node.js 22 o superior y ejecuta `npm run dev`. Abre `http://127.0.0.1:4173` en el navegador. No hace falta instalar dependencias. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
 
 
 ## Revisión de seguridad
