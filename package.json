@@ -1,0 +1,8 @@
+{
+  "name": "espera-en-dios",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-mvp.mjs"
+  }
+}
