@@ -3,13 +3,15 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [html, app, config, rules, hosting, sw] = await Promise.all([
+const [html, app, config, rules, hosting, sw, serverSource, packageSource] = await Promise.all([
   read("index.html"),
   read("firebase-app.js"),
   read("firebase-config.js"),
   read("firestore.rules"),
   read("firebase.json"),
-  read("sw.js")
+  read("sw.js"),
+  read("scripts/serve.mjs"),
+  read("package.json")
 ]);
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -23,6 +25,11 @@ for (const source of inlineScripts) new vm.Script(source);
 const appWithoutImports = app.replace(/^import\s+[^;]+;\s*$/gm, "");
 new vm.Script("(async function(){\n" + appWithoutImports + "\n})");
 new vm.Script(config.replace(/^export const /gm, "const "));
+
+const packageJson = JSON.parse(packageSource);
+assert.equal(packageJson.scripts.dev, "node scripts/serve.mjs", "Debe existir el comando de vista previa local");
+assert.equal(packageJson.scripts.check, "node scripts/check-mvp.mjs", "Debe existir el comando de comprobación");
+new vm.Script(serverSource.replace(/^import .*;\\s*$/gm, ""));
 
 const firebase = JSON.parse(hosting);
 assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raíz");
