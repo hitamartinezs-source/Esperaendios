@@ -126,6 +126,70 @@ service cloud.firestore {
 
       allow list: if admin();
       allow create: if admin()
+        && inviteId.matches('^[A-Za-z0-9_-]{20,64}
+        && request.resource.data.memberId is string
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(30, 'd')
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.status == 'active'
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedByUid', 'usedAt'])
+        && request.resource.data.status == 'used'
+        && request.resource.data.claimedByUid == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == resource.data.memberId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.inviteId == inviteId;
+
+      allow delete: if admin();
+    }
+
+    // One-use code created by an existing member to add another device.
+    // The code itself is the random document ID and must never be listed.
+    match /deviceCodes/{codeId} {
+      allow get: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time;
+
+      allow list: if false;
+
+      allow create: if ownsMember(request.resource.data.memberId)
+        && codeId.matches('^[A-Za-z0-9_-]{32,64}$')
+        && request.resource.data.keys().hasOnly(['memberId', 'role', 'expiresAt', 'used', 'createdAt'])
+        && request.resource.data.memberId is string
+        && request.resource.data.role == get(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.role
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(30, 'm')
+        && request.resource.data.used == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.used == false
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'claimedByUid', 'usedAt'])
+        && request.resource.data.used == true
+        && request.resource.data.claimedByUid == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && existsAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.memberId == resource.data.memberId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.deviceCodeId == codeId
+        && getAfter(/databases/$(database)/documents/memberAccess/$(request.auth.uid)).data.role == resource.data.role;
+
+      allow delete: if ownsMember(resource.data.memberId);
+    }
+
+    // Default deny for every collection not explicitly described above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+)
         && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'status', 'createdAt'])
         && request.resource.data.memberId is string
         && request.resource.data.expiresAt is timestamp
