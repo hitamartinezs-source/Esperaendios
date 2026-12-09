@@ -80,6 +80,9 @@ b.addEventListener('click',()=>{if(future)return;if(marks[k])delete marks[k];els
 }
 $('markedTotal').textContent=Object.values(marks).filter(Boolean).length;
 $('monthCount').textContent=monthMarks+' este mes';
+const todayKey=key(now.getFullYear(),now.getMonth(),now.getDate());
+$('markTodayBtn').textContent=marks[todayKey]?'Quitar marca de hoy':'Marcar hoy';
+$('markTodayBtn').setAttribute('aria-pressed',String(!!marks[todayKey]));
 }
 function monthMove(delta){shown.setMonth(shown.getMonth()+delta);render()}
 $('prevMonth').addEventListener('click',()=>monthMove(-1));$('nextMonth').addEventListener('click',()=>monthMove(1));
