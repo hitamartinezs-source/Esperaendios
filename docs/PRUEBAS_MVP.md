@@ -57,7 +57,7 @@ Esta lista sirve para comprobar el prototipo antes de compartirlo. Las pruebas s
 - [ ] Un miembro no puede crear, cambiar ni borrar marcas de otro miembro.
 - [ ] Un miembro puede crear y borrar únicamente sus propias marcas.
 - [ ] Las reglas rechazan cualquier campo adicional en una marca (texto, motivo o nota).
-- [ ] Una fecha futura se rechaza también en el servidor, aunque alguien manipule la interfaz.
+- [ ] La interfaz bloquea fechas futuras y las reglas rechazan una marca cuyo timestamp esté por delante de la hora del servidor.
 - [ ] Los documentos privados de autorización no se pueden listar ni leer por otros miembros.
 - [ ] Un miembro activo puede generar un código de dispositivo de un solo uso, válido durante 30 minutos.
 - [ ] El código temporal permite vincular otro dispositivo al mismo miembro sin pedir correo ni contraseña.
