@@ -39,6 +39,13 @@ html[data-theme=dark] .access-card input,html[data-theme=dark] .calendar-member 
 <button class="btn" id="inviteSubmit" type="submit">Entrar en la comunidad</button>
 </form>
 <p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
+<button class="btn soft" id="showDeviceForm" type="button">Ya tengo cuenta: vincular este dispositivo</button>
+<form id="deviceForm" hidden>
+<label for="deviceCode">Código temporal de tu otro dispositivo</label>
+<input id="deviceCode" name="deviceCode" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Pega el código temporal">
+<button class="btn" id="deviceSubmit" type="submit">Vincular dispositivo</button>
+<button class="btn soft" id="backInviteForm" type="button">Volver a la invitación</button>
+</form>
 <p class="muted">Si todavía no tienes invitación, solicítala al administrador. No compartas tu código con nadie.</p>
 </div></section>
 <main>
@@ -54,7 +61,7 @@ html[data-theme=dark] .access-card input,html[data-theme=dark] .calendar-member 
 <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p></div>
 <aside class="card"><h3>Tu camino, sin juicios</h3><div class="stat" id="markedTotal">0</div><p class="muted">Días marcados en este dispositivo</p><div class="notice">Una marca no define quién eres. Este calendario no mide tu valor ni sustituye el acompañamiento de una persona de confianza.</div><h3 style="margin-top:20px">Un paso para hoy</h3><p class="muted">Si has tenido un día difícil, no te quedes atrapado en la culpa. Respira, pide ayuda si la necesitas y vuelve a empezar.</p><button class="btn" id="goHelp">Abrir ayuda</button></aside>
 </div>
-<div class="notice" id="storageNotice"><strong>Modo de prueba local:</strong> las marcas se guardan solo en este navegador. Todavía no se comparten con los demás miembros ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div><div class="notice" id="adminInvitePanel" hidden><strong>Administración · invitaciones</strong><p class="muted">Crea un código de un solo uso, válido durante siete días.</p><button class="btn" id="createInviteBtn" type="button">Crear invitación</button><code id="inviteOutput" hidden></code><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar código</button><p class="muted" id="inviteAdminStatus" role="status"></p></div>
+<div class="notice" id="storageNotice"><strong>Modo de prueba local:</strong> las marcas se guardan solo en este navegador. Todavía no se comparten con los demás miembros ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div><div class="notice" id="adminInvitePanel" hidden><strong>Administración · invitaciones</strong><p class="muted">Crea un código de un solo uso, válido durante siete días.</p><button class="btn" id="createInviteBtn" type="button">Crear invitación</button><code id="inviteOutput" hidden></code><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar código</button><p class="muted" id="inviteAdminStatus" role="status"></p></div><div class="notice" id="deviceCodePanel" hidden><strong>Añadir otro dispositivo</strong><p class="muted">Genera un código temporal de un solo uso para vincular otro móvil, tableta u ordenador a tu cuenta. Caduca en 30 minutos.</p><button class="btn" id="createDeviceCodeBtn" type="button">Generar código temporal</button><code id="deviceCodeOutput" hidden></code><button class="btn soft" id="copyDeviceCodeBtn" type="button" hidden>Copiar código</button><p class="muted" id="deviceCodeStatus" role="status"></p></div>
 </section>
 <section class="view" id="helpView" role="tabpanel" aria-labelledby="tabHelp" hidden>
 <div class="layout">
