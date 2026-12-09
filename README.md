@@ -13,6 +13,7 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 - **Acceso privado preparado:** pantalla de invitación, alta con nombre visible y autenticación anónima de Firebase (sin correo ni contraseña).
 - **Calendario compartido preparado:** selector de miembros, lectura de calendarios del grupo y escritura limitada al calendario propio mediante Firestore.
 - **Administración básica preparada:** un miembro con rol de administrador puede crear invitaciones de un solo uso, con caducidad de siete días.
+- **Varios dispositivos preparados:** un miembro puede generar un código temporal de un solo uso (30 minutos) para vincular otro dispositivo; el rol de administrador también se conserva.
 - Diseño adaptable a móvil, controles accesibles y soporte PWA básico.
 
 ### Qué funciona hoy y qué no
@@ -21,7 +22,7 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 - El modo Firebase está programado, pero no puede funcionar hasta crear el proyecto, añadir su configuración web, habilitar Authentication anónima y Firestore, y desplegar reglas probadas.
 - `firestore.rules` es un borrador de seguridad. **No desplegarlo todavía sin probarlo con Firebase Emulator Suite.**
 - No hay aún proyecto Firebase, URL `web.app`, cuentas de miembros ni datos compartidos reales.
-- No está implementado el acceso desde varios dispositivos mediante código temporal ni la recuperación de cuenta.
+- El vínculo entre dispositivos está programado, pero todavía no se ha probado con Firebase Emulator Suite ni con un proyecto real. La recuperación de cuenta si se pierden todos los dispositivos sigue pendiente.
 - El aviso anónimo al grupo cuando alguien necesita apoyo todavía no está conectado.
 - No se ha publicado la aplicación como web privada. No introducir datos reales ni invitar al grupo hasta superar las pruebas.
 
