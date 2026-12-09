@@ -124,13 +124,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid 
 </section>
 
 <section class="page" id="formacion">
-  <div class="section-head"><div><span class="eyebrow">Aprender y crecer</span><h2>Formación</h2><p>Una mirada que une fe católica, conocimiento y hábitos saludables.</p></div></div>
-  <div class="grid">
-    <article class="card"><div class="icon">✝️</div><h3>Castidad y dignidad</h3><p>La castidad como integración de la sexualidad en la persona y aprendizaje del amor.</p><button class="btn outline" onclick="openReading('castidad')">Leer introducción</button></article>
-    <article class="card"><div class="icon">🧠</div><h3>Comprender los hábitos</h3><p>Desencadenantes, emociones, rutinas y estrategias para responder de otra manera.</p><button class="btn outline" onclick="openReading('habitos')">Leer introducción</button></article>
-    <article class="card"><div class="icon">🤝</div><h3>Cuando necesito ayuda</h3><p>Cómo hablar con alguien de confianza y cuándo buscar acompañamiento profesional.</p><button class="btn outline" onclick="openReading('ayuda')">Leer introducción</button></article>
-  </div>
-  <div class="panel" id="readingPanel"><h3>Una formación sin miedo ni vergüenza</h3><p class="muted">Selecciona un tema para leer una introducción. En futuras versiones añadiremos materiales revisados y referencias al Catecismo de la Iglesia Católica.</p></div>
+ <div class="section-head"><div><span class="eyebrow">Aprender y crecer</span><h2>Formación</h2><p>Fe católica, libertad personal y hábitos saludables, explicados con respeto y sin vergüenza.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="icon">🤍</div><h3>Castidad y pureza del corazón</h3><p>Una virtud que integra afectos, deseos y decisiones en el amor.</p><button class="btn outline" onclick="openReading('castidad')">Abrir tema</button></article>
+  <article class="card"><div class="icon">🌿</div><h3>Sexualidad según la Iglesia católica</h3><p>Dignidad de la persona, cuerpo, afectividad y vocación al amor.</p><button class="btn outline" onclick="openReading('sexualidad')">Abrir tema</button></article>
+  <article class="card"><div class="icon">🙏</div><h3>Oración y relación con Dios</h3><p>Aprender a rezar y cultivar una relación confiada con el Señor.</p><button class="btn outline" onclick="openReading('oracion')">Abrir tema</button></article>
+  <article class="card"><div class="icon">🌹</div><h3>Virgen María y los santos</h3><p>Ejemplos de fe, entrega, perseverancia y confianza en Dios.</p><button class="btn outline" onclick="openReading('maria')">Abrir tema</button></article>
+  <article class="card"><div class="icon">🛡️</div><h3>Lucha contra las tentaciones</h3><p>Discernimiento, libertad, decisiones concretas y búsqueda de apoyo.</p><button class="btn outline" onclick="openReading('tentaciones')">Abrir tema</button></article>
+  <article class="card"><div class="icon">🧠</div><h3>Psicología, hábitos y autocontrol</h3><p>Emociones, desencadenantes y herramientas para construir hábitos.</p><button class="btn outline" onclick="openReading('habitos')">Abrir tema</button></article>
+ </div>
+ <div class="panel" id="readingPanel"><h3>Una formación sin miedo ni vergüenza</h3><p class="muted">Selecciona un tema para leer una introducción. Los materiales completos se revisarán con fuentes fiables, diferenciando doctrina católica y conocimiento psicológico.</p></div>
 </section>
 
 <section class="page" id="oracion">
@@ -196,9 +199,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('.more-wrap')){moreMe
 document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('es-ES',{dateStyle:'long'}).format(new Date());
 
 const readings={
-castidad:['Castidad y dignidad','En la tradición católica, la castidad no significa despreciar el cuerpo ni negar la sexualidad. Es una virtud que integra los deseos, afectos y decisiones en el amor y el respeto a la dignidad propia y ajena. El Catecismo de la Iglesia Católica, especialmente los números 2337–2350, desarrolla esta enseñanza. La formación debe vivirse con prudencia, libertad, acompañamiento y sin humillar a nadie.'],
-habitos:['Comprender los hábitos','Los hábitos suelen estar conectados con contextos, emociones y recompensas. Puede ayudar observar qué ocurre antes de una conducta: cansancio, estrés, soledad, aburrimiento o uso del móvil a ciertas horas. En vez de depender solo de la fuerza de voluntad, prueba a cambiar el entorno, preparar una actividad alternativa y pedir apoyo. Si sientes pérdida de control o sufrimiento, un profesional cualificado puede acompañarte.'],
-ayuda:['Pedir ayuda también es fortaleza','Puedes hablar con una persona adulta de confianza, un sacerdote prudente o un profesional de la psicología. No necesitas compartir detalles íntimos con un grupo para recibir apoyo. Si eres menor, busca un adulto seguro que respete tu bienestar y privacidad.']
+castidad:['Castidad y dignidad','En la tradición católica, la castidad no significa despreciar el cuerpo ni negar la sexualidad. Es una virtud que integra deseos, afectos y decisiones en el amor y el respeto a la dignidad propia y ajena. El Catecismo de la Iglesia Católica, especialmente los números 2337–2350, desarrolla esta enseñanza.'],
+sexualidad:['Sexualidad y dignidad humana','La enseñanza católica presenta la sexualidad como una dimensión de la persona, llamada a vivirse desde el amor, el respeto y la responsabilidad. Este tema se desarrollará con referencias al Catecismo y evitando simplificaciones o culpabilizar a nadie.'],
+oracion:['Oración y relación con Dios','La oración puede ser alabanza, petición, acción de gracias, intercesión o silencio. No consiste en encontrar siempre palabras perfectas, sino en presentarse ante Dios con sinceridad y aprender a escuchar su Palabra.'],
+maria:['María y los santos','La Iglesia propone a María y a los santos como compañeros y ejemplos de seguimiento de Cristo. La devoción auténtica conduce a Jesús y anima a vivir la fe en lo cotidiano.'],
+tentaciones:['Afrontar las tentaciones','Reconocer una situación difícil, detenerse, cambiar de contexto y buscar apoyo son pasos concretos que pueden ayudar. La vida espiritual no se basa en el miedo, sino en la libertad, la gracia y la perseverancia.'],
+habitos:['Comprender los hábitos','Los hábitos se relacionan con contextos, emociones y recompensas. Puede ayudar observar qué ocurre antes de una conducta: cansancio, estrés, soledad o aburrimiento. Cambiar el entorno, preparar alternativas y pedir apoyo son estrategias útiles. Si existe sufrimiento persistente, un profesional cualificado puede acompañarte.'],
+ayuda:['Pedir ayuda también es fortaleza','Puedes hablar con una persona adulta de confianza, un sacerdote prudente o un profesional de la psicología. No necesitas compartir detalles íntimos con un grupo para recibir apoyo.']
 };
 function openReading(k){let r=readings[k];document.getElementById('readingPanel').innerHTML='<h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="muted">Material introductorio. La versión definitiva incorporará fuentes y revisión especializada.</p>'}
 const prayers={
