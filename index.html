@@ -18,10 +18,29 @@ main{max-width:1040px;margin:26px auto;padding:0 18px 70px}.hero{background:radi
 @media(max-width:720px){header{padding:12px 16px}.header-note{display:none}main{margin:17px auto;padding:0 13px 40px}.layout{grid-template-columns:1fr}.hero{padding:28px 22px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}.day{min-height:43px}.card{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 html[data-theme=dark]{color-scheme:dark;--bg:#171f1b;--paper:#222c26;--ink:#e8e7df;--muted:#aab5ac;--green:#29483b;--line:#39483e;--shadow:0 12px 32px #0003}html[data-theme=dark] .iconbtn,html[data-theme=dark] .day,html[data-theme=dark] .help-step{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme=dark] .day.marked{background:#51322f;color:#f1d8d2}html[data-theme=dark] .prayer{background:#30382e;border-color:#4b5947}html[data-theme=dark] .prayer blockquote{color:#e8dfc9}html[data-theme=dark] .notice{background:#393426;color:#e8dfc9}
+
+.access-gate{max-width:520px;margin:9vh auto;padding:0 18px}.access-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}.access-card h1{font:32px Georgia,serif;margin:0 0 8px}.access-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}.access-card input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper);color:var(--ink)}.access-card button{margin-top:16px}.access-status{min-height:24px;color:var(--muted);font-size:13px;margin-top:12px}.auth-required main,.auth-required footer{display:none}.calendar-member{margin:12px 0}.calendar-member label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}.calendar-member select{max-width:100%;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink)}#adminInvitePanel{margin-top:15px}#inviteOutput{display:block;overflow-wrap:anywhere;background:#fff;padding:10px;border-radius:8px;margin-top:8px;color:#29483b;font-family:ui-monospace,monospace}
+html[data-theme=dark] .access-card input,html[data-theme=dark] .calendar-member select{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme=dark] #inviteOutput{background:#17251e;color:#e8e7df}
+
 </style>
 </head>
 <body>
 <header><div class="brand">ESPERA EN DIOS<small>VELAD Y ORAD · MT 26,41</small></div><div class="header-note">Un camino de esperanza, paso a paso</div></header>
+<section id="accessGate" class="access-gate" hidden aria-labelledby="accessTitle">
+<div class="access-card">
+<div class="eyebrow">Comunidad privada</div>
+<h1 id="accessTitle">Entra en Espera en Dios</h1>
+<p class="muted">Introduce tu invitación personal. No necesitas correo ni contraseña.</p>
+<form id="inviteForm">
+<label for="displayName">Nombre que verá el grupo</label>
+<input id="displayName" name="displayName" maxlength="32" autocomplete="nickname" required placeholder="Tu nombre visible">
+<label for="inviteCode">Código de invitación</label>
+<input id="inviteCode" name="inviteCode" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Pega aquí tu código">
+<button class="btn" id="inviteSubmit" type="submit">Entrar en la comunidad</button>
+</form>
+<p class="access-status" id="accessStatus" role="status" aria-live="polite"></p>
+<p class="muted">Si todavía no tienes invitación, solicítala al administrador. No compartas tu código con nadie.</p>
+</div></section>
 <main>
 <section class="hero" aria-labelledby="welcomeTitle"><div class="eyebrow">Un día a la vez</div><h1 id="welcomeTitle">No caminas solo.</h1><p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p><div class="verse">«Velad y orad para no caer en la tentación»</div><div class="ref">MATEO 26, 41</div></section>
 <div class="tabs" role="tablist" aria-label="Secciones principales"><button class="tab" id="tabCalendar" role="tab" aria-selected="true" aria-controls="calendarView">Mi calendario</button><button class="tab" id="tabHelp" role="tab" aria-selected="false" aria-controls="helpView">Necesito ayuda</button></div>
@@ -29,12 +48,13 @@ html[data-theme=dark]{color-scheme:dark;--bg:#171f1b;--paper:#222c26;--ink:#e8e7
 <div class="layout">
 <div class="card"><h2>Calendario personal</h2><p class="muted">Marca únicamente los días en los que has caído. Puedes cambiar una marca cuando quieras.</p>
 <div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Mes anterior">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="Mes siguiente">›</button></div>
+<div class="calendar-member" id="calendarMemberWrap" hidden><label for="calendarMemberSelect">Consultar el calendario de</label><select id="calendarMemberSelect" aria-label="Elegir calendario de un miembro"></select></div>
 <div class="calendar" id="calendarGrid" aria-label="Calendario mensual"></div><div class="legend"><span class="dot"></span> Día marcado como caída <span style="margin-left:auto" id="monthCount">0 este mes</span></div>
 <div class="btnrow"><button class="btn soft" id="todayBtn">Ir a hoy</button><button class="btn gold" id="markTodayBtn">Marcar hoy</button><button class="btn danger" id="clearMonthBtn">Borrar marcas de este mes</button></div>
 <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p></div>
 <aside class="card"><h3>Tu camino, sin juicios</h3><div class="stat" id="markedTotal">0</div><p class="muted">Días marcados en este dispositivo</p><div class="notice">Una marca no define quién eres. Este calendario no mide tu valor ni sustituye el acompañamiento de una persona de confianza.</div><h3 style="margin-top:20px">Un paso para hoy</h3><p class="muted">Si has tenido un día difícil, no te quedes atrapado en la culpa. Respira, pide ayuda si la necesitas y vuelve a empezar.</p><button class="btn" id="goHelp">Abrir ayuda</button></aside>
 </div>
-<div class="notice"><strong>Privacidad en esta primera versión:</strong> las marcas se guardan solo en este navegador. Todavía no se comparten con los demás miembros ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div>
+<div class="notice" id="storageNotice"><strong>Modo de prueba local:</strong> las marcas se guardan solo en este navegador. Todavía no se comparten con los demás miembros ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div><div class="notice" id="adminInvitePanel" hidden><strong>Administración · invitaciones</strong><p class="muted">Crea un código de un solo uso, válido durante siete días.</p><button class="btn" id="createInviteBtn" type="button">Crear invitación</button><code id="inviteOutput" hidden></code><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar código</button><p class="muted" id="inviteAdminStatus" role="status"></p></div>
 </section>
 <section class="view" id="helpView" role="tabpanel" aria-labelledby="tabHelp" hidden>
 <div class="layout">
@@ -53,7 +73,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#171f1b;--paper:#222c26;--ink:#e8e7
 <div class="notice"><strong>Sobre el apoyo del grupo:</strong> el aviso anónimo a los demás miembros todavía no está conectado. No enviaremos notificaciones falsas ni mostraremos que alguien ha pedido ayuda cuando no existe ese sistema.</div>
 </section>
 </main>
-<footer>ESPERA EN DIOS · «Velad y orad» (Mt 26, 41)<br>Primera versión básica · Tus marcas permanecen en este dispositivo.</footer>
+<footer>ESPERA EN DIOS · «Velad y orad» (Mt 26, 41)<br><span id="footerStorageNote">Primera versión básica · Tus marcas permanecen en este dispositivo.</span></footer>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -63,7 +83,8 @@ try{marks=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){marks=
 let shown=new Date();shown.setDate(1);
 const pad=n=>String(n).padStart(2,'0');
 const key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(marks))}catch(e){$('calendarStatus').textContent='No se han podido guardar los cambios en este navegador.'}}
+let remoteMode=false,remoteSelectedId=null,remoteOwnId=null;
+function save(){if(remoteMode)return;try{localStorage.setItem(storageKey,JSON.stringify(marks))}catch(e){$('calendarStatus').textContent='No se han podido guardar los cambios en este navegador.'}}
 function render(){
 const y=shown.getFullYear(),m=shown.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
 $('monthLabel').textContent=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(shown);
@@ -75,20 +96,20 @@ for(let d=1;d<=total;d++){
 const k=key(y,m,d),date=new Date(y,m,d);date.setHours(0,0,0,0);
 const future=date>now;
 if(marks[k])monthMarks++;
-const b=document.createElement('button');b.type='button';b.className='day'+(marks[k]?' marked':'')+(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?' today':'');b.textContent=d;b.disabled=future;b.setAttribute('aria-pressed',String(!!marks[k]));b.setAttribute('aria-label',d+' de '+$('monthLabel').textContent+(future?', fecha futura, no disponible':marks[k]?', marcado como caída':', sin marcar'));
-b.addEventListener('click',()=>{if(future)return;if(marks[k])delete marks[k];else marks[k]=true;save();render();$('calendarStatus').textContent='Marca actualizada para el día '+d+'.'});grid.append(b);
+const canEdit=!remoteMode||remoteSelectedId===remoteOwnId;const b=document.createElement('button');b.type='button';b.className='day'+(marks[k]?' marked':'')+(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?' today':'');b.textContent=d;b.disabled=future||!canEdit;b.setAttribute('aria-pressed',String(!!marks[k]));b.setAttribute('aria-label',d+' de '+$('monthLabel').textContent+(future?', fecha futura, no disponible':marks[k]?', marcado como caída':', sin marcar'));
+b.addEventListener('click',()=>{if(future)return;if(remoteMode){window.ESPERA_REMOTE_TOGGLE?.(k,!marks[k]);return}if(marks[k])delete marks[k];else marks[k]=true;save();render();$('calendarStatus').textContent='Marca actualizada para el día '+d+'.'});grid.append(b);
 }
 $('markedTotal').textContent=Object.values(marks).filter(Boolean).length;
 $('monthCount').textContent=monthMarks+' este mes';
 const todayKey=key(now.getFullYear(),now.getMonth(),now.getDate());
 $('markTodayBtn').textContent=marks[todayKey]?'Quitar marca de hoy':'Marcar hoy';
-$('markTodayBtn').setAttribute('aria-pressed',String(!!marks[todayKey]));
+$('markTodayBtn').setAttribute('aria-pressed',String(!!marks[todayKey]));$('markTodayBtn').disabled=remoteMode&&remoteSelectedId!==remoteOwnId;$('clearMonthBtn').disabled=remoteMode&&remoteSelectedId!==remoteOwnId;
 }
 function monthMove(delta){shown.setMonth(shown.getMonth()+delta);render()}
 $('prevMonth').addEventListener('click',()=>monthMove(-1));$('nextMonth').addEventListener('click',()=>monthMove(1));
 $('todayBtn').addEventListener('click',()=>{shown=new Date();shown.setDate(1);render()});
-$('markTodayBtn').addEventListener('click',()=>{const n=new Date(),k=key(n.getFullYear(),n.getMonth(),n.getDate());if(marks[k]){delete marks[k];$('calendarStatus').textContent='Se ha quitado la marca de hoy.'}else{marks[k]=true;$('calendarStatus').textContent='Hoy ha quedado marcado.'}shown=new Date(n.getFullYear(),n.getMonth(),1);save();render()});
-$('clearMonthBtn').addEventListener('click',()=>{const y=shown.getFullYear(),m=shown.getMonth();if(!confirm('¿Borrar todas las marcas de '+$('monthLabel').textContent+'?'))return;Object.keys(marks).forEach(k=>{const p=k.split('-').map(Number);if(p[0]===y&&p[1]===m+1)delete marks[k]});save();render();$('calendarStatus').textContent='Se han borrado las marcas de este mes.'});
+$('markTodayBtn').addEventListener('click',()=>{const n=new Date(),k=key(n.getFullYear(),n.getMonth(),n.getDate());if(remoteMode){window.ESPERA_REMOTE_TOGGLE?.(k,!marks[k]);return}if(marks[k]){delete marks[k];$('calendarStatus').textContent='Se ha quitado la marca de hoy.'}else{marks[k]=true;$('calendarStatus').textContent='Hoy ha quedado marcado.'}shown=new Date(n.getFullYear(),n.getMonth(),1);save();render()});
+$('clearMonthBtn').addEventListener('click',()=>{const y=shown.getFullYear(),m=shown.getMonth();if(!confirm('¿Borrar todas las marcas de '+$('monthLabel').textContent+'?'))return;if(remoteMode){window.ESPERA_REMOTE_CLEAR_MONTH?.(y,m);return}Object.keys(marks).forEach(k=>{const p=k.split('-').map(Number);if(p[0]===y&&p[1]===m+1)delete marks[k]});save();render();$('calendarStatus').textContent='Se han borrado las marcas de este mes.'});
 function show(which){const cal=which==='calendar';$('calendarView').hidden=!cal;$('helpView').hidden=cal;$('calendarView').classList.toggle('active',cal);$('helpView').classList.toggle('active',!cal);$('tabCalendar').setAttribute('aria-selected',String(cal));$('tabHelp').setAttribute('aria-selected',String(!cal));$('tabCalendar').tabIndex=cal?0:-1;$('tabHelp').tabIndex=cal?-1:0;stopBreath()}
 $('tabCalendar').addEventListener('click',()=>show('calendar'));$('tabHelp').addEventListener('click',()=>show('help'));$('goHelp').addEventListener('click',()=>show('help'));$('backCalendar').addEventListener('click',()=>show('calendar'));
 let timer=null,remaining=60,elapsed=0,phase='ready',running=false;
@@ -101,7 +122,10 @@ $('breathPause').addEventListener('click',()=>{if(!running)return;clearInterval(
 $('breathReset').addEventListener('click',stopBreath);
 $('tabCalendar').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('tabHelp').focus();show('help')}});$('tabHelp').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('tabCalendar').focus();show('calendar')}});
 render();breathUI();
+window.ESPERA_APPLY_REMOTE_MARKS=(nextMarks,selectedId,ownId)=>{remoteMode=true;remoteSelectedId=selectedId;remoteOwnId=ownId;marks=nextMarks||{};$('calendarMemberWrap').hidden=false;$('storageNotice').innerHTML='<strong>Calendario compartido:</strong> los miembros activos pueden consultar los calendarios del grupo. Solo puedes modificar tus propias marcas.';$('footerStorageNote').textContent='Calendario sincronizado con tu cuenta privada.';$('markedTotal').parentElement.querySelector('.muted').textContent='Días marcados en el calendario seleccionado';render()};
+window.ESPERA_REMOTE_ERROR=(message)=>{$('calendarStatus').textContent=message};
 })();
 </script>
+<script type="module" src="./firebase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
