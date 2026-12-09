@@ -14,6 +14,7 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 - **Calendario compartido preparado:** selector de miembros, lectura de calendarios del grupo y escritura limitada al calendario propio mediante Firestore.
 - **Administración básica preparada:** un miembro con rol de administrador puede crear invitaciones de un solo uso, con caducidad de siete días.
 - **Varios dispositivos preparados:** un miembro puede generar un código temporal de un solo uso (30 minutos) para vincular otro dispositivo; el rol de administrador también se conserva.
+- **Control de dispositivos:** el administrador puede consultar las sesiones vinculadas y revocar o reactivar accesos.
 - Diseño adaptable a móvil, controles accesibles y soporte PWA básico.
 
 ### Qué funciona hoy y qué no
