@@ -64,3 +64,4 @@ Primera versión centrada en dos funciones: calendario de caídas y ayuda inmedi
 - `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA.
 
 Para probar el prototipo local sin Firebase, abre `index.html` en un navegador. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
+\n\n## Revisión de seguridad\n\nLas reglas Firestore se han corregido estructuralmente (expresiones, delimitadores y denegación por defecto), pero no se han compilado ni ejecutado en Firebase Emulator Suite. No desplegarlas hasta completar las pruebas de `docs/PRUEBAS_MVP.md`.\n
