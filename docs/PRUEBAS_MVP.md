@@ -64,3 +64,22 @@ Esta lista sirve para comprobar el prototipo antes de compartirlo. Las pruebas s
 - [ ] Los documentos y rutas no declarados quedan denegados por defecto.
 
 Estas pruebas deben ejecutarse con Firebase Emulator Suite. La existencia de `firestore.rules` no significa que las reglas estén validadas ni que el backend esté listo.
+
+## Pruebas de la integración Firebase preparada
+
+- [ ] Con valores de ejemplo en `firebase-config.js`, la web indica que está en modo local y que no hay sincronización.
+- [ ] Con configuración Firebase real, la aplicación oculta el contenido privado hasta validar una sesión y un perfil activo.
+- [ ] Si Firebase no carga o falla la autenticación, no se abre el modo local como alternativa.
+- [ ] La pantalla de acceso solo solicita nombre visible y código; no solicita correo ni contraseña.
+- [ ] Un código de invitación válido crea un perfil y una sesión anónima.
+- [ ] Una invitación ya utilizada, caducada o inventada no permite entrar.
+- [ ] El selector muestra los calendarios de los miembros activos.
+- [ ] Al consultar el calendario de otra persona, los controles de edición quedan desactivados.
+- [ ] Al consultar el calendario propio, marcar o desmarcar una fecha se guarda en Firestore y se refleja en los demás dispositivos autorizados.
+- [ ] Las marcas locales de la demostración no aparecen ni se mezclan con el calendario compartido.
+- [ ] El panel para crear invitaciones solo aparece para el rol administrador.
+- [ ] Un miembro normal no puede crear invitaciones ni cambiar roles.
+- [ ] La invitación generada se muestra una sola vez, no se almacena como campo de texto y no se puede volver a consumir.
+- [ ] El service worker no cachea respuestas de Firestore ni datos de sesión.
+
+**Estado:** estas pruebas siguen pendientes. La comprobación de sintaxis JavaScript no sustituye a las pruebas con Emulator Suite ni demuestra que el proyecto Firebase esté configurado.
