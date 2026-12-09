@@ -168,6 +168,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <article class="card"><div class="icon">🕯️</div><h3>Cuando necesito empezar de nuevo</h3><p>Una oración de confianza, misericordia y esperanza.</p><button class="btn outline" onclick="showPrayer('esperanza')">Abrir oración</button></article>
     <article class="card"><div class="icon">🙏</div><h3>Oración guiada</h3><p>Un recorrido breve de silencio, Palabra, oración y compromiso.</p><button class="btn outline" onclick="startPrayer()">Comenzar</button></article>
   </div>
+  <div class="section-head"><div><h2>Oraciones tradicionales</h2><p>Textos de oración para rezar con calma, también en comunidad.</p></div></div>
+  <div class="grid">
+   <article class="card"><h3>Padrenuestro</h3><p>La oración que Jesús enseñó a sus discípulos.</p><button class="btn outline" onclick="showTraditionalPrayer('padrenuestro')">Rezar</button></article>
+   <article class="card"><h3>Avemaría</h3><p>Oración de saludo y petición a María.</p><button class="btn outline" onclick="showTraditionalPrayer('avemaria')">Rezar</button></article>
+   <article class="card"><h3>Credo de los Apóstoles</h3><p>Una profesión de fe cristiana.</p><button class="btn outline" onclick="showTraditionalPrayer('credo')">Rezar</button></article>
+   <article class="card"><h3>Salve</h3><p>Una súplica confiada a la Virgen María.</p><button class="btn outline" onclick="showTraditionalPrayer('salve')">Rezar</button></article>
+   <article class="card"><h3>Acto de contrición</h3><p>Una oración para expresar arrepentimiento y deseo de conversión.</p><button class="btn outline" onclick="showTraditionalPrayer('contricion')">Rezar</button></article>
+  </div>
   <div class="panel"><h3>Palabra para meditar</h3><p class="verse" style="color:var(--green)">«Mi gracia te basta, que mi fuerza se realiza en la debilidad».</p><p class="ref">2 Corintios 12, 9 · Traducción y puntuación pueden variar según la edición bíblica.</p></div>
 </section>
 
@@ -233,6 +241,16 @@ habitos:['Comprender los hábitos','Los hábitos se relacionan con contextos, em
 ayuda:['Pedir ayuda también es fortaleza','Puedes hablar con una persona adulta de confianza, un sacerdote prudente o un profesional de la psicología. No necesitas compartir detalles íntimos con un grupo para recibir apoyo.']
 };
 function openReading(k){let r=readings[k];document.getElementById('readingPanel').innerHTML='<h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="muted">Material introductorio. La versión definitiva incorporará fuentes y revisión especializada.</p>'}
+
+const traditionalPrayers={
+padrenuestro:['Padrenuestro','Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.'],
+avemaria:['Avemaría','Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.'],
+credo:['Credo de los Apóstoles','Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.'],
+salve:['Salve','Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María! Ruega por nosotros, Santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.'],
+contricion:['Acto de contrición','Señor mío, Jesucristo, Dios y hombre verdadero, Creador, Padre y Redentor mío; por ser tú quien eres, Bondad infinita, y porque te amo sobre todas las cosas, me pesa de todo corazón haberte ofendido. También me pesa porque puedes castigarme con las penas del infierno. Ayudado de tu divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.']
+};
+function showTraditionalPrayer(k){const p=traditionalPrayers[k];document.getElementById('modalTitle').textContent=p[0];document.getElementById('modalBody').innerHTML='<p style="font:19px/1.8 Georgia,serif;white-space:pre-line">'+p[1]+'</p><p class="muted">Puedes rezarla despacio, haciendo una pausa al final de cada frase.</p>';document.getElementById('stepBars').innerHTML='';document.getElementById('prevStep').style.display='none';document.getElementById('nextStep').textContent='Cerrar';document.getElementById('nextStep').onclick=closeModal;document.getElementById('modal').classList.add('show')}
+
 const prayers={
 tentacion:['En un momento de tentación','Señor, dame serenidad para detenerme y libertad para elegir el bien. Ayúdame a reconocer lo que necesito de verdad, a cuidar mi corazón y a tratarme con dignidad. Muéstrame el siguiente paso bueno y dame humildad para pedir ayuda si la necesito. Amén.'],
 esperanza:['Cuando necesito empezar de nuevo','Padre bueno, me acerco a Ti con confianza. Ayúdame a aprender de lo vivido sin quedarme atrapado en la culpa. Dame esperanza, paciencia y valentía para dar un nuevo paso. Que tu misericordia me enseñe a vivir con más amor y libertad. Amén.']
