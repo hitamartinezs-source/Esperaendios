@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v4";
+const CACHE_NAME = "espera-en-dios-static-v5";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -52,6 +52,24 @@ self.addEventListener("fetch", (event) => {
     .find((assetUrl) => assetUrl === url.href);
 
   if (!staticUrl) return;
+
+  // Los módulos de acceso y la configuración pública deben actualizarse
+  // desde la red en cada visita; si no hay conexión, se usa la última copia.
+  const networkFirst = url.pathname.endsWith("/firebase-app.js")
+    || url.pathname.endsWith("/firebase-config.js");
+
+  if (networkFirst) {
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(staticUrl, copy));
+        }
+        return response;
+      }).catch(() => caches.match(staticUrl))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(staticUrl).then((cached) => cached || fetch(request))
