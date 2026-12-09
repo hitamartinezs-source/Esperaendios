@@ -38,6 +38,10 @@ Proyecto web católico para acompañarse en la fe, con una primera versión deli
 - Un día sin marca no debe interpretarse automáticamente como un día sin caída.
 - No habilitar el acceso público a los datos del grupo.
 
+## Pruebas
+
+- [Lista de comprobación de la primera versión](docs/PRUEBAS_MVP.md)
+
 ## Estructura
 
 - `index.html`: interfaz de la primera versión.
