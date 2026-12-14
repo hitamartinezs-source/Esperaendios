@@ -163,9 +163,11 @@ function renderStats(){
 function renderSelectedDay(){
   const current=statuses[selectedDate]||null;
   $('selectedDateLabel').textContent=dateLabel(selectedDate);
-  $('selectedStatusLabel').textContent=current==='fall'?'Has marcado «He caído».':current==='clear'?'Has marcado «No he caído».':'Este día está sin registrar.';
+  const today=new Date();today.setHours(0,0,0,0);
+  const future=parseKey(selectedDate)>today;
+  $('selectedStatusLabel').textContent=future?'No se pueden registrar fechas futuras.':current==='fall'?'Has marcado «He caído».':current==='clear'?'Has marcado «No he caído».':'Este día está sin registrar.';
   const editable=!remoteMode||remoteSelectedId===remoteOwnId;
-  $('setFall').disabled=!editable||parseKey(selectedDate)>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+  $('setFall').disabled=!editable||future;
   $('setClear').disabled=$('setFall').disabled;
   $('removeStatus').disabled=!editable||!current;
   $('setFall').setAttribute('aria-pressed',String(current==='fall'));
@@ -215,8 +217,13 @@ async function setStatus(state){
   save();render();
   $('calendarStatus').textContent=state==='fall'?'Día registrado como caída.':state==='clear'?'Día registrado como sin caída.':'Registro eliminado.';
 }
-$('prevMonth').addEventListener('click',()=>{shown.setMonth(shown.getMonth()-1);render()});
-$('nextMonth').addEventListener('click',()=>{shown.setMonth(shown.getMonth()+1);render()});
+function changeMonth(delta){
+  shown.setMonth(shown.getMonth()+delta);
+  selectedDate=keyFromDate(new Date(shown.getFullYear(),shown.getMonth(),1));
+  render();
+}
+$('prevMonth').addEventListener('click',()=>changeMonth(-1));
+$('nextMonth').addEventListener('click',()=>changeMonth(1));
 $('setFall').addEventListener('click',()=>setStatus('fall'));
 $('setClear').addEventListener('click',()=>setStatus('clear'));
 $('removeStatus').addEventListener('click',()=>setStatus(null));
