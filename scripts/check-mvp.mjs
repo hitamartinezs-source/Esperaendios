@@ -101,34 +101,3 @@ assert.equal((rules.match(/\{/g) || []).length, (rules.match(/\}/g) || []).lengt
 assert.equal((rules.match(/\(/g) || []).length, (rules.match(/\)/g) || []).length, "Los paréntesis de las reglas deben estar equilibrados");
 
 console.log("Comprobación estática correcta: interfaz, módulos, configuración, Hosting, reglas y caché.");
-)"), "Las invitaciones deben ser números aleatorios de 18 cifras");
-assert.ok(rules.includes("QR personal, sin caducidad y de un solo uso"), "Las invitaciones QR no deben caducar");
-assert.ok(!rules.slice(rules.indexOf("match /invitations/"), rules.indexOf("match /deviceCodes/")).includes("expiresAt"), "Las invitaciones no deben tener fecha de caducidad");
-assert.ok(app.includes("QRCode.toCanvas"), "El administrador debe poder generar un QR");
-assert.ok(app.includes("new URLSearchParams(location.search).get(\"invite\")"), "El QR debe abrir la invitación en la aplicación");
-assert.ok(app.includes("createNumericInviteCode"), "El administrador debe generar números personales aleatorios");
-assert.ok(app.includes("/^[0-9]{18}$/"), "La entrada debe validar el número personal de 18 cifras");
-assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
-assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
-
-assert.ok(rules.includes("match /calendarYears/{year}"), "Los registros deben agruparse por año para limitar lecturas");
-assert.ok(rules.includes("request.resource.data.statuses is map"), "Cada documento anual debe guardar un mapa de estados");
-assert.ok(rules.includes("request.resource.data.statuses.size() <= 366"), "Cada documento anual debe limitarse a 366 registros");
-assert.ok(app.includes('"calendarYears", year'), "Las escrituras deben guardarse en el documento del año correspondiente");
-const slash = String.fromCharCode(92);
-const dateKeyPattern = "/^" + slash + "d{4}-" + slash + "d{2}-" + slash + "d{2}$/";
-assert.ok(html.includes(dateKeyPattern), "La interfaz debe reconocer claves de fecha YYYY-MM-DD");
-assert.ok(app.includes(dateKeyPattern), "La sincronización debe reconocer claves de fecha YYYY-MM-DD");
-assert.ok(app.includes('status === "fall" || status === "clear"'), "La aplicación solo debe mostrar estados diarios válidos");
-
-const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
-assert.ok(staticBlock, "Debe existir una lista de recursos estáticos");
-assert.ok(staticBlock[1].includes("./firebase-app.js"), "El módulo Firebase debe estar en la caché del shell");
-assert.ok(!/firestore|api\//i.test(staticBlock[1]), "No se deben cachear datos ni respuestas privadas");
-
-assert.ok(sw.includes('url.pathname.endsWith("/firebase-app.js")'), "El módulo Firebase debe refrescarse desde la red");
-assert.ok(sw.includes('url.pathname.endsWith("/firebase-config.js")'), "La configuración debe refrescarse desde la red");
-assert.equal((rules.match(/\{/g) || []).length, (rules.match(/\}/g) || []).length, "Las llaves de las reglas deben estar equilibradas");
-assert.equal((rules.match(/\(/g) || []).length, (rules.match(/\)/g) || []).length, "Los paréntesis de las reglas deben estar equilibrados");
-
-console.log("Comprobación estática correcta: interfaz, módulos, configuración, Hosting, reglas y caché.");
