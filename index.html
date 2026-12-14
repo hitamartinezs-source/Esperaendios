@@ -52,12 +52,12 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
 <div class="access-card">
 <div class="eyebrow">Comunidad privada</div>
 <h1 id="accessTitle">Entra en Espera en Dios</h1>
-<p class="muted">Introduce tu invitación personal. No necesitas correo ni contraseña.</p>
+<p class="muted">Escanea tu QR personal o introduce tu número. No necesitas correo ni contraseña.</p>
 <form id="inviteForm">
 <label for="displayName">Nombre que verá el grupo</label>
 <input id="displayName" name="displayName" maxlength="32" autocomplete="nickname" required placeholder="Tu nombre visible">
-<label for="inviteCode">Código de invitación</label>
-<input id="inviteCode" name="inviteCode" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Pega aquí tu código">
+<label for="inviteCode">Número personal (si no usas el QR)</label>
+<input id="inviteCode" name="inviteCode" maxlength="18" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required placeholder="Tu número personal de 18 cifras">
 <label class="sharing-consent"><input id="sharingConsent" type="checkbox" required> Entiendo que los miembros activos del grupo podrán ver mis registros diarios y estadísticas. Puedo dejar un día sin registrar.</label>
 <button class="btn" id="inviteSubmit" type="submit">Entrar en la comunidad</button>
 </form>
@@ -111,7 +111,7 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
   <div class="member-grid" id="groupStatsList"></div>
 </section>
 <div class="notice" id="storageNotice"><strong>Modo de prueba local:</strong> los registros se guardan solo en este navegador. Todavía no se comparten ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div>
-<div class="notice" id="adminInvitePanel" hidden><strong>Administración · invitaciones</strong><p class="muted">Crea un código de un solo uso, válido durante siete días.</p><button class="btn" id="createInviteBtn" type="button">Crear invitación</button><code id="inviteOutput" hidden></code><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar código</button><p class="muted" id="inviteAdminStatus" role="status"></p></div>
+<div class="notice" id="adminInvitePanel" hidden><strong>Administración · números personales</strong><p class="muted">Genera un QR personal de 18 cifras. No caduca y solo se puede utilizar una vez.</p><button class="btn" id="createInviteBtn" type="button">Generar número personal</button><code id="inviteOutput" hidden></code><div id="inviteQrWrap" hidden><canvas id="inviteQrCanvas" width="220" height="220" aria-label="Código QR personal"></canvas><p class="muted">Entrega este QR únicamente a su destinatario.</p><button class="btn soft" id="copyInviteLinkBtn" type="button">Copiar enlace del QR</button></div><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar número</button><p class="muted" id="inviteAdminStatus" role="status"></p></div>
 <div class="notice" id="deviceCodePanel" hidden><strong>Añadir otro dispositivo</strong><p class="muted">Genera un código temporal de un solo uso para vincular otro móvil, tableta u ordenador a tu cuenta. Caduca en 30 minutos.</p><button class="btn" id="createDeviceCodeBtn" type="button">Generar código temporal</button><code id="deviceCodeOutput" hidden></code><button class="btn soft" id="copyDeviceCodeBtn" type="button" hidden>Copiar código</button><p class="muted" id="deviceCodeStatus" role="status"></p></div>
 <div class="notice" id="deviceAdminPanel" hidden><strong>Administrar accesos</strong><p class="muted">Puedes revocar o reactivar dispositivos. No revoques el que estás utilizando.</p><div id="deviceAdminList"></div><p class="muted" id="deviceAdminStatus" role="status"></p></div>
 </main>
@@ -261,6 +261,7 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
 window.ESPERA_REMOTE_ERROR=message=>{$('calendarStatus').textContent=message};
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
 <script type="module" src="./firebase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
