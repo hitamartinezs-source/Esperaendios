@@ -270,6 +270,10 @@ if (!firebaseConfigured) {
       event.preventDefault();
       const code = $("inviteCode").value.trim();
       const displayName = $("displayName").value.trim();
+      if (!$("sharingConsent").checked) {
+        status.textContent = "Para entrar debes aceptar que los miembros activos vean tus registros y estadísticas.";
+        return;
+      }
       if (displayName.length < 1 || displayName.length > 32) {
         status.textContent = "El nombre visible debe tener entre 1 y 32 caracteres.";
         return;
@@ -310,7 +314,9 @@ if (!firebaseConfigured) {
           });
           transaction.set(dbSdk.doc(db, "members", memberId), {
             displayName,
-            joinedAt: dbSdk.serverTimestamp()
+            joinedAt: dbSdk.serverTimestamp(),
+            sharingConsent: true,
+            sharingConsentAt: dbSdk.serverTimestamp()
           });
         });
         await loadAccount(user);
