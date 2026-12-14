@@ -79,19 +79,19 @@ service cloud.firestore {
       allow delete: if false;
 
       match /falls/{dateId} {
-        // Los miembros activos pueden consultar el calendario del grupo.
+        // Los miembros activos pueden consultar todos los calendarios del grupo.
         allow get, list: if activeMember();
 
-        // Solo se guarda una marca mínima: fecha y estado, sin notas ni motivos.
-        allow create: if ownsMember(memberId)
+        // Solo se guardan dos estados explícitos. Los días vacíos no son registros.
+        // No se permiten notas, motivos ni campos adicionales.
+        allow create, update: if ownsMember(memberId)
           && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-          && request.resource.data.keys().hasOnly(['day', 'marked'])
-          && request.resource.data.keys().hasAll(['day', 'marked'])
+          && request.resource.data.keys().hasOnly(['day', 'status'])
+          && request.resource.data.keys().hasAll(['day', 'status'])
           && request.resource.data.day is timestamp
           && request.resource.data.day <= request.time
-          && request.resource.data.marked == true;
+          && request.resource.data.status in ['fall', 'clear'];
 
-        allow update: if false;
         allow delete: if ownsMember(memberId);
       }
     }
