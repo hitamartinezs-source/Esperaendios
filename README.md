@@ -23,7 +23,7 @@ Primera versión centrada exclusivamente en un **calendario diario compartido** 
 - Con valores de ejemplo en `firebase-config.js`, funciona en modo local: los registros permanecen en el navegador y no se comparten.
 - Con Firebase configurado, la aplicación mostrará acceso por invitación y podrá sincronizar calendarios mediante Firestore.
 - No hay todavía proyecto Firebase conectado, invitaciones reales, perfiles reales ni URL privada `web.app`.
-- Las reglas de Firestore permiten los estados explícitos `fall` y `clear`, pero siguen pendientes de compilación y pruebas en Firebase Emulator Suite.
+- La interfaz usa los estados `fall` y `clear`; los días sin documento quedan sin registrar. Las reglas limitan cada escritura al calendario del propio miembro y a un documento anual de hasta 366 fechas, pero siguen pendientes de compilación y pruebas en Firebase Emulator Suite.
 - No introducir datos reales ni invitar al grupo hasta completar esas pruebas.
 
 ## Privacidad y uso compartido
