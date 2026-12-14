@@ -62,7 +62,7 @@ La configuración web (apiKey, authDomain, projectId y appId) identifica el proy
 La primera cuenta se inicializa manualmente para no dejar una puerta de administrador abierta en el código público.
 
 1. En Firestore Console, crear la colección `invitations`.
-2. Crear un documento con ID automático. Copiar ese ID: será el primer código de invitación. La aplicación acepta IDs de invitación de 20 a 64 caracteres.
+2. Crear un documento con ID automático. Copiar ese ID: será el primer código de invitación. La aplicación acepta números personales aleatorios de exactamente 18 cifras. No elijas números consecutivos, fechas ni números fáciles de adivinar.
 3. Añadir estos campos:
    - `memberId`: string con un UUID aleatorio nuevo.
    - `expiresAt`: timestamp futuro (por ejemplo, siete días).
@@ -77,8 +77,8 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 
 ## Flujo de los miembros
 
-1. El administrador crea una invitación individual desde la aplicación.
-2. El código aleatorio se entrega directamente a la persona invitada. Caduca a los siete días y solo se puede usar una vez.
+1. El administrador crea un número personal individual de 18 cifras desde la aplicación.
+2. El número aleatorio de 18 cifras se entrega directamente a una sola persona. Caduca a los siete días y solo se puede usar una vez; al canjearlo queda vinculado al perfil de ese hermano.
 3. El miembro introduce el código y elige su nombre visible. No se solicita correo ni contraseña.
 4. Firebase Authentication crea una identidad anónima para ese dispositivo.
 5. En una transacción de Firestore se consume la invitación y se crean el perfil y el permiso privado del dispositivo.
