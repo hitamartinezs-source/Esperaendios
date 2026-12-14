@@ -77,9 +77,9 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 
 ## Flujo de los miembros
 
-1. El administrador crea un número personal individual de 18 cifras desde la aplicación.
-2. El número aleatorio de 18 cifras se entrega directamente a una sola persona. Caduca a los siete días y solo se puede usar una vez; al canjearlo queda vinculado al perfil de ese hermano.
-3. El miembro introduce el código y elige su nombre visible. No se solicita correo ni contraseña.
+1. El administrador crea un QR individual con un número aleatorio de 18 cifras desde la aplicación.
+2. El QR personal no caduca y solo se puede usar una vez. Al escanearlo, queda consumido y vinculado al perfil y al dispositivo de ese hermano. El administrador puede revocarlo si todavía no se ha utilizado.
+3. El miembro escanea el QR (o introduce sus 18 cifras manualmente), elige su nombre visible y acepta el consentimiento. No se solicita correo ni contraseña.
 4. Firebase Authentication crea una identidad anónima para ese dispositivo.
 5. En una transacción de Firestore se consume la invitación y se crean el perfil y el permiso privado del dispositivo.
 6. Antes de entrar, el miembro debe aceptar que los estados y estadísticas serán visibles para los miembros activos del grupo.
@@ -91,7 +91,7 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 ## Reglas y pruebas obligatorias
 
 Antes de desplegar `firestore.rules`:
-- Probar en Firebase Emulator Suite las altas con invitación válida, caducada y ya utilizada.
+- Probar en Firebase Emulator Suite las altas con invitación válida, revocada y ya utilizada; verificar que las invitaciones activas no tienen caducidad.
 - Probar dos canjes simultáneos del mismo código: solo uno puede completarse.
 - Probar que una persona sin sesión no puede leer perfiles ni calendarios.
 - Probar que un miembro puede leer los calendarios del grupo.
