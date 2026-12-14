@@ -122,9 +122,11 @@ const $=id=>document.getElementById(id);
 const storageKey='espera_mvp_daily_status_v2';
 let statuses={};
 try{
-  const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
-  statuses=Object.fromEntries(Object.entries(saved).filter(([k,v])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(k)&&['fall','clear'].includes(v)));
-  if(!Object.keys(statuses).length){
+  const savedRaw=localStorage.getItem(storageKey);
+  if(savedRaw!==null){
+    const saved=JSON.parse(savedRaw)||{};
+    statuses=Object.fromEntries(Object.entries(saved).filter(([k,v])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(k)&&['fall','clear'].includes(v)));
+  }else{
     const legacy=JSON.parse(localStorage.getItem('espera_mvp_falls_v1')||'{}');
     statuses=Object.fromEntries(Object.entries(legacy).filter(([,v])=>!!v).map(([k])=>[k,'fall']));
   }
