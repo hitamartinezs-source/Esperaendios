@@ -44,9 +44,9 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 - [ ] Usuarios no autenticados no pueden leer perfiles ni calendarios.
 - [ ] Miembros activos pueden leer los calendarios del grupo.
 - [ ] Cada miembro solo puede crear, cambiar y borrar registros de su calendario.
-- [ ] Solo se aceptan los estados `fall` y `clear`.
-- [ ] Se rechazan campos extra, como explicación, motivo o nota.
-- [ ] Se rechazan fechas futuras aunque se manipule la interfaz.
+- [ ] Cada documento anual pertenece al miembro correcto y no admite campos adicionales fuera de `year`, `statuses` y `updatedAt`.
+- [ ] Cada documento anual limita su mapa a un máximo de 366 fechas.
+- [ ] La interfaz bloquea la selección de fechas futuras. La veracidad de cada registro sigue siendo responsabilidad de quien lo introduce.
 - [ ] Invitaciones activas se consumen con transacción y no se pueden reutilizar.
 - [ ] Los documentos privados de autorización no son visibles para otros miembros.
 - [ ] Las rutas no declaradas quedan denegadas por defecto.
