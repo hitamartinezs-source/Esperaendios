@@ -18,6 +18,9 @@ const gate = $("accessGate");
 const form = $("inviteForm");
 const deviceForm = $("deviceForm");
 const status = $("accessStatus");
+const inviteFromQr = new URLSearchParams(location.search).get("invite");
+if (inviteFromQr && /^[0-9]{18}$/.test(inviteFromQr)) $("inviteCode").value = inviteFromQr;
+
 
 if (!firebaseConfigured) {
   // The local prototype remains usable until the owner adds their public
@@ -49,6 +52,7 @@ if (!firebaseConfigured) {
     let ownAccessUnsub = null;
     let accessRecords = [];
     let inviteCodeToCopy = "";
+    let inviteUrlToCopy = "";
     let deviceCodeToCopy = "";
     let currentRole = "member";
     const pendingMarks = new Set();
@@ -309,8 +313,8 @@ if (!firebaseConfigured) {
           if (accessSnap.exists()) throw new Error("Esta sesión ya está vinculada a una cuenta.");
           if (!invitationSnap.exists()) throw new Error("La invitación no existe o ya se ha utilizado.");
           const invitation = invitationSnap.data();
-          if (invitation.status !== "active" || !invitation.expiresAt || invitation.expiresAt.toMillis() <= Date.now())
-            throw new Error("La invitación ha caducado o ya se ha utilizado.");
+          if (invitation.status !== "active")
+            throw new Error("Este QR ya se ha utilizado o ha sido revocado.");
           const memberId = invitation.memberId;
           if (typeof memberId !== "string" || memberId.length < 10) throw new Error("La invitación no es válida.");
           transaction.update(invitationRef, {
@@ -332,6 +336,7 @@ if (!firebaseConfigured) {
             sharingConsentAt: dbSdk.serverTimestamp()
           });
         });
+        history.replaceState({}, "", location.pathname);
         await loadAccount(user);
       } catch (error) {
         status.textContent = error?.message?.includes("permission")
@@ -492,15 +497,16 @@ if (!firebaseConfigured) {
       try {
         const code = createNumericInviteCode();
         const memberId = crypto.randomUUID();
-        const expiresAt = dbSdk.Timestamp.fromDate(new Date(Date.now() + 7 * 86400000));
         await dbSdk.setDoc(dbSdk.doc(db, "invitations", code), {
           memberId,
-          expiresAt,
           status: "active",
           createdAt: dbSdk.serverTimestamp()
         });
         inviteCodeToCopy = code;
+        inviteUrlToCopy = new URL("./", location.href).href + "?invite=" + code;
         $("inviteOutput").textContent = code;
+        $("inviteQrWrap").hidden = false;
+        await window.QRCode.toCanvas($("inviteQrCanvas"), inviteUrlToCopy, { width: 220, margin: 2 });
         $("inviteOutput").hidden = false;
         $("copyInviteBtn").hidden = false;
         $("inviteAdminStatus").textContent = "Número personal creado. Cópialo y entrégalo directamente a ese hermano; solo podrá utilizarse una vez. Solo se muestra aquí; guárdalo antes de cerrar esta página.";
@@ -508,6 +514,15 @@ if (!firebaseConfigured) {
         $("inviteAdminStatus").textContent = "No se ha podido crear el número personal. Comprueba que tu cuenta tenga rol de administrador.";
       } finally {
         button.disabled = false;
+      }
+    });
+
+    $("copyInviteLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(inviteUrlToCopy);
+        $("inviteAdminStatus").textContent = "Enlace del QR copiado. Envíalo solo a su destinatario.";
+      } catch {
+        $("inviteAdminStatus").textContent = "No se pudo copiar el enlace; puedes compartir el QR mostrado.";
       }
     });
 
