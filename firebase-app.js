@@ -1,5 +1,18 @@
 import { firebaseConfig, firebaseConfigured } from "./firebase-config.js";
 
+function createNumericInviteCode() {
+  let code = "";
+  while (code.length < 18) {
+    const bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    for (const byte of bytes) {
+      if (byte < 250) code += String(byte % 10);
+      if (code.length === 18) break;
+    }
+  }
+  return code;
+}
+
 const $ = id => document.getElementById(id);
 const gate = $("accessGate");
 const form = $("inviteForm");
@@ -278,7 +291,7 @@ if (!firebaseConfigured) {
         status.textContent = "El nombre visible debe tener entre 1 y 32 caracteres.";
         return;
       }
-      if (!/^[A-Za-z0-9_-]{20,64}$/.test(code)) {
+      if (!/^[0-9]{18}$/.test(code)) {
         status.textContent = "Comprueba el código de invitación.";
         return;
       }
@@ -477,9 +490,7 @@ if (!firebaseConfigured) {
       button.disabled = true;
       $("inviteAdminStatus").textContent = "Creando invitación…";
       try {
-        const bytes = new Uint8Array(32);
-        crypto.getRandomValues(bytes);
-        const code = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+        const code = createNumericInviteCode();
         const memberId = crypto.randomUUID();
         const expiresAt = dbSdk.Timestamp.fromDate(new Date(Date.now() + 7 * 86400000));
         await dbSdk.setDoc(dbSdk.doc(db, "invitations", code), {
