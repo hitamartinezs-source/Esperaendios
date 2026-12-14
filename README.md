@@ -9,6 +9,7 @@ Primera versión centrada exclusivamente en un **calendario diario compartido** 
 - Cada miembro puede registrar cada día como **«He caído»**, **«No he caído»** o dejarlo **sin registrar**.
 - Cada miembro puede consultar el calendario de los demás miembros activos.
 - Cada persona solo puede crear, cambiar o borrar sus propios registros.
+- Los registros compartidos se agrupan en un documento por miembro y año para reducir lecturas y mantener el uso dentro de la cuota gratuita.
 - Los días futuros no se pueden marcar.
 - Estadísticas por miembro: caídas anotadas, días sin caída anotados, racha consecutiva de días marcados expresamente como «No he caído», última caída anotada y último día registrado.
 - La racha no atraviesa días sin registrar. Un día vacío no se considera un día sin caída.
