@@ -139,7 +139,7 @@ service cloud.firestore {
       allow list: if admin();
 
       allow create: if admin()
-        && inviteId.matches('^[0-9]{18}
+        && inviteId.matches('^[0-9]{18}$')
         && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(['memberId', 'expiresAt', 'status', 'createdAt'])
         && request.resource.data.memberId is string
