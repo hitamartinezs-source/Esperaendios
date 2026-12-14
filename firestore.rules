@@ -131,28 +131,23 @@ service cloud.firestore {
     }
 
     // ID de invitación aleatorio, secreto, de un solo uso y con caducidad.
+    // QR personal, sin caducidad y de un solo uso.
     match /invitations/{inviteId} {
-      allow get: if signedIn()
-        && resource.data.status == 'active'
-        && resource.data.expiresAt > request.time;
+      allow get: if signedIn() && resource.data.status == 'active';
 
       allow list: if admin();
 
       allow create: if admin()
         && inviteId.matches('^[0-9]{18}$')
-        && request.resource.data.keys().hasOnly(['memberId', 'expiresAt', 'status', 'createdAt'])
-        && request.resource.data.keys().hasAll(['memberId', 'expiresAt', 'status', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['memberId', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['memberId', 'status', 'createdAt'])
         && request.resource.data.memberId is string
         && request.resource.data.memberId.size() >= 10
-        && request.resource.data.expiresAt is timestamp
-        && request.resource.data.expiresAt > request.time
-        && request.resource.data.expiresAt <= request.time + duration.value(7, 'd')
         && request.resource.data.status == 'active'
         && request.resource.data.createdAt == request.time;
 
       allow update: if signedIn()
         && resource.data.status == 'active'
-        && resource.data.expiresAt > request.time
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedByUid', 'usedAt'])
         && request.resource.data.status == 'used'
         && request.resource.data.claimedByUid == request.auth.uid
@@ -164,7 +159,7 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
-    // Código temporal de un solo uso para vincular un segundo dispositivo.
+
     match /deviceCodes/{codeId} {
       allow get: if signedIn()
         && resource.data.used == false
