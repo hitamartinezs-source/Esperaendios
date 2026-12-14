@@ -18,6 +18,8 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 ## Estadísticas por miembro
 
 - [ ] El selector permite consultar a cada miembro.
+- [ ] El resumen del grupo muestra una tarjeta por miembro sin ordenar ni clasificar por racha.
+- [ ] Desde «Ver calendario» se abre el calendario de ese miembro.
 - [ ] Las estadísticas cambian al seleccionar otro miembro.
 - [ ] Se cuentan por separado caídas anotadas y días sin caída anotados.
 - [ ] La racha se forma solo con días consecutivos marcados expresamente «No he caído».
