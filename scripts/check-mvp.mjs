@@ -34,7 +34,8 @@ new vm.Script(serverSource.replace(/^import .*;\s*$/gm, ""));
 const firebase = JSON.parse(hosting);
 assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raíz");
 assert.ok(firebase.hosting.ignore.includes("firestore.rules"), "Las reglas no deben publicarse como archivo web");
-assert.ok(config.includes("REEMPLAZAR_API_KEY"), "La configuración debe seguir siendo una plantilla hasta configurar el proyecto");
+assert.ok(config.includes('projectId: "espera-en-dios"'), "La configuración debe apuntar al proyecto Firebase correcto");
+assert.ok(config.includes("export const firebaseConfigured"), "La configuración debe detectar si Firebase está conectado");
 
 const htmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(htmlIds).size, htmlIds.length, "Los IDs HTML no deben repetirse");
