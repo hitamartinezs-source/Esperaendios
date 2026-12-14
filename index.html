@@ -170,7 +170,7 @@ function renderSelectedDay(){
   $('removeStatus').disabled=!editable||!current;
   $('setFall').setAttribute('aria-pressed',String(current==='fall'));
   $('setClear').setAttribute('aria-pressed',String(current==='clear'));
-  if(!editable)$('calendarStatus').textContent='Puedes consultar este calendario, pero solo modificar el tuyo.';
+  if(!editable)$('calendarStatus').textContent='Puedes consultar este calendario, pero solo modificar el tuyo.';\n  else if($('calendarStatus').textContent==='Puedes consultar este calendario, pero solo modificar el tuyo.')$('calendarStatus').textContent='';
 }
 function render(){
   const y=shown.getFullYear(),m=shown.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,total=new Date(y,m+1,0).getDate();
@@ -193,7 +193,7 @@ function render(){
     button.addEventListener('click',()=>{selectedDate=k;render()});
     grid.append(button);
   }
-  $('monthSummary').textContent='Este mes: '+monthFalls+' caídas · '+monthClears+' días sin caída · '+(elapsedDays-monthRecords)+' sin registrar.';
+  const plural=(n,one,many)=>n+' '+(n===1?one:many);\n  $('monthSummary').textContent='Este mes: '+plural(monthFalls,'caída','caídas')+' · '+plural(monthClears,'día sin caída','días sin caída')+' · '+plural(elapsedDays-monthRecords,'día sin registrar','días sin registrar')+'.';
   $('calendarMode').textContent=remoteMode?'Compartido':'En este dispositivo';
   renderSelectedDay();
   renderStats();
