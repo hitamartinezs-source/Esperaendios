@@ -78,19 +78,20 @@ service cloud.firestore {
 
       allow delete: if false;
 
-      match /falls/{dateId} {
-        // Los miembros activos pueden consultar todos los calendarios del grupo.
+      match /calendarYears/{year} {
+        // Los miembros activos pueden consultar todos los años del calendario del grupo.
         allow get, list: if activeMember();
 
-        // Solo se guardan dos estados explícitos. Los días vacíos no son registros.
-        // No se permiten notas, motivos ni campos adicionales.
+        // Un documento por miembro y año: mapa fecha -> estado explícito.
+        // Limitar a 366 días impide que un documento anual crezca sin control.
         allow create, update: if ownsMember(memberId)
-          && dateId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-          && request.resource.data.keys().hasOnly(['day', 'status'])
-          && request.resource.data.keys().hasAll(['day', 'status'])
-          && request.resource.data.day is timestamp
-          && request.resource.data.day <= request.time
-          && request.resource.data.status in ['fall', 'clear'];
+          && year.matches('^[0-9]{4}$')
+          && request.resource.data.keys().hasOnly(['year', 'statuses', 'updatedAt'])
+          && request.resource.data.keys().hasAll(['year', 'statuses', 'updatedAt'])
+          && request.resource.data.year == year
+          && request.resource.data.statuses is map
+          && request.resource.data.statuses.size() <= 366
+          && request.resource.data.updatedAt == request.time;
 
         allow delete: if ownsMember(memberId);
       }
