@@ -62,7 +62,7 @@ La configuración web (apiKey, authDomain, projectId y appId) identifica el proy
 La primera cuenta se inicializa manualmente para no dejar una puerta de administrador abierta en el código público.
 
 1. En Firestore Console, crear la colección `invitations`.
-2. Crear un documento con ID automático. Copiar ese ID: será el primer código de invitación. La aplicación acepta números personales aleatorios de exactamente 18 cifras. No elijas números consecutivos, fechas ni números fáciles de adivinar.
+2. Crear un documento con un ID personalizado de exactamente 18 cifras aleatorias (solo números). Ese será el número inicial del administrador. No uses fechas, secuencias ni números fáciles de adivinar.
 3. Añadir estos campos:
    - `memberId`: string con un UUID aleatorio nuevo.
    - `expiresAt`: timestamp futuro (por ejemplo, siete días).
