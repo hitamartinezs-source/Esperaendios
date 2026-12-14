@@ -48,11 +48,16 @@ for (const id of new Set(domReferences)) {
 
 assert.ok(html.includes('id="accessGate"'), "Debe existir la pantalla de acceso");
 assert.ok(html.includes('id="calendarMemberSelect"'), "Debe existir el selector de calendarios");
+assert.ok(html.includes('id="setFall"') && html.includes('id="setClear"'), "El calendario debe permitir marcar caída y no caída");
+assert.ok(html.includes('id="sharingConsent"'), "Debe explicarse que los calendarios son visibles al grupo");
+assert.ok(html.includes('id="streakCount"'), "Deben mostrarse estadísticas de racha");
+assert.ok(html.includes("Sin registrar"), "Los días vacíos deben diferenciarse de los días sin caída");
+assert.ok(!html.includes('id="helpView"'), "La versión MVP no debe cargar secciones secundarias");
 assert.ok(html.includes('id="deviceForm"'), "Debe existir el flujo de vincular dispositivo");
 assert.ok(html.includes('id="deviceAdminPanel"'), "Debe existir el panel de dispositivos del administrador");
 assert.ok(html.includes("Modo de prueba local"), "El modo local debe identificarse claramente");
 
-for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESPERA_REMOTE_TOGGLE", "createDeviceCodeBtn", "updateDoc"]) {
+for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESPERA_REMOTE_SET_STATUS", "createDeviceCodeBtn", "updateDoc"]) {
   assert.ok(app.includes(feature), "Falta la función prevista: " + feature);
 }
 
@@ -60,6 +65,9 @@ assert.ok(rules.includes("allow read, write: if false"), "Las reglas deben termi
 assert.ok(rules.includes("inviteId.matches('^[A-Za-z0-9_-]{20,64}$')"), "Las invitaciones deben tener IDs aleatorios con longitud limitada");
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
+
+assert.ok(rules.includes("request.resource.data.status in ['fall', 'clear']"), "Las reglas deben aceptar solo estados diarios explícitos");
+assert.ok(rules.includes("hasOnly(['day', 'status'])"), "Las reglas deben impedir notas o motivos en los registros");
 
 const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
 assert.ok(staticBlock, "Debe existir una lista de recursos estáticos");
