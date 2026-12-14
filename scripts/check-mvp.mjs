@@ -50,6 +50,10 @@ assert.ok(html.includes('id="accessGate"'), "Debe existir la pantalla de acceso"
 assert.ok(html.includes('id="calendarMemberSelect"'), "Debe existir el selector de calendarios");
 assert.ok(html.includes('id="setFall"') && html.includes('id="setClear"'), "El calendario debe permitir marcar caída y no caída");
 assert.ok(html.includes('id="sharingConsent"'), "Debe explicarse que los calendarios son visibles al grupo");
+assert.ok(app.includes('$("sharingConsent").checked'), "El alta debe exigir el consentimiento antes de crear la cuenta");
+assert.ok(app.includes("sharingConsentAt"), "El alta debe guardar la fecha de aceptación");
+assert.ok(rules.includes("request.resource.data.sharingConsent == true"), "Las reglas deben exigir consentimiento explícito al crear el perfil");
+
 assert.ok(html.includes('id="streakCount"'), "Deben mostrarse estadísticas de racha");
 assert.ok(html.includes('id="groupOverview"') && html.includes('id="groupStatsList"'), "Debe existir el resumen estadístico del grupo");
 assert.ok(html.includes("ESPERA_APPLY_GROUP_OVERVIEW"), "La interfaz debe recibir las estadísticas del grupo");
