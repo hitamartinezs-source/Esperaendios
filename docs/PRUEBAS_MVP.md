@@ -32,6 +32,7 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 
 - [ ] La pantalla de acceso no pide correo ni contraseña.
 - [ ] Se exige aceptar que los miembros activos podrán ver los registros y estadísticas.
+- [ ] La aceptación se guarda en el perfil con fecha y las reglas impiden crear un perfil sin consentimiento.
 - [ ] Una invitación válida se consume una única vez.
 - [ ] Una invitación caducada, usada o inventada no permite entrar.
 - [ ] Sin sesión válida no se muestran datos del calendario.
