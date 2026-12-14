@@ -70,8 +70,11 @@ assert.ok(rules.includes("inviteId.matches('^[A-Za-z0-9_-]{20,64}$')"), "Las inv
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
 
-assert.ok(rules.includes("request.resource.data.status in ['fall', 'clear']"), "Las reglas deben aceptar solo estados diarios explícitos");
-assert.ok(rules.includes("hasOnly(['day', 'status'])"), "Las reglas deben impedir notas o motivos en los registros");
+assert.ok(rules.includes("match /calendarYears/{year}"), "Los registros deben agruparse por año para limitar lecturas");
+assert.ok(rules.includes("request.resource.data.statuses is map"), "Cada documento anual debe guardar un mapa de estados");
+assert.ok(rules.includes("request.resource.data.statuses.size() <= 366"), "Cada documento anual debe limitarse a 366 registros");
+assert.ok(app.includes('"calendarYears", year'), "Las escrituras deben guardarse en el documento del año correspondiente");
+assert.ok(app.includes('status === "fall" || status === "clear"'), "La aplicación solo debe mostrar estados diarios válidos");
 
 const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
 assert.ok(staticBlock, "Debe existir una lista de recursos estáticos");
