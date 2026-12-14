@@ -63,12 +63,14 @@ service cloud.firestore {
         && existsAfter(accessPath(request.auth.uid))
         && getAfter(accessPath(request.auth.uid)).data.memberId == memberId
         && 'inviteId' in getAfter(accessPath(request.auth.uid)).data
-        && request.resource.data.keys().hasOnly(['displayName', 'joinedAt'])
-        && request.resource.data.keys().hasAll(['displayName', 'joinedAt'])
+        && request.resource.data.keys().hasOnly(['displayName', 'joinedAt', 'sharingConsent', 'sharingConsentAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'joinedAt', 'sharingConsent', 'sharingConsentAt'])
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() >= 1
         && request.resource.data.displayName.size() <= 32
-        && request.resource.data.joinedAt == request.time;
+        && request.resource.data.joinedAt == request.time
+        && request.resource.data.sharingConsent == true
+        && request.resource.data.sharingConsentAt == request.time;
 
       allow update: if ownsMember(memberId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
