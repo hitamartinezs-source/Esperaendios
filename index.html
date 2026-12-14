@@ -197,7 +197,7 @@ function render(){
     grid.append(button);
   }
   const plural=(n,one,many)=>n+' '+(n===1?one:many);
-  $('monthSummary').textContent='Este mes: '+plural(monthFalls,'caída','caídas')+' · '+plural(monthClears,'día sin caída','días sin caída')+' · '+plural(elapsedDays-monthRecords,'día sin registrar','días sin registrar')+'.';
+  $('monthSummary').textContent='En '+$('monthLabel').textContent+': '+plural(monthFalls,'caída','caídas')+' · '+plural(monthClears,'día sin caída','días sin caída')+' · '+plural(elapsedDays-monthRecords,'día sin registrar','días sin registrar')+'.';
   $('calendarMode').textContent=remoteMode?'Compartido':'En este dispositivo';
   renderSelectedDay();
   renderStats();
