@@ -292,7 +292,7 @@ if (!firebaseConfigured) {
         return;
       }
       if (!/^[0-9]{18}$/.test(code)) {
-        status.textContent = "Comprueba el código de invitación.";
+        status.textContent = "Comprueba el número personal de 18 cifras.";
         return;
       }
       const submit = $("inviteSubmit");
