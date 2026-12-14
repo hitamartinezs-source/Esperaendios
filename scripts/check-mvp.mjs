@@ -70,9 +70,13 @@ for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESP
 }
 
 assert.ok(rules.includes("allow read, write: if false"), "Las reglas deben terminar en denegación por defecto");
-assert.ok(rules.includes("inviteId.matches('^[0-9]{18}
+assert.ok(rules.includes("inviteId.matches('^[0-9]{18}$')"), "Las invitaciones deben ser números aleatorios de 18 cifras");
+assert.ok(rules.includes("QR personal, sin caducidad y de un solo uso"), "Las invitaciones QR no deben caducar");
+assert.ok(!rules.slice(rules.indexOf("match /invitations/"), rules.indexOf("match /deviceCodes/")).includes("expiresAt"), "Las invitaciones no deben tener fecha de caducidad");
 assert.ok(app.includes("createNumericInviteCode"), "El administrador debe generar números personales aleatorios");
 assert.ok(app.includes("/^[0-9]{18}$/"), "La entrada debe validar el número personal de 18 cifras");
+assert.ok(app.includes("QRCode.toCanvas"), "El administrador debe poder generar un QR");
+assert.ok(app.includes("new URLSearchParams(location.search).get(" + String.fromCharCode(34) + "invite" + String.fromCharCode(34) + ")"), "El QR debe abrir la invitación en la aplicación");
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
 
