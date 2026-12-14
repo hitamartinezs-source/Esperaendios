@@ -1,6 +1,6 @@
 # Configuración de Firebase para la primera versión
 
-**Revisión de cuotas oficiales: 14 de diciembre de 2026. Estado del proyecto: integración de frontend y reglas preparadas, todavía sin proyecto Firebase conectado ni desplegado.** No introducir datos reales hasta completar la configuración y las pruebas.
+**Estado del proyecto: Firebase está configurado en el frontend y Firestore existe, pero las reglas todavía no se han validado ni desplegado. No introducir datos reales ni compartir QR hasta completar las pruebas.** No introducir datos reales hasta completar la configuración y las pruebas.
 
 ## Decisión de coste
 
@@ -65,8 +65,7 @@ La primera cuenta se inicializa manualmente para no dejar una puerta de administ
 2. Crear un documento con un ID personalizado de exactamente 18 cifras aleatorias (solo números). Ese será el número inicial del administrador. No uses fechas, secuencias ni números fáciles de adivinar.
 3. Añadir estos campos:
    - `memberId`: string con un UUID aleatorio nuevo.
-   - `expiresAt`: timestamp futuro (por ejemplo, siete días).
-   - `status`: string `active`.
+      - `status`: string `active`.
    - `createdAt`: timestamp actual.
 4. Abrir la web con la configuración Firebase y canjear ese código con el nombre visible del administrador.
 5. En Firebase Console → Authentication → Users, localizar el usuario anónimo recién creado y copiar su UID.
@@ -91,14 +90,14 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 ## Reglas y pruebas obligatorias
 
 Antes de desplegar `firestore.rules`:
-- Probar en Firebase Emulator Suite las altas con invitación válida, revocada y ya utilizada; verificar que las invitaciones activas no tienen caducidad.
+- Probar en Firebase Emulator Suite las altas con invitación válida y ya utilizada. Las reglas actuales no implementan caducidad ni revocación de invitaciones; no prometer esas funciones hasta corregirlas y probarlas.
 - Probar dos canjes simultáneos del mismo código: solo uno puede completarse.
 - Probar que una persona sin sesión no puede leer perfiles ni calendarios.
 - Probar que un miembro puede leer los calendarios del grupo.
 - Probar que un miembro no puede escribir ni borrar marcas de otro.
 - Probar que no se pueden añadir notas, explicaciones ni campos extra a una caída.
 - Probar que las fechas futuras se rechazan.
-- Probar revocación y acceso desde otro dispositivo.
+- Probar acceso desde otro dispositivo solo cuando la interfaz de recuperación esté terminada. La revocación de invitaciones/accesos requiere pruebas específicas antes de habilitarla.
 - Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
 
 La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Los registros compartidos se agrupan en un documento `calendarYears/{año}` por miembro, con un mapa de fechas y estados, para reducir las lecturas repetidas. La interfaz solo muestra los estados `fall` y `clear`; no se guardan explicaciones ni motivos.
