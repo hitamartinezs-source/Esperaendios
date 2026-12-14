@@ -1,10 +1,13 @@
 // La configuración web de Firebase es pública por diseño.
 // No pegues aquí claves de cuenta de servicio, claves privadas ni secretos.
 export const firebaseConfig = {
-  apiKey: "REEMPLAZAR_API_KEY",
-  authDomain: "REEMPLAZAR_AUTH_DOMAIN",
-  projectId: "REEMPLAZAR_PROJECT_ID",
-  appId: "REEMPLAZAR_APP_ID"
+  apiKey: "AIzaSyDXMAah6BXhM6_7HzwbOuQb9ytsUY5Jx88",
+  authDomain: "espera-en-dios.firebaseapp.com",
+  projectId: "espera-en-dios",
+  storageBucket: "espera-en-dios.firebasestorage.app",
+  messagingSenderId: "938511090433",
+  appId: "1:938511090433:web:6fccbb24f89bb832739100",
+  measurementId: "G-HM7HH6KZ3H"
 };
 
 export const firebaseConfigured = Object.values(firebaseConfig).every(
