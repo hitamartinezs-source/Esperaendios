@@ -51,13 +51,16 @@ assert.ok(html.includes('id="calendarMemberSelect"'), "Debe existir el selector 
 assert.ok(html.includes('id="setFall"') && html.includes('id="setClear"'), "El calendario debe permitir marcar caída y no caída");
 assert.ok(html.includes('id="sharingConsent"'), "Debe explicarse que los calendarios son visibles al grupo");
 assert.ok(html.includes('id="streakCount"'), "Deben mostrarse estadísticas de racha");
+assert.ok(html.includes('id="groupOverview"') && html.includes('id="groupStatsList"'), "Debe existir el resumen estadístico del grupo");
+assert.ok(html.includes("ESPERA_APPLY_GROUP_OVERVIEW"), "La interfaz debe recibir las estadísticas del grupo");
+
 assert.ok(html.includes("Sin registrar"), "Los días vacíos deben diferenciarse de los días sin caída");
 assert.ok(!html.includes('id="helpView"'), "La versión MVP no debe cargar secciones secundarias");
 assert.ok(html.includes('id="deviceForm"'), "Debe existir el flujo de vincular dispositivo");
 assert.ok(html.includes('id="deviceAdminPanel"'), "Debe existir el panel de dispositivos del administrador");
 assert.ok(html.includes("Modo de prueba local"), "El modo local debe identificarse claramente");
 
-for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESPERA_REMOTE_SET_STATUS", "createDeviceCodeBtn", "updateDoc"]) {
+for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESPERA_REMOTE_SET_STATUS", "ESPERA_APPLY_GROUP_OVERVIEW", "ESPERA_SELECT_MEMBER", "createDeviceCodeBtn", "updateDoc"]) {
   assert.ok(app.includes(feature), "Falta la función prevista: " + feature);
 }
 
