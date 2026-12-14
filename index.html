@@ -125,7 +125,7 @@ try{
   const savedRaw=localStorage.getItem(storageKey);
   if(savedRaw!==null){
     const saved=JSON.parse(savedRaw)||{};
-    statuses=Object.fromEntries(Object.entries(saved).filter(([k,v])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(k)&&['fall','clear'].includes(v)));
+    statuses=Object.fromEntries(Object.entries(saved).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&['fall','clear'].includes(v)));
   }else{
     const legacy=JSON.parse(localStorage.getItem('espera_mvp_falls_v1')||'{}');
     statuses=Object.fromEntries(Object.entries(legacy).filter(([,v])=>!!v).map(([k])=>[k,'fall']));
@@ -141,7 +141,7 @@ function shiftKey(key,days){const date=parseKey(key);date.setDate(date.getDate()
 function dateLabel(key){return new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric'}).format(parseKey(key))}
 function save(){if(remoteMode)return;try{localStorage.setItem(storageKey,JSON.stringify(statuses))}catch(e){$('calendarStatus').textContent='No se han podido guardar los cambios en este navegador.'}}
 function getStats(source){
-  const entries=Object.entries(source).filter(([k,v])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(k)&&['fall','clear'].includes(v)).sort(([a],[b])=>a.localeCompare(b));
+  const entries=Object.entries(source).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&['fall','clear'].includes(v)).sort(([a],[b])=>a.localeCompare(b));
   const falls=entries.filter(([,v])=>v==='fall'),clears=entries.filter(([,v])=>v==='clear');
   const latest=entries.length?entries[entries.length-1][0]:null;
   const lastFall=falls.length?falls[falls.length-1][0]:null;
