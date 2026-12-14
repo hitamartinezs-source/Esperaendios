@@ -41,6 +41,9 @@ html[data-theme=dark] .access-card input,html[data-theme=dark] .calendar-member 
 @media(max-width:720px){.row-between{flex-direction:column}.calendar-card,.stats-card{min-width:0}.stats-grid{grid-template-columns:1fr 1fr}.selected-day .btnrow{display:grid;grid-template-columns:1fr 1fr}.selected-day .btnrow button:last-child{grid-column:1/-1}}
 html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8f5851}html[data-theme=dark] .day.clear{background:#2c4832;color:#d9eedc;border-color:#547d5a}html[data-theme=dark] .pill{background:#35463a;color:#e4eadf}html[data-theme=dark] .selected-day,html[data-theme=dark] .stat-box{background:#2b352d;border-color:#465448}
 
+ 
+.group-overview{margin-top:17px}.member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}.member-summary{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}.member-summary h3{font:18px Georgia,serif;margin:0 0 7px}.member-summary p{margin:4px 0;font-size:12px;color:var(--muted)}.member-summary strong{color:var(--ink)}.member-summary .btn{margin-top:8px;padding:8px 12px;font-size:12px}
+@media(max-width:720px){.member-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -103,6 +106,10 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
   <div class="notice">Solo cuentan los días marcados expresamente como «No he caído». Los días sin registro no se suman a la racha ni se interpretan como días sin caída.</div>
 </aside>
 </div>
+<section class="card group-overview" id="groupOverview" hidden>
+  <div class="row-between"><div><h2>Resumen de los hermanos</h2><p class="muted">Cada persona puede consultar el calendario y las estadísticas de los demás. No hay puntuaciones ni clasificaciones.</p></div><span class="pill">Grupo privado</span></div>
+  <div class="member-grid" id="groupStatsList"></div>
+</section>
 <div class="notice" id="storageNotice"><strong>Modo de prueba local:</strong> los registros se guardan solo en este navegador. Todavía no se comparten ni se sincronizan entre dispositivos. No introduzcas nombres ni detalles íntimos.</div>
 <div class="notice" id="adminInvitePanel" hidden><strong>Administración · invitaciones</strong><p class="muted">Crea un código de un solo uso, válido durante siete días.</p><button class="btn" id="createInviteBtn" type="button">Crear invitación</button><code id="inviteOutput" hidden></code><button class="btn soft" id="copyInviteBtn" type="button" hidden>Copiar código</button><p class="muted" id="inviteAdminStatus" role="status"></p></div>
 <div class="notice" id="deviceCodePanel" hidden><strong>Añadir otro dispositivo</strong><p class="muted">Genera un código temporal de un solo uso para vincular otro móvil, tableta u ordenador a tu cuenta. Caduca en 30 minutos.</p><button class="btn" id="createDeviceCodeBtn" type="button">Generar código temporal</button><code id="deviceCodeOutput" hidden></code><button class="btn soft" id="copyDeviceCodeBtn" type="button" hidden>Copiar código</button><p class="muted" id="deviceCodeStatus" role="status"></p></div>
@@ -221,6 +228,24 @@ window.ESPERA_APPLY_REMOTE_MARKS=(nextStatuses,selectedId,ownId,displayName)=>{
   $('storageNotice').innerHTML='<strong>Calendario del grupo:</strong> todos los miembros activos pueden ver los registros. Solo puedes modificar el tuyo. No se guardan motivos ni detalles personales.';
   $('footerStorageNote').textContent='Calendario compartido con los miembros autorizados.';
   render();
+};
+window.ESPERA_SELECT_MEMBER=id=>{};
+window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
+  const wrap=$('groupOverview'),list=$('groupStatsList');
+  list.replaceChildren();
+  if(!Array.isArray(entries)||!entries.length){wrap.hidden=true;return}
+  wrap.hidden=false;
+  for(const entry of entries){
+    const summary=getStats(entry.statuses||{});
+    const card=document.createElement('article');card.className='member-summary';
+    const title=document.createElement('h3');title.textContent=entry.displayName||'Miembro';
+    const streak=document.createElement('p');streak.innerHTML='<strong>'+summary.streak+' '+(summary.streak===1?'día':'días')+'</strong> de racha registrada';
+    const count=document.createElement('p');count.textContent=summary.falls+' caídas anotadas · '+summary.clears+' días sin caída anotados';
+    const last=document.createElement('p');last.textContent=summary.lastFall?'Última caída: '+dateLabel(summary.lastFall):'Sin caídas registradas';
+    const button=document.createElement('button');button.type='button';button.className='btn soft';button.textContent='Ver calendario';
+    button.addEventListener('click',()=>window.ESPERA_SELECT_MEMBER?.(entry.id));
+    card.append(title,streak,count,last,button);list.append(card);
+  }
 };
 window.ESPERA_REMOTE_ERROR=message=>{$('calendarStatus').textContent=message};
 })();
