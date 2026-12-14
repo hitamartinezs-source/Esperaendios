@@ -1,6 +1,6 @@
 # Configuración de Firebase para la primera versión
 
-**Estado: integración de frontend y reglas preparadas, todavía sin proyecto Firebase conectado ni desplegado.** No introducir datos reales hasta completar la configuración y las pruebas.
+**Revisión de cuotas oficiales: 14 de diciembre de 2026. Estado del proyecto: integración de frontend y reglas preparadas, todavía sin proyecto Firebase conectado ni desplegado.** No introducir datos reales hasta completar la configuración y las pruebas.
 
 ## Decisión de coste
 
@@ -17,10 +17,16 @@ Usaremos únicamente el plan **Spark**:
 - No habilitar Cloud Storage for Firebase: para proyectos Spark nuevos requiere Blaze. La primera versión no necesita subir fotos ni archivos.
 - Si la consola pide tarjeta, datos de facturación o actualización a Blaze, cancelar y detener el proceso.
 
-Cuotas publicadas actualmente que afectan a esta aplicación:
-- Firestore: 1 GiB almacenado, 50.000 lecturas al día, 20.000 escrituras al día, 20.000 eliminaciones al día y 10 GiB/mes de transferencia saliente.
+Cuotas gratuitas que figuran en la documentación oficial consultada el 14/12/2026:
+- Firestore: 1 GiB almacenado, 50.000 lecturas de documentos/día, 20.000 escrituras/día, 20.000 eliminaciones/día y 10 GiB/mes de transferencia saliente. La cuota gratuita se aplica a una sola base de datos del proyecto.
 - Hosting: 10 GB de almacenamiento y 10 GB/mes de transferencia.
-- Authentication anónima: disponible en Spark. No activar Identity Platform ni funciones de limpieza que requieran actualizar el proyecto.
+- Authentication anónima: disponible mediante el proveedor Anonymous en Spark; no activar Identity Platform ni la limpieza automática de cuentas anónimas.
+
+Fuentes oficiales:
+- [Planes de precios Firebase (Spark y Blaze)](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)
+- [Cuotas de Cloud Firestore](https://firebase.google.com/docs/firestore/quotas)
+- [Cuotas de Firebase Hosting](https://firebase.google.com/docs/hosting/usage-quotas-pricing)
+- [Autenticación anónima en web](https://firebase.google.com/docs/auth/web/anonymous-auth)
 
 Con diez miembros y marcas simples de calendario, estas cuotas deberían ser suficientes para un uso moderado. Si se alcanzan, esperaremos al reinicio gratuito o reduciremos consultas; nunca pagaremos para ampliar.
 
