@@ -28,7 +28,7 @@ Primera versión centrada exclusivamente en un **calendario diario compartido** 
 
 ## Privacidad y uso compartido
 
-Los registros diarios pueden revelar información personal delicada. La pantalla de acceso explica y exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas. No se guardan explicaciones, motivos, notas ni detalles íntimos.
+Los registros diarios pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas, y registra la aceptación en el perfil con su fecha. No se guardan explicaciones, motivos, notas ni detalles íntimos.
 
 La aplicación no se publica como sitio abierto para registrar datos del grupo. El repositorio de código es público, pero el acceso a la aplicación debe estar protegido por autenticación y reglas de base de datos. No activar GitHub Pages.
 
