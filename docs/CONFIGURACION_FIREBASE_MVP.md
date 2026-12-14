@@ -101,7 +101,7 @@ Antes de desplegar `firestore.rules`:
 - Probar revocación y acceso desde otro dispositivo.
 - Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
 
-La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Las marcas usan solo los campos `day` y `status`; la regla acepta exclusivamente `fall` y `clear`, sin notas ni motivos.
+La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Los registros compartidos se agrupan en un documento `calendarYears/{año}` por miembro, con un mapa de fechas y estados, para reducir las lecturas repetidas. La interfaz solo muestra los estados `fall` y `clear`; no se guardan explicaciones ni motivos.
 
 ## Despliegue cuando se hayan superado las pruebas
 
