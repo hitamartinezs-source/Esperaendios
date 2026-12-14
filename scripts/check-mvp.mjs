@@ -55,6 +55,7 @@ assert.ok(html.includes('id="groupOverview"') && html.includes('id="groupStatsLi
 assert.ok(html.includes("ESPERA_APPLY_GROUP_OVERVIEW"), "La interfaz debe recibir las estadísticas del grupo");
 
 assert.ok(html.includes("Sin registrar"), "Los días vacíos deben diferenciarse de los días sin caída");
+assert.ok(html.includes("savedRaw!==null"), "Un calendario vacío guardado no debe recuperar marcas antiguas eliminadas");
 assert.ok(!html.includes('id="helpView"'), "La versión MVP no debe cargar secciones secundarias");
 assert.ok(html.includes('id="deviceForm"'), "Debe existir el flujo de vincular dispositivo");
 assert.ok(html.includes('id="deviceAdminPanel"'), "Debe existir el panel de dispositivos del administrador");
