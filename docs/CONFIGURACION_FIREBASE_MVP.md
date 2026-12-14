@@ -82,7 +82,9 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 3. El miembro introduce el código y elige su nombre visible. No se solicita correo ni contraseña.
 4. Firebase Authentication crea una identidad anónima para ese dispositivo.
 5. En una transacción de Firestore se consume la invitación y se crean el perfil y el permiso privado del dispositivo.
-6. El miembro puede consultar los calendarios del grupo, pero solo puede marcar o borrar sus propias fechas.
+6. Antes de entrar, el miembro debe aceptar que los estados y estadísticas serán visibles para los miembros activos del grupo.
+7. Cada miembro puede registrar cada día como `fall` (He caído), `clear` (No he caído) o dejarlo sin documento (Sin registrar). Puede consultar todos los calendarios, pero solo crear, cambiar o borrar los registros de su propio calendario.
+8. Las estadísticas distinguen caídas anotadas, días sin caída anotados y rachas de días consecutivos marcados expresamente como `clear`. Un día vacío nunca aumenta la racha.
 
 **Importante:** una cuenta anónima de Firebase queda vinculada al dispositivo/navegador. El acceso desde otros dispositivos mediante códigos temporales está descrito en las reglas como fase posterior, pero la interfaz de recuperación y alta de dispositivos aún no está terminada.
 
@@ -99,7 +101,7 @@ Antes de desplegar `firestore.rules`:
 - Probar revocación y acceso desde otro dispositivo.
 - Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
 
-La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad.
+La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Las marcas usan solo los campos `day` y `status`; la regla acepta exclusivamente `fall` y `clear`, sin notas ni motivos.
 
 ## Despliegue cuando se hayan superado las pruebas
 
