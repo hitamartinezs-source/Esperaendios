@@ -15,7 +15,9 @@
       "package.json",
       "firebase-debug.log",
       "firestore-debug.log",
-      "ui-debug.log"
+      "ui-debug.log",
+      ".github/**",
+      "*.md"
     ],
     "headers": [
       {
