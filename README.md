@@ -13,7 +13,7 @@ Primera versión centrada exclusivamente en un **calendario diario compartido** 
 - Los días futuros no se pueden marcar.
 - Estadísticas por miembro: caídas anotadas, días sin caída anotados, racha consecutiva de días marcados expresamente como «No he caído», última caída anotada y último día registrado.
 - La racha no atraviesa días sin registrar. Un día vacío no se considera un día sin caída.
-- Acceso previsto mediante un número personal de 18 cifras, único y de un solo uso, sin correo ni contraseña; la sesión queda guardada en el dispositivo mediante Firebase Authentication anónima.
+- Acceso previsto mediante un QR personal sin caducidad y de un solo uso, sin correo ni contraseña; la sesión queda guardada en el dispositivo mediante Firebase Authentication anónima.
 - Interfaz adaptada a móvil y ordenador, con soporte PWA básico.
 
 ## Estado real
