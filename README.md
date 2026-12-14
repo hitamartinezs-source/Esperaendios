@@ -2,72 +2,72 @@
 
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
-Primera versión centrada en dos funciones: calendario de caídas y ayuda inmediata, con el objetivo de crear una comunidad privada de diez miembros.
+Primera versión centrada exclusivamente en un **calendario diario compartido** y estadísticas sencillas para los diez miembros iniciales.
+
+## Qué hace esta versión
+
+- Cada miembro puede registrar cada día como **«He caído»**, **«No he caído»** o dejarlo **sin registrar**.
+- Cada miembro puede consultar el calendario de los demás miembros activos.
+- Cada persona solo puede crear, cambiar o borrar sus propios registros.
+- Los días futuros no se pueden marcar.
+- Estadísticas por miembro: caídas anotadas, días sin caída anotados, racha consecutiva de días marcados expresamente como «No he caído», última caída anotada y último día registrado.
+- La racha no atraviesa días sin registrar. Un día vacío no se considera un día sin caída.
+- Acceso previsto mediante invitaciones individuales, sin correo ni contraseña, con Firebase Authentication anónima.
+- Interfaz adaptada a móvil y ordenador, con soporte PWA básico.
 
 ## Estado real
 
-**Interfaz y primera integración Firebase preparadas; proyecto Firebase todavía no configurado ni desplegado.**
+**La interfaz y la integración Firebase están preparadas en código, pero el backend aún no está configurado ni desplegado.**
 
-- **Calendario:** vista mensual, marcar/desmarcar días, botón para marcar hoy, recuento y bloqueo de fechas futuras.
-- **Necesito ayuda:** pasos concretos para salir de una situación de riesgo, respiración guiada de 60 segundos, oración breve y cita bíblica.
-- **Acceso privado preparado:** pantalla de invitación, alta con nombre visible y autenticación anónima de Firebase (sin correo ni contraseña).
-- **Calendario compartido preparado:** selector de miembros, lectura de calendarios del grupo y escritura limitada al calendario propio mediante Firestore.
-- **Administración básica preparada:** un miembro con rol de administrador puede crear invitaciones de un solo uso, con caducidad de siete días.
-- **Varios dispositivos preparados:** un miembro puede generar un código temporal de un solo uso (30 minutos) para vincular otro dispositivo; el rol de administrador también se conserva.
-- **Control de dispositivos:** el administrador puede consultar las sesiones vinculadas y revocar o reactivar accesos.
-- Diseño adaptable a móvil, controles accesibles y soporte PWA básico.
+- Con valores de ejemplo en `firebase-config.js`, funciona en modo local: los registros permanecen en el navegador y no se comparten.
+- Con Firebase configurado, la aplicación mostrará acceso por invitación y podrá sincronizar calendarios mediante Firestore.
+- No hay todavía proyecto Firebase conectado, invitaciones reales, perfiles reales ni URL privada `web.app`.
+- Las reglas de Firestore permiten los estados explícitos `fall` y `clear`, pero siguen pendientes de compilación y pruebas en Firebase Emulator Suite.
+- No introducir datos reales ni invitar al grupo hasta completar esas pruebas.
 
-### Qué funciona hoy y qué no
+## Privacidad y uso compartido
 
-- Si `firebase-config.js` conserva los valores de ejemplo, la web funciona en **modo de demostración local**: las marcas solo se guardan en ese navegador.
-- El modo Firebase está programado, pero no puede funcionar hasta crear el proyecto, añadir su configuración web, habilitar Authentication anónima y Firestore, y desplegar reglas probadas.
-- `firestore.rules` es un borrador de seguridad. **No desplegarlo todavía sin probarlo con Firebase Emulator Suite.**
-- No hay aún proyecto Firebase, URL `web.app`, cuentas de miembros ni datos compartidos reales.
-- El vínculo entre dispositivos está programado, pero todavía no se ha probado con Firebase Emulator Suite ni con un proyecto real. La recuperación de cuenta si se pierden todos los dispositivos sigue pendiente.
-- El aviso anónimo al grupo cuando alguien necesita apoyo todavía no está conectado.
-- No se ha publicado la aplicación como web privada. No introducir datos reales ni invitar al grupo hasta superar las pruebas.
+Los registros diarios pueden revelar información personal delicada. La pantalla de acceso explica y exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas. No se guardan explicaciones, motivos, notas ni detalles íntimos.
 
-## Coste y privacidad
+La aplicación no se publica como sitio abierto para registrar datos del grupo. El repositorio de código es público, pero el acceso a la aplicación debe estar protegido por autenticación y reglas de base de datos. No activar GitHub Pages.
 
-- **Coste total previsto: 0 €.** Mantener Firebase en Spark; no vincular facturación, no introducir tarjeta y no actualizar a Blaze.
-- Hosting, Authentication anónima y Firestore se usarán únicamente dentro de las cuotas gratuitas.
-- Si se alcanza una cuota gratuita, se acepta que la función quede temporalmente detenida; no se paga para ampliarla.
-- No se recogen explicaciones ni detalles íntimos de las caídas.
-- Los miembros pueden consultar el calendario del grupo, pero solo modificar sus propias marcas.
-- Las fechas marcadas son información personal delicada en este contexto. Debe explicarse claramente a todos antes de usar datos reales; marcar es voluntario y no se guardan motivos ni detalles.
-- No hay rankings ni comparaciones. Un día sin marca no demuestra por sí solo que no haya habido una caída.
+## Coste
 
-## Próximos pasos
+**Objetivo: 0 €.** Firebase se mantendrá en Spark. No vincular facturación, no introducir tarjeta, no activar Blaze ni contratar servicios. Si una cuota gratuita se agota, se detendrá la función hasta el siguiente ciclo, sin pagar para ampliarla.
 
-1. Configurar el proyecto Firebase Spark del propietario.
-2. Probar reglas de invitaciones, sesiones y calendarios en Emulator Suite.
-3. Inicializar la cuenta administradora y probar la creación/caducidad/uso único de invitaciones.
-4. Probar aislamiento de datos, móvil y sesiones antes de invitar a los nueve amigos.
-5. Terminar el flujo para añadir dispositivos y recuperar el acceso.
-6. Implementar el aviso anónimo de apoyo solo después de diseñar y probar su caducidad y privacidad.
+## Probar el prototipo local
 
-## Documentación y pruebas
+Con Node.js 22 o superior:
 
-- Ejecutar `npm run check` para comprobar sintaxis y estructura básica (sin instalar dependencias).
-- [Configuración de Firebase Spark y despliegue sin coste](docs/CONFIGURACION_FIREBASE_MVP.md)
-- [Pruebas de aceptación del MVP](docs/PRUEBAS_MVP.md)
-- [Modelo de datos y permisos](docs/MODELO_DATOS_Y_PERMISOS.md)
-- [Autenticación e invitaciones](docs/AUTENTICACION_E_INVITACIONES.md)
-- [Pruebas de seguridad y privacidad](docs/PRUEBAS_ACEPTACION_SEGURIDAD.md)
+```bash
+npm run dev
+```
+
+Abre `http://127.0.0.1:4173`. No hace falta instalar dependencias. Los datos se guardan solo en ese navegador.
+
+Para comprobar la estructura:
+
+```bash
+npm run check
+```
+
+## Siguientes pasos para la versión privada
+
+1. Crear el proyecto Firebase en Spark y añadir su configuración web pública en `firebase-config.js`.
+2. Habilitar Authentication anónima y Firestore, sin vincular facturación.
+3. Probar las reglas con Emulator Suite: invitaciones de un solo uso, lectura de calendarios del grupo y escritura limitada al calendario propio.
+4. Inicializar al administrador y crear las invitaciones para los miembros.
+5. Probar desde varios dispositivos antes de compartir el enlace.
 
 ## Archivos principales
 
-- `index.html`: interfaz.
-- `scripts/serve.mjs`: servidor local sin dependencias para probar la web en el navegador.
+- `index.html`: calendario y estadísticas.
+- `firebase-app.js`: acceso, invitaciones y sincronización.
 - `firebase-config.js`: plantilla de configuración pública Firebase (no contiene secretos).
-- `firebase-app.js`: acceso por invitación y sincronización preparada.
-- `firestore.rules`: borrador pendiente de pruebas.
-- `firebase.json`: Hosting.
-- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: soporte PWA.
-
-Para probar el prototipo local sin Firebase, instala Node.js 22 o superior y ejecuta `npm run dev`. Abre `http://127.0.0.1:4173` en el navegador. No hace falta instalar dependencias. Las marcas permanecen en ese navegador y no se envían a ningún servidor.
-
-
-## Revisión de seguridad
-
-Las reglas Firestore se han corregido estructuralmente (expresiones, delimitadores y denegación por defecto), pero no se han compilado ni ejecutado en Firebase Emulator Suite. No desplegarlas hasta completar las pruebas de `docs/PRUEBAS_MVP.md`.\n
+- `firestore.rules`: reglas en borrador, pendientes de pruebas.
+- `firebase.json`: configuración de Firebase Hosting.
+- `scripts/serve.mjs`: vista previa local sin dependencias.
+- `scripts/check-mvp.mjs`: comprobaciones estáticas del MVP.
+- `sw.js`, `manifest.webmanifest`, `icons/icon.svg`: soporte PWA.
+- `docs/CONFIGURACION_FIREBASE_MVP.md`: instrucciones de configuración.
+- `docs/PRUEBAS_MVP.md`: lista de pruebas necesarias.
