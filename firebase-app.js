@@ -72,9 +72,25 @@ if (!firebaseConfigured) {
       window.ESPERA_APPLY_REMOTE_MARKS?.(marks, selectedMemberId, ownMemberId, displayName);
     }
 
+    function publishGroupOverview() {
+      const entries = [...profiles.entries()].map(([id, profile]) => ({
+        id,
+        displayName: profile.displayName || "Miembro",
+        statuses: calendars.get(id) || {}
+      }));
+      window.ESPERA_APPLY_GROUP_OVERVIEW?.(entries);
+    }
+
+    window.ESPERA_SELECT_MEMBER = memberId => {
+      if (!profiles.has(memberId)) return;
+      selectedMemberId = memberId;
+      const select = $("calendarMemberSelect");
+      if (select) select.value = memberId;
+      applySelectedCalendar();
+    };
+
     function renderMemberSelector() {
       const select = $("calendarMemberSelect");
-      const previous = selectedMemberId;
       select.replaceChildren();
       for (const [id, profile] of profiles) {
         const option = document.createElement("option");
@@ -85,6 +101,7 @@ if (!firebaseConfigured) {
       if (!profiles.has(selectedMemberId)) selectedMemberId = profiles.has(ownMemberId) ? ownMemberId : profiles.keys().next().value;
       if (selectedMemberId) select.value = selectedMemberId;
       applySelectedCalendar();
+      publishGroupOverview();
       renderDeviceAdminList();
     }
 
@@ -101,6 +118,7 @@ if (!firebaseConfigured) {
         });
         calendars.set(memberId, dailyStatuses);
         if (selectedMemberId === memberId) applySelectedCalendar();
+        publishGroupOverview();
       }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido actualizar un calendario. Comprueba tu conexión."));
       calendarUnsubs.set(memberId, unsubscribe);
     }
@@ -121,6 +139,7 @@ if (!firebaseConfigured) {
         for (const id of profiles.keys()) watchMemberCalendar(id);
         if (!selectedMemberId || !profiles.has(selectedMemberId)) selectedMemberId = ownMemberId;
         renderMemberSelector();
+        publishGroupOverview();
       }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido cargar la lista de miembros."));
     }
 
