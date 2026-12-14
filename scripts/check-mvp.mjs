@@ -74,8 +74,10 @@ assert.ok(rules.includes("match /calendarYears/{year}"), "Los registros deben ag
 assert.ok(rules.includes("request.resource.data.statuses is map"), "Cada documento anual debe guardar un mapa de estados");
 assert.ok(rules.includes("request.resource.data.statuses.size() <= 366"), "Cada documento anual debe limitarse a 366 registros");
 assert.ok(app.includes('"calendarYears", year'), "Las escrituras deben guardarse en el documento del año correspondiente");
-assert.ok(html.includes("/^\d{4}-\d{2}-\d{2}$/"), "La interfaz debe reconocer claves de fecha YYYY-MM-DD");
-assert.ok(app.includes("/^\d{4}-\d{2}-\d{2}$/"), "La sincronización debe reconocer claves de fecha YYYY-MM-DD");
+const slash = String.fromCharCode(92);
+const dateKeyPattern = "/^" + slash + "d{4}-" + slash + "d{2}-" + slash + "d{2}$/";
+assert.ok(html.includes(dateKeyPattern), "La interfaz debe reconocer claves de fecha YYYY-MM-DD");
+assert.ok(app.includes(dateKeyPattern), "La sincronización debe reconocer claves de fecha YYYY-MM-DD");
 assert.ok(app.includes('status === "fall" || status === "clear"'), "La aplicación solo debe mostrar estados diarios válidos");
 
 const staticBlock = sw.match(/const STATIC_ASSETS = \[([\s\S]*?)\];/);
