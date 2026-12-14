@@ -488,7 +488,7 @@ if (!firebaseConfigured) {
     $("createInviteBtn").addEventListener("click", async () => {
       const button = $("createInviteBtn");
       button.disabled = true;
-      $("inviteAdminStatus").textContent = "Creando invitación…";
+      $("inviteAdminStatus").textContent = "Generando número personal…";
       try {
         const code = createNumericInviteCode();
         const memberId = crypto.randomUUID();
@@ -503,9 +503,9 @@ if (!firebaseConfigured) {
         $("inviteOutput").textContent = code;
         $("inviteOutput").hidden = false;
         $("copyInviteBtn").hidden = false;
-        $("inviteAdminStatus").textContent = "Código creado. Cópialo y entrégalo directamente a la persona invitada. Solo se muestra aquí; guárdalo antes de cerrar esta página.";
+        $("inviteAdminStatus").textContent = "Número personal creado. Cópialo y entrégalo directamente a ese hermano; solo podrá utilizarse una vez. Solo se muestra aquí; guárdalo antes de cerrar esta página.";
       } catch {
-        $("inviteAdminStatus").textContent = "No se ha podido crear la invitación. Comprueba que tu cuenta tenga rol de administrador.";
+        $("inviteAdminStatus").textContent = "No se ha podido crear el número personal. Comprueba que tu cuenta tenga rol de administrador.";
       } finally {
         button.disabled = false;
       }
