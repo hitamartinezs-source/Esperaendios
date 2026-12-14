@@ -56,8 +56,8 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
 <form id="inviteForm">
 <label for="displayName">Nombre que verá el grupo</label>
 <input id="displayName" name="displayName" maxlength="32" autocomplete="nickname" required placeholder="Tu nombre visible">
-<label for="inviteCode">Código de invitación</label>
-<input id="inviteCode" name="inviteCode" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Pega aquí tu código">
+<label for="inviteCode">Número personal</label>
+<input id="inviteCode" name="inviteCode" maxlength="18" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required placeholder="Tu número personal de 18 cifras">
 <label class="sharing-consent"><input id="sharingConsent" type="checkbox" required> Entiendo que los miembros activos del grupo podrán ver mis registros diarios y estadísticas. Puedo dejar un día sin registrar.</label>
 <button class="btn" id="inviteSubmit" type="submit">Entrar en la comunidad</button>
 </form>
