@@ -70,7 +70,9 @@ for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESP
 }
 
 assert.ok(rules.includes("allow read, write: if false"), "Las reglas deben terminar en denegación por defecto");
-assert.ok(rules.includes("inviteId.matches('^[A-Za-z0-9_-]{20,64}$')"), "Las invitaciones deben tener IDs aleatorios con longitud limitada");
+assert.ok(rules.includes("inviteId.matches('^[0-9]{18}$')"), "Las invitaciones deben ser números aleatorios de 18 cifras");
+assert.ok(app.includes("createNumericInviteCode"), "El administrador debe generar números personales aleatorios");
+assert.ok(app.includes("/^[0-9]{18}$/"), "La entrada debe validar el número personal de 18 cifras");
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
 
