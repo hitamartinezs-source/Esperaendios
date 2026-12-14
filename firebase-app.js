@@ -107,14 +107,19 @@ if (!firebaseConfigured) {
 
     function watchMemberCalendar(memberId) {
       if (calendarUnsubs.has(memberId)) return;
-      const fallsRef = dbSdk.collection(db, "members", memberId, "falls");
-      const unsubscribe = dbSdk.onSnapshot(fallsRef, snapshot => {
+      const yearsRef = dbSdk.collection(db, "members", memberId, "calendarYears");
+      const unsubscribe = dbSdk.onSnapshot(yearsRef, snapshot => {
         const dailyStatuses = {};
-        snapshot.forEach(item => {
-          const value = item.data();
-          // Read old prototype documents as recorded falls during migration.
-          const status = value.status || (value.marked === true ? "fall" : null);
-          if (status === "fall" || status === "clear") dailyStatuses[item.id] = status;
+        snapshot.forEach(yearDocument => {
+          const yearData = yearDocument.data();
+          const yearStatuses = yearData.statuses || {};
+          for (const [day, status] of Object.entries(yearStatuses)) {
+            if (/^\\d{4}-\\d{2}-\\d{2}$/.test(day)
+              && day.startsWith(yearDocument.id + "-")
+              && (status === "fall" || status === "clear")) {
+              dailyStatuses[day] = status;
+            }
+          }
         });
         calendars.set(memberId, dailyStatuses);
         if (selectedMemberId === memberId) applySelectedCalendar();
@@ -430,17 +435,23 @@ if (!firebaseConfigured) {
       if (pendingMarks.has(pendingKey)) return false;
       pendingMarks.add(pendingKey);
       try {
-        const ref = dbSdk.doc(db, "members", ownMemberId, "falls", day);
-        if (status === null) {
-          await dbSdk.deleteDoc(ref);
-        } else {
-          const [year, month, date] = day.split("-").map(Number);
-          const dayDate = new Date(year, month - 1, date);
-          await dbSdk.setDoc(ref, {
-            day: dbSdk.Timestamp.fromDate(dayDate),
-            status
-          });
-        }
+        const year = day.slice(0, 4);
+        const ref = dbSdk.doc(db, "members", ownMemberId, "calendarYears", year);
+        await dbSdk.runTransaction(db, async transaction => {
+          const existing = await transaction.get(ref);
+          const dailyStatuses = existing.exists() ? { ...(existing.data().statuses || {}) } : {};
+          if (status === null) delete dailyStatuses[day];
+          else dailyStatuses[day] = status;
+          if (!Object.keys(dailyStatuses).length) {
+            if (existing.exists()) transaction.delete(ref);
+          } else {
+            transaction.set(ref, {
+              year,
+              statuses: dailyStatuses,
+              updatedAt: dbSdk.serverTimestamp()
+            });
+          }
+        });
         $("calendarStatus").textContent = status === "fall"
           ? "Se ha guardado: he caído."
           : status === "clear"
@@ -454,8 +465,6 @@ if (!firebaseConfigured) {
         pendingMarks.delete(pendingKey);
       }
     };
-
-
 
     $("createInviteBtn").addEventListener("click", async () => {
       const button = $("createInviteBtn");
