@@ -68,7 +68,8 @@ if (!firebaseConfigured) {
     function applySelectedCalendar() {
       if (!ownMemberId || !selectedMemberId) return;
       const marks = calendars.get(selectedMemberId) || {};
-      window.ESPERA_APPLY_REMOTE_MARKS?.(marks, selectedMemberId, ownMemberId);
+      const displayName = profiles.get(selectedMemberId)?.displayName || "Miembro";
+      window.ESPERA_APPLY_REMOTE_MARKS?.(marks, selectedMemberId, ownMemberId, displayName);
     }
 
     function renderMemberSelector() {
@@ -91,9 +92,14 @@ if (!firebaseConfigured) {
       if (calendarUnsubs.has(memberId)) return;
       const fallsRef = dbSdk.collection(db, "members", memberId, "falls");
       const unsubscribe = dbSdk.onSnapshot(fallsRef, snapshot => {
-        const marks = {};
-        snapshot.forEach(item => { marks[item.id] = true; });
-        calendars.set(memberId, marks);
+        const dailyStatuses = {};
+        snapshot.forEach(item => {
+          const value = item.data();
+          // Read old prototype documents as recorded falls during migration.
+          const status = value.status || (value.marked === true ? "fall" : null);
+          if (status === "fall" || status === "clear") dailyStatuses[item.id] = status;
+        });
+        calendars.set(memberId, dailyStatuses);
         if (selectedMemberId === memberId) applySelectedCalendar();
       }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido actualizar un calendario. Comprueba tu conexión."));
       calendarUnsubs.set(memberId, unsubscribe);
@@ -398,48 +404,39 @@ if (!firebaseConfigured) {
       applySelectedCalendar();
     });
 
-    window.ESPERA_REMOTE_TOGGLE = async (day, marked) => {
-      if (!ownMemberId || selectedMemberId !== ownMemberId) return;
+    window.ESPERA_REMOTE_SET_STATUS = async (day, status) => {
+      if (!ownMemberId || selectedMemberId !== ownMemberId) return false;
+      if (status !== null && status !== "fall" && status !== "clear") return false;
       const pendingKey = ownMemberId + ":" + day;
-      if (pendingMarks.has(pendingKey)) return;
+      if (pendingMarks.has(pendingKey)) return false;
       pendingMarks.add(pendingKey);
       try {
         const ref = dbSdk.doc(db, "members", ownMemberId, "falls", day);
-        if (marked) {
+        if (status === null) {
+          await dbSdk.deleteDoc(ref);
+        } else {
           const [year, month, date] = day.split("-").map(Number);
           const dayDate = new Date(year, month - 1, date);
-          await dbSdk.runTransaction(db, async transaction => {
-            const existing = await transaction.get(ref);
-            if (!existing.exists()) {
-              transaction.set(ref, { day: dbSdk.Timestamp.fromDate(dayDate), marked: true });
-            }
+          await dbSdk.setDoc(ref, {
+            day: dbSdk.Timestamp.fromDate(dayDate),
+            status
           });
-        } else {
-          await dbSdk.deleteDoc(ref);
         }
-        $("calendarStatus").textContent = marked ? "Día guardado en tu calendario." : "Se ha quitado la marca.";
+        $("calendarStatus").textContent = status === "fall"
+          ? "Se ha guardado: he caído."
+          : status === "clear"
+            ? "Se ha guardado: no he caído."
+            : "Se ha eliminado el registro.";
+        return true;
       } catch {
-        window.ESPERA_REMOTE_ERROR?.("No se ha podido guardar la marca. No se ha modificado el calendario.");
+        window.ESPERA_REMOTE_ERROR?.("No se ha podido guardar el registro. Comprueba tu conexión e inténtalo de nuevo.");
+        return false;
       } finally {
         pendingMarks.delete(pendingKey);
       }
     };
 
-    window.ESPERA_REMOTE_CLEAR_MONTH = async (year, month) => {
-      if (!ownMemberId || selectedMemberId !== ownMemberId) return;
-      try {
-        const batch = dbSdk.writeBatch(db);
-        const marks = calendars.get(ownMemberId) || {};
-        for (const day of Object.keys(marks)) {
-          const [y, m] = day.split("-").map(Number);
-          if (y === year && m === month + 1) batch.delete(dbSdk.doc(db, "members", ownMemberId, "falls", day));
-        }
-        await batch.commit();
-        $("calendarStatus").textContent = "Se han borrado tus marcas de este mes.";
-      } catch {
-        window.ESPERA_REMOTE_ERROR?.("No se han podido borrar las marcas. Inténtalo de nuevo.");
-      }
-    };
+
 
     $("createInviteBtn").addEventListener("click", async () => {
       const button = $("createInviteBtn");
