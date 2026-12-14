@@ -495,6 +495,7 @@ if (!firebaseConfigured) {
       button.disabled = true;
       $("inviteAdminStatus").textContent = "Generando número personal…";
       try {
+        if (!window.QRCode?.toCanvas) throw new Error("No se ha cargado el generador QR.");
         const code = createNumericInviteCode();
         const memberId = crypto.randomUUID();
         await dbSdk.setDoc(dbSdk.doc(db, "invitations", code), {
