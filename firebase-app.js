@@ -114,7 +114,7 @@ if (!firebaseConfigured) {
           const yearData = yearDocument.data();
           const yearStatuses = yearData.statuses || {};
           for (const [day, status] of Object.entries(yearStatuses)) {
-            if (/^\\d{4}-\\d{2}-\\d{2}$/.test(day)
+            if (/^\d{4}-\d{2}-\d{2}$/.test(day)
               && day.startsWith(yearDocument.id + "-")
               && (status === "fall" || status === "clear")) {
               dailyStatuses[day] = status;
