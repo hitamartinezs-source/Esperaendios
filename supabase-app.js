@@ -136,8 +136,9 @@ form.addEventListener("submit",async event=>{
     user=created;
     const {error}=await supabase.from("profiles").insert({id:user.id,display_name:name});
     if(error)throw error;
-    status.textContent="Solicitud enviada. Tu identificador es: "+user.id+". Guárdalo por si el administrador lo necesita.";
-    await loadGroup();await startRealtime();
+    await loadGroup();
+    if(profile?.status!=="approved")status.textContent="Solicitud enviada. Para que el administrador te dé el primer acceso, comparte este identificador con él: "+user.id;
+    await startRealtime();
   }catch(e){
     status.textContent=e.message?.includes("anonymous")||e.message?.includes("Anonymous")
       ?"El acceso anónimo todavía no está activado en Supabase. Hay que habilitarlo en Authentication."
