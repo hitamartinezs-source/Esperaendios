@@ -117,6 +117,105 @@ h2{font:30px/1.12 Georgia,serif;letter-spacing:-.4px;color:#26364b}h3{font:22px 
 .access-card{border-radius:24px;padding:30px;background:#fffaf1}
 @media(max-width:720px){header{padding:13px 17px}.brand{font-size:18px}main{margin:18px auto;padding:0 13px 45px}.hero{min-height:565px;padding:32px 23px 255px;border-radius:23px}.hero:before{background:linear-gradient(180deg,#172943 0%,#172943f2 34%,#17294340 73%,#17294315 100%)}.hero-copy{max-width:100%}.hero h1{font-size:46px;max-width:330px}.hero p{font-size:13px;max-width:320px}.hero .verse{font-size:19px;max-width:320px}.hero-art{width:100%;height:310px;top:auto;bottom:0;object-fit:cover;object-position:center 55%}.hero-caption{right:13px;bottom:12px;font-size:7px;letter-spacing:1.5px}.layout{grid-template-columns:1fr;gap:15px;margin-top:17px}.card{padding:19px;border-radius:19px}.day{min-height:45px;border-radius:12px}.stats-card{order:2}}
 
+
+/* Identidad visual renovada: arte sacro contemporáneo y cuaderno de camino */
+:root{
+ --bg:#eee8dc;--paper:#fffaf0;--ink:#25334a;--muted:#77766f;
+ --green:#1d3150;--green2:#344d70;--gold:#c5a16a;--line:#e4d7c2;
+ --shadow:0 18px 48px rgba(37,44,58,.10)
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.82),transparent 36%),
+  radial-gradient(ellipse at 90% 30%,rgba(211,194,161,.18),transparent 32%),
+  #eee8dc;
+ color:#29364a
+}
+header{
+ background:linear-gradient(105deg,#14243d,#243b5d 65%,#354d68);
+ border-bottom:1px solid rgba(218,190,139,.45);
+ padding-top:19px;padding-bottom:19px
+}
+.brand{font-family:Georgia,serif;letter-spacing:3.2px;font-size:20px}
+.brand small{font-size:9px;letter-spacing:3px;color:#dfc797}
+.header-note{letter-spacing:.7px;color:#e8dfd0}
+main{max-width:1160px;margin:38px auto;padding-left:24px;padding-right:24px}
+.hero{
+ min-height:510px;border-radius:4px 34px 4px 34px;
+ background:linear-gradient(115deg,#13243d,#263e60 57%,#52606a);
+ box-shadow:0 28px 65px rgba(20,35,57,.25);
+ border:1px solid rgba(224,195,145,.35)
+}
+.hero:after{
+ content:"";position:absolute;inset:13px;border:1px solid rgba(231,207,166,.38);
+ border-radius:2px 25px 2px 25px;pointer-events:none;z-index:2
+}
+.hero:before{
+ background:linear-gradient(90deg,rgba(17,31,52,.98) 0%,rgba(23,42,67,.91) 32%,rgba(23,42,67,.24) 72%,rgba(23,42,67,.06) 100%);
+}
+.hero-copy{max-width:47%;padding:12px 0}
+.eyebrow{letter-spacing:3.2px;font-size:9px}
+.hero h1{font-size:clamp(48px,6.6vw,76px);line-height:.98;letter-spacing:-2px;margin:21px 0}
+.hero p{font-size:15px;line-height:1.9;max-width:370px}
+.hero .verse{font-size:24px;line-height:1.35;margin-top:31px}
+.hero .ref{letter-spacing:3px;font-size:9px}
+.hero-art{width:72%;filter:saturate(.82) contrast(1.05)}
+.hero-caption{letter-spacing:3px;font-size:8px;right:36px;bottom:30px}
+.layout{gap:22px;margin-top:30px}
+.card{
+ background:rgba(255,250,240,.94);border:1px solid #e3d6c1;
+ border-radius:5px 22px 5px 22px;padding:27px;
+ box-shadow:0 15px 40px rgba(41,49,60,.065);
+ position:relative
+}
+.card:before{
+ content:"";position:absolute;top:13px;left:13px;width:24px;height:24px;
+ border-top:1px solid rgba(191,155,96,.55);border-left:1px solid rgba(191,155,96,.55);
+ pointer-events:none
+}
+h2{font-size:31px;letter-spacing:-.7px;color:#263a57}
+h3{color:#314763}
+.muted{color:#77766f}
+.pill{background:#e9e5db;border:1px solid #d9c9ad;color:#43546a;border-radius:3px;letter-spacing:1px;text-transform:uppercase;font-size:9px}
+.monthbar{padding:10px 0 14px;border-bottom:1px solid #e9decc}
+.monthbar strong{font-size:25px;color:#263c59}
+.iconbtn{border-radius:3px;background:#f4eee3;border-color:#e1d3bd;color:#344b68}
+.calendar{gap:7px;margin-top:12px}
+.dow{font-size:9px;letter-spacing:2px;color:#8a806f}
+.day{border-radius:3px;min-height:56px;background:#fffdf8;border-color:#ece2d2;font-family:Georgia,serif;font-size:17px}
+.day.fall{background:#f2dfd8;border-color:#d6a99b;color:#8f4b43}
+.day.clear{background:#e5eadf;border-color:#b9c8ac;color:#49664b}
+.day.today{outline:2px solid #c5a16a;outline-offset:2px}
+.legend{font-size:10px;letter-spacing:.3px}
+.selected-day{background:linear-gradient(125deg,#f1e8d8,#fffaf0);border:1px solid #e1d1b4;border-radius:3px 15px 3px 15px}
+.selected-day>div:first-child strong{font-size:23px;color:#283e5b}
+.btn{border-radius:3px 13px 3px 13px;background:#263f60;letter-spacing:.25px;padding:12px 18px}
+.btn.success{background:#557455}.btn.danger{background:#a34f48}.btn.soft{background:#e8e9df;color:#405b4a}
+.stats-card{background:linear-gradient(155deg,#fffaf0,#f1e8d8)}
+.stats-grid{gap:10px}
+.stat-box{border-radius:3px 13px 3px 13px;background:#f0eadf;border-color:#e3d6c2}
+.stat-box strong{font-size:39px;color:#304967}
+.notice{border-left:2px solid #c5a16a;background:#f0e8d9;color:#74664f;border-radius:2px 10px 2px 10px}
+.group-overview{margin-top:24px}
+.member-summary{border-radius:3px 14px 3px 14px;background:#fffdf8}
+footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px 15px}
+.access-card{border-radius:4px 22px 4px 22px;border-color:#e3d6c1}
+@media(max-width:720px){
+ main{margin:18px auto;padding:0 13px 45px}
+ header{padding:14px 17px}
+ .hero{min-height:580px;padding:32px 24px 270px;border-radius:4px 24px 4px 24px}
+ .hero:before{background:linear-gradient(180deg,rgba(17,31,52,.98) 0%,rgba(23,42,67,.9) 42%,rgba(23,42,67,.12) 100%)}
+ .hero:after{inset:9px}
+ .hero-copy{max-width:100%}
+ .hero h1{font-size:49px;max-width:330px}
+ .hero .verse{font-size:20px}
+ .hero-art{width:100%;height:330px;object-position:center 55%}
+ .hero-caption{right:18px;bottom:18px;letter-spacing:1.6px}
+ .card{padding:20px 17px}
+ .day{min-height:45px;font-size:15px}
+ .layout{margin-top:18px}
+}
+
 </style>
 </head>
 <body>
