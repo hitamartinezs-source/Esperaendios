@@ -52,6 +52,8 @@ if (!firebaseConfigured) {
     let membersUnsub = null;
     let accessUnsub = null;
     let ownAccessUnsub = null;
+    let helpRequestsUnsub = null;
+    let ownDisplayName = "";
     let accessRecords = [];
     let inviteCodeToCopy = "";
     let inviteUrlToCopy = "";
@@ -77,6 +79,9 @@ if (!firebaseConfigured) {
       accessUnsub = null;
       if (!keepOwnAccess && ownAccessUnsub) ownAccessUnsub();
       if (!keepOwnAccess) ownAccessUnsub = null;
+      if (helpRequestsUnsub) helpRequestsUnsub();
+      helpRequestsUnsub = null;
+      window.ESPERA_APPLY_HELP_REQUESTS?.([], ownMemberId);
       accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
       calendarUnsubs.clear();
@@ -147,8 +152,24 @@ if (!firebaseConfigured) {
       calendarUnsubs.set(memberId, unsubscribe);
     }
 
+    function startHelpRequestWatch() {
+      if (helpRequestsUnsub) helpRequestsUnsub();
+      helpRequestsUnsub = dbSdk.onSnapshot(dbSdk.collection(db, "helpRequests"), snapshot => {
+        const requests = snapshot.docs
+          .map(item => ({ id: item.id, ...item.data() }))
+          .filter(item => item.status === "active" && item.memberId === item.id);
+        requests.sort((a, b) => {
+          const aTime = a.createdAt?.toMillis?.() || 0;
+          const bTime = b.createdAt?.toMillis?.() || 0;
+          return bTime - aTime;
+        });
+        window.ESPERA_APPLY_HELP_REQUESTS?.(requests, ownMemberId);
+      }, () => window.ESPERA_HELP_ERROR?.("No se han podido actualizar las solicitudes de apoyo."));
+    }
+
     function startCalendarSync() {
       stopCalendarSync();
+      startHelpRequestWatch();
       membersUnsub = dbSdk.onSnapshot(dbSdk.collection(db, "members"), snapshot => {
         const nextProfiles = new Map();
         snapshot.forEach(item => nextProfiles.set(item.id, item.data()));
@@ -272,6 +293,7 @@ if (!firebaseConfigured) {
         return;
       }
       ownMemberId = access.memberId;
+      ownDisplayName = memberSnap.data().displayName || "Miembro";
       selectedMemberId = ownMemberId;
       window.ESPERA_APPLY_REMOTE_MARKS?.({}, ownMemberId, ownMemberId);
       showApp();
@@ -435,6 +457,47 @@ if (!firebaseConfigured) {
         $("deviceCodeStatus").textContent = "Código válido durante 30 minutos y para un solo uso. Introdúcelo únicamente en tu otro dispositivo.";
       } catch {
         $("deviceCodeStatus").textContent = "No se ha podido generar el código. Inténtalo de nuevo.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("requestHelpBtn").addEventListener("click", async () => {
+      if (!ownMemberId) return;
+      const button = $("requestHelpBtn");
+      button.disabled = true;
+      $("helpStatus").textContent = "Avisando al grupo…";
+      try {
+        const requestRef = dbSdk.doc(db, "helpRequests", ownMemberId);
+        const existing = await dbSdk.getDoc(requestRef);
+        if (existing.exists()) {
+          $("helpStatus").textContent = "Tu solicitud ya está visible para el grupo.";
+          return;
+        }
+        await dbSdk.setDoc(requestRef, {
+          memberId: ownMemberId,
+          displayName: ownDisplayName,
+          status: "active",
+          createdAt: dbSdk.serverTimestamp()
+        });
+        $("helpStatus").textContent = "Solicitud enviada. Tus hermanos podrán verla cuando tengan la aplicación abierta.";
+      } catch {
+        $("helpStatus").textContent = "No se ha podido enviar la solicitud. Comprueba la conexión y las reglas de Firestore.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("resolveHelpBtn").addEventListener("click", async () => {
+      if (!ownMemberId) return;
+      const button = $("resolveHelpBtn");
+      button.disabled = true;
+      $("helpStatus").textContent = "Actualizando…";
+      try {
+        await dbSdk.deleteDoc(dbSdk.doc(db, "helpRequests", ownMemberId));
+        $("helpStatus").textContent = "Solicitud retirada. Seguimos caminando juntos.";
+      } catch {
+        $("helpStatus").textContent = "No se ha podido retirar la solicitud. Inténtalo de nuevo.";
       } finally {
         button.disabled = false;
       }
