@@ -893,6 +893,36 @@ main{max-width:1500px!important;margin:0 auto!important;padding:14px clamp(12px,
  .app-panel #helpPanel .help-primary{padding:9px 12px!important;font-size:12px!important}
 }
 
+
+/* Mural y oración en distribución de escritorio, no en una sola columna */
+.app-panel #muralSection{display:grid!important;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:12px!important;align-content:stretch!important}
+.app-panel #muralSection .mural-intro{grid-column:1/-1!important;margin:0!important}
+.app-panel #muralSection .mural-form{grid-column:1!important;align-self:start!important;margin:0!important}
+.app-panel #muralSection .mural-admin-queue{grid-column:1!important}
+.app-panel #muralSection>.daily-section-heading{display:none!important}
+.app-panel #muralSection .mural-list{grid-column:2!important;grid-row:2!important;min-height:0!important;max-height:100%!important;overflow:auto!important}
+.app-panel #prayerSection{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:10px!important;align-content:stretch!important}
+.app-panel #prayerSection .prayer-intro{grid-column:1/-1!important;margin:0!important}
+.app-panel #prayerSection .prayer-grid{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0!important}
+.app-panel #prayerSection .prayer-columns{grid-column:1/-1!important;min-height:0!important;overflow:auto!important;margin:0!important}
+.app-panel #prayerSection .divider{display:none!important}
+.app-panel #prayerSection>div:last-child{grid-column:1/-1!important;min-height:0!important;overflow:auto!important}
+.app-panel #prayerSection .prayer-columns>div{min-width:0!important}
+.app-panel #prayerSection .prayer-columns h3{margin:4px 0 8px!important}
+.app-panel #prayerSection .prayer-library{max-height:100%!important;overflow:auto!important}
+@media(max-width:850px){
+ .app-panel #muralSection{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important}
+ .app-panel #muralSection .mural-intro,.app-panel #muralSection .mural-form,.app-panel #muralSection .mural-admin-queue,.app-panel #muralSection .mural-list{grid-column:1!important;grid-row:auto!important}
+ .app-panel #muralSection .mural-list{min-height:0!important}
+ .app-panel #prayerSection{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important}
+ .app-panel #prayerSection .prayer-grid,.app-panel #prayerSection .prayer-columns,.app-panel #prayerSection>div:last-child{grid-column:1!important}
+ .app-panel #prayerSection .prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ .app-panel #prayerSection .prayer-grid{grid-template-columns:1fr!important}
+ .app-panel #prayerSection .prayer-columns{grid-template-columns:1fr!important}
+}
+
 </style>
 </head>
 <body>
