@@ -803,7 +803,7 @@ const bibleReferenceMap={
 };
 function parseBibleReference(reference){
  if(bibleReferenceMap[reference])return bibleReferenceMap[reference];
- const match=reference.match(/^(.+?)\\s+(\\d+)(?:,(\\d+)(?:-(\\d+))?)?$/);
+ const match=reference.match(/^(.+) ([0-9]+)(?:,([0-9]+)(?:-([0-9]+))?)?$/);
  if(!match)return null;
  return {book:bibleBookMap[match[1]],chapter:Number(match[2]),start:match[3]?Number(match[3]):1,end:match[4]?Number(match[4]):null};
 }
