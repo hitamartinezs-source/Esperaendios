@@ -93,7 +93,7 @@ async function loadGroup(){
   if(!profile)throw new Error("No se encontró tu solicitud de acceso.");
   refreshAdmin();
   if(profile.status!=="approved"){
-    showGate(profile.status==="rejected"?"Tu solicitud no ha sido aprobada. Contacta con el administrador.":"Solicitud enviada. Espera a que el administrador apruebe tu acceso.");
+    showGate(profile.status==="rejected"?"Tu solicitud no ha sido aprobada. Contacta con el administrador.":"Solicitud enviada. Espera a que el administrador apruebe tu acceso. Identificador: "+user.id);
     return;
   }
   const [e,h]=await Promise.all([
@@ -168,7 +168,4 @@ window.ESPERA_REMOTE_SET_STATUS=async(day,state)=>{
   if(result.error){window.ESPERA_REMOTE_ERROR?.("No se pudo guardar el registro: "+result.error.message);return false;}
   await loadGroup();return true;
 };
-supabase.auth.onAuthStateChange((_event,session)=>{
-  if(session?.user&&!user){user=session.user;loadGroup().then(startRealtime).catch(e=>showGate(e.message));}
-});
 boot().catch(e=>showGate("No se pudo iniciar la aplicación: "+e.message));
