@@ -227,6 +227,75 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px
 .brand:before{content:"";display:block;flex:0 0 48px;width:48px;height:48px;background:url("./icons/icon.svg") center/contain no-repeat;filter:drop-shadow(0 2px 5px #0004)}
 .brand small{margin-top:3px}
 @media(max-width:720px){.brand{gap:9px}.brand:before{flex-basis:40px;width:40px;height:40px}}
+
+/* Inicio renovado: navegación por tarjetas y jerarquía clara */
+:root{--bg:#f1ece2;--paper:#fffaf2;--ink:#24344b;--muted:#777d83;--green:#203957;--green2:#385777;--gold:#c5a16a;--line:#e6dccb;--shadow:0 16px 42px rgba(27,43,64,.09)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:linear-gradient(180deg,#f8f5ed 0,#f1ece2 52%,#eee8dc 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(105deg,#14243d,#243b5d 70%,#344b63);border-bottom:1px solid rgba(218,190,139,.38);padding-top:14px;padding-bottom:14px}
+.brand{gap:11px;font-size:19px;letter-spacing:2px}.brand-emblem{width:46px;height:46px;flex-basis:46px;border-radius:12px}.brand small{font-size:9px;letter-spacing:2px}
+main{max-width:1120px;margin:27px auto;padding:0 22px 65px}
+.hero{min-height:440px;padding:48px clamp(25px,5vw,58px);border-radius:26px;background:#172943;box-shadow:0 22px 55px rgba(20,35,57,.2);isolation:isolate}
+.hero:before{background:linear-gradient(90deg,rgba(17,31,52,.98) 0%,rgba(23,42,67,.88) 33%,rgba(23,42,67,.16) 76%,rgba(23,42,67,.05) 100%)}
+.hero:after{inset:12px;border:1px solid rgba(231,207,166,.32);border-radius:18px;pointer-events:none}
+.hero-copy{max-width:46%;padding:8px 0}
+.hero h1{font:clamp(46px,6.2vw,70px)/.98 Georgia,serif;letter-spacing:-1.7px;margin:17px 0;color:#fff9ed}
+.hero p{font-size:14px;line-height:1.75;color:#e5e8ed;max-width:370px}
+.hero .verse{font:italic 22px/1.35 Georgia,serif;color:#f2dfbd;margin-top:24px}
+.hero .ref{font-size:9px;letter-spacing:2.5px;color:#d9b978}
+.hero-art{width:70%;height:100%;object-fit:cover;filter:saturate(.88)}
+.hero-caption{right:28px;bottom:20px;font-size:8px;letter-spacing:2px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 25px}
+.shortcut-card{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 18px;background:rgba(255,250,242,.96);border:1px solid #e6dccb;border-radius:18px;box-shadow:0 8px 24px rgba(27,43,64,.055);color:#253750;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:#c5a16a;box-shadow:0 13px 28px rgba(27,43,64,.1)}
+.shortcut-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:14px;background:#eae5d9;color:#294563}
+.shortcut-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.shortcut-card strong,.shortcut-card small{display:block}
+.shortcut-card strong{font:19px Georgia,serif;line-height:1.2;color:#253750}
+.shortcut-card small{margin-top:4px;font-size:11px;color:#777d83}
+.shortcut-arrow{margin-left:auto;color:#b28d55;font-size:19px}
+.layout{grid-template-columns:minmax(0,1.5fr) minmax(265px,.78fr);gap:18px;margin-top:0}
+.card{position:relative;padding:24px;background:rgba(255,250,242,.97);border:1px solid #e6dccb;border-radius:20px;box-shadow:0 12px 32px rgba(27,43,64,.055)}
+.card:before{display:none}
+h2{font:29px/1.13 Georgia,serif;color:#263b57;letter-spacing:-.4px}
+h3{font:21px Georgia,serif;color:#314763}
+.muted{color:#777d83;line-height:1.6}
+.pill{background:#eae9e1;border:1px solid #dfe0d8;color:#405873;border-radius:999px;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.monthbar{margin:19px 0 13px;padding-bottom:12px;border-bottom:1px solid #e9decc}
+.monthbar strong{font:23px Georgia,serif;color:#263c59}
+.iconbtn{border-radius:12px;background:#f4eee3;border-color:#e1d3bd;color:#344b68}
+.calendar{gap:7px;margin-top:10px}.dow{font-size:10px;letter-spacing:1px;color:#8a806f}
+.day{min-height:52px;border-radius:12px;background:#fffdf8;border-color:#ece2d2;color:#35465a;font-family:inherit;font-size:15px}
+.day.fall{background:#f2dfd8;border-color:#d6a99b;color:#8f4b43}.day.clear{background:#e5eadf;border-color:#b9c8ac;color:#49664b}
+.selected-day{background:#f4eddf;border:1px solid #e1d1b4;border-radius:15px}
+.btn{border-radius:12px 12px 12px 4px;background:#263f60;letter-spacing:.1px}
+.btn.success{background:#557455}.btn.danger{background:#a34f48}.btn.soft{background:#e8e9df;color:#405b4a}
+.stats-card{background:linear-gradient(155deg,#fffaf2,#f1e8d8)}
+.stats-grid{gap:10px}.stat-box{border-radius:14px;background:#f0eadf;border-color:#e3d6c2}
+.stat-box strong{font-size:36px;color:#304967}
+.notice{border-left:3px solid #c5a16a;background:#f0e8d9;color:#74664f;border-radius:5px 12px 12px 5px}
+.group-overview{margin-top:20px}.member-summary{border-radius:15px;background:#fffdf8}
+footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25px 15px}
+.access-card{border-radius:20px;border-color:#e3d6c1;background:#fffaf2}
+@media(max-width:760px){
+ main{margin:17px auto;padding:0 14px 42px}
+ header{padding:12px 15px}.brand{font-size:16px;letter-spacing:1.4px}.brand-emblem{width:42px;height:42px;flex-basis:42px}.header-note{display:none}
+ .hero{min-height:540px;padding:29px 22px 250px;border-radius:22px}
+ .hero:before{background:linear-gradient(180deg,rgba(17,31,52,.98) 0%,rgba(23,42,67,.9) 42%,rgba(23,42,67,.14) 100%)}
+ .hero:after{inset:9px;border-radius:15px}
+ .hero-copy{max-width:100%}.hero h1{font-size:47px;max-width:330px}.hero p{font-size:13px;max-width:330px}.hero .verse{font-size:20px}
+ .hero-art{width:100%;height:300px;top:auto;bottom:0;object-position:center 55%}
+ .hero-caption{right:16px;bottom:15px;font-size:7px;letter-spacing:1.4px}
+ .home-shortcuts{grid-template-columns:1fr;gap:9px;margin:14px 0 18px}
+ .shortcut-card{padding:13px 15px;border-radius:15px}.shortcut-icon{width:39px;height:39px;flex-basis:39px}
+ .shortcut-card strong{font-size:18px}.shortcut-arrow{font-size:17px}
+ .layout{grid-template-columns:1fr;gap:13px}
+ .card{padding:19px 17px;border-radius:17px}
+ .day{min-height:44px;border-radius:10px;font-size:14px}
+ .stats-card{order:initial}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shortcut-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -265,6 +334,20 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px
 <g fill="#e9d3a6" opacity=".7"><circle cx="112" cy="93" r="2"/><circle cx="178" cy="62" r="1.5"/><circle cx="618" cy="74" r="2"/><circle cx="686" cy="175" r="1.5"/><circle cx="570" cy="238" r="1.2"/></g><rect width="760" height="520" fill="url(#grain)" opacity=".6"/></svg>
   <div class="hero-caption">UN CAMINO · UNA COMUNIDAD · UNA ESPERANZA</div>
 </section>
+<section class="home-shortcuts" aria-label="Apartados principales">
+  <a class="shortcut-card" href="#calendarSection">
+    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2"/></svg></span>
+    <span><strong>Mi calendario</strong><small>Un día a la vez</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="shortcut-card" href="#groupOverview">
+    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.2A4.8 4.8 0 0 1 8.3 14h1.4a4.8 4.8 0 0 1 4.8 4.8V20M16 5.3a3 3 0 0 1 0 5.8m1.2 3h.5a3.8 3.8 0 0 1 3.8 3.8V20"/></svg></span>
+    <span><strong>La comunidad</strong><small>Caminamos juntos</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a class="shortcut-card" href="#statsSection">
+    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
+    <span><strong>Mi seguimiento</strong><small>Reconoce tu camino</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
+</section>
 <section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
   <div class="help-heading">
     <div>
@@ -281,7 +364,7 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
 </section>
 <div class="layout">
-<div class="card calendar-card">
+<div class="card calendar-card" id="calendarSection">
   <div class="row-between"><div><h2>Calendario compartido</h2><p class="muted">Cada hermano registra su día. Todos los miembros pueden consultar los calendarios del grupo.</p></div><span class="pill" id="calendarMode">Calendario personal</span></div>
   <div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Mes anterior">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="Mes siguiente">›</button></div>
   <div class="calendar-member" id="calendarMemberWrap" hidden><label for="calendarMemberSelect">Ver el calendario de</label><select id="calendarMemberSelect" aria-label="Elegir calendario de un miembro"></select></div>
@@ -302,7 +385,7 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px
     <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p>
   </div>
 </div>
-<aside class="card stats-card">
+<aside class="card stats-card" id="statsSection">
   <div class="eyebrow">Seguimiento</div><h2 id="statsTitle">Tu resumen</h2><p class="muted" id="statsSubtitle">Registros guardados</p>
   <div class="stats-grid">
     <div class="stat-box"><strong id="fallCount">0</strong><span>Caídas anotadas</span></div>
