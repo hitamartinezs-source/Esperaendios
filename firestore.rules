@@ -130,8 +130,7 @@ service cloud.firestore {
       allow delete: if admin() && uid != request.auth.uid;
     }
 
-    // ID de invitación aleatorio, secreto, de un solo uso y con caducidad.
-    // QR personal, sin caducidad y de un solo uso.
+    // Invitación QR con un número aleatorio de 18 cifras, de un solo uso y sin caducidad.
     match /invitations/{inviteId} {
       allow get: if signedIn() && resource.data.status == 'active';
 
