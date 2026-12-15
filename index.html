@@ -848,17 +848,20 @@ function easterSunday(year){
 function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;}
 function seasonFor(d){
  const y=d.getUTCFullYear(),easter=easterSunday(y),ash=addDays(easter,-46),pentecost=addDays(easter,49);
- const christmasStart=new Date(Date.UTC(y,11,25)),christmasEnd=new Date(Date.UTC(y+1,0,7));
+ const christmasStart=new Date(Date.UTC(y,11,25));
  const nextChristmas=new Date(Date.UTC(y+1,11,25));
- const adventStart=addDays(nextChristmas,-28);
- if(d>=christmasStart&&d<christmasEnd)return "Tiempo de Navidad";
- if(d>=new Date(Date.UTC(y,0,7))&&d<ash)return "Tiempo Ordinario";
+ const lastSundayBeforeChristmas=addDays(nextChristmas,-((nextChristmas.getUTCDay()+7)%7));
+ const adventStart=addDays(lastSundayBeforeChristmas,-21);
+ const baptism=new Date(Date.UTC(y,0,7));
+ baptism.setUTCDate(baptism.getUTCDate()+((7-baptism.getUTCDay())%7));
+ const ordinaryStart=addDays(baptism,1);
+ if(d>=christmasStart&&d<new Date(Date.UTC(y+1,0,7)))return "Tiempo de Navidad";
  if(d>=ash&&d<easter)return "Cuaresma";
  if(d>=easter&&d<=pentecost)return "Tiempo de Pascua";
  if(d>=adventStart&&d<christmasStart)return "Adviento";
  const previousChristmas=new Date(Date.UTC(y-1,11,25));
- const previousChristmasEnd=new Date(Date.UTC(y,0,7));
- if(d>=previousChristmas&&d<previousChristmasEnd)return "Tiempo de Navidad";
+ if(d>=previousChristmas&&d<new Date(Date.UTC(y,0,7)))return "Tiempo de Navidad";
+ if(d>=new Date(Date.UTC(y,0,7))&&d<ordinaryStart)return "Tiempo de Navidad";
  return "Tiempo Ordinario";
 }
 document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
