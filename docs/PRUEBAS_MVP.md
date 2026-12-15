@@ -34,10 +34,10 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 - [ ] Se exige aceptar que los miembros activos podrán ver los registros y estadísticas.
 - [ ] La aceptación se guarda en el perfil con fecha y las reglas impiden crear un perfil sin consentimiento.
 - [ ] Una invitación válida se consume una única vez.
-- [ ] Una invitación caducada, usada o inventada no permite entrar.
+- [ ] Una invitación usada o inventada no permite entrar (las invitaciones QR activas no caducan).
 - [ ] Sin sesión válida no se muestran datos del calendario.
 - [ ] Una sesión revocada no puede seguir leyendo ni escribiendo.
-- [ ] La cuenta puede vincularse a otro dispositivo mediante el código temporal.
+- [ ] La cuenta puede vincularse a otro dispositivo mediante un código temporal de un solo uso, válido durante 30 minutos.
 - [ ] El administrador puede generar invitaciones y gestionar accesos.
 
 ## Reglas Firestore
@@ -60,5 +60,7 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 - [ ] No se publica GitHub Pages ni una versión pública sin autenticación.
 - [ ] Se prueba el acceso desde móvil y ordenador.
 - [ ] Las reglas se compilan y prueban con Firebase Emulator Suite antes del despliegue.
+- [ ] Se comprueba en Firebase Console que las reglas han quedado publicadas en el proyecto real.
+- [ ] Se prueba el flujo completo desde dos móviles distintos antes de repartir las invitaciones.
 
 **Criterio de salida:** no considerar la aplicación lista para el grupo hasta superar las pruebas de autenticación, permisos y privacidad. El prototipo local no equivale a un calendario compartido.
