@@ -381,35 +381,64 @@ window.ESPERA_REMOTE_SET_STATUS=async(day,state)=>{
 };
 
 async function loadIntentions(){
-  const {data,error}=await supabase.from("prayer_intentions").select("id,user_id,title,intention,visibility,created_at,updated_at").order("created_at",{ascending:false});
-  if(error)throw error;
-  intentions=data||[];
-  renderIntentions();
+  const list=$("communityIntentionList"), personal=$("personalIntentionList");
+  if(list)list.textContent="Cargando las intenciones compartidas…";
+  if(personal)personal.textContent="Cargando tus intenciones privadas…";
+  try{
+    const request=supabase.from("prayer_intentions")
+      .select("id,user_id,title,intention,visibility,created_at,updated_at")
+      .order("created_at",{ascending:false});
+    const result=await Promise.race([
+      request,
+      new Promise((_,reject)=>setTimeout(()=>reject(new Error("La consulta está tardando demasiado. Comprueba tu conexión y vuelve a intentarlo.")),12000))
+    ]);
+    if(result.error)throw result.error;
+    intentions=result.data||[];
+    renderIntentions();
+    return true;
+  }catch(error){
+    const message="No se pudieron cargar las intenciones: "+(error.message||"Error de conexión.");
+    if(list){list.replaceChildren();const p=document.createElement("p");p.className="intention-empty";p.textContent=message;list.append(p);}
+    if(personal){personal.replaceChildren();const p=document.createElement("p");p.className="intention-empty";p.textContent=message;personal.append(p);}
+    $("intentionStatus").textContent=message;
+    return false;
+  }
 }
 function renderIntentions(){
-  const list=$("intentionList");if(!list)return;list.replaceChildren();
-  if(!intentions.length){const empty=document.createElement("p");empty.className="intention-empty";empty.textContent="Todavía no hay intenciones visibles. Puedes escribir la primera.";list.append(empty);return;}
-  for(const item of intentions){
+  const sharedList=$("communityIntentionList"), privateList=$("personalIntentionList");
+  if(!sharedList||!privateList)return;
+  sharedList.replaceChildren();privateList.replaceChildren();
+  const shared=intentions.filter(item=>item.visibility==="shared");
+  const personal=intentions.filter(item=>item.user_id===user.id&&item.visibility==="private");
+  const emptyShared=document.createElement("p");emptyShared.className="intention-empty";
+  emptyShared.textContent="Todavía no hay intenciones compartidas. Cuando un hermano comparta una, aparecerá aquí.";
+  if(!shared.length)sharedList.append(emptyShared);
+  const emptyPrivate=document.createElement("p");emptyPrivate.className="intention-empty";
+  emptyPrivate.textContent="No tienes intenciones privadas guardadas.";
+  if(!personal.length)privateList.append(emptyPrivate);
+  const addCard=(item,target)=>{
     const own=item.user_id===user.id;
-    const author=members.find(m=>m.id===item.user_id)?.display_name||"Miembro";
+    const author=members.find(m=>m.id===item.user_id)?.display_name||"Un hermano";
     const card=document.createElement("article");card.className="intention-item";
     const heading=document.createElement("h4");heading.textContent=item.title||"Intención de oración";
     const body=document.createElement("p");body.textContent=item.intention;
     const meta=document.createElement("div");meta.className="intention-meta";
-    meta.textContent=(own?"Tu intención":author)+" · "+(item.visibility==="shared"?"Compartida":"Privada")+" · "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium"}).format(new Date(item.created_at));
+    meta.textContent=(own?"Tú":author)+" · "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium"}).format(new Date(item.created_at));
     card.append(heading,body,meta);
     if(own){
       const actions=document.createElement("div");actions.className="intention-actions";
       const edit=document.createElement("button");edit.type="button";edit.className="btn soft";edit.textContent="Editar";
-      edit.addEventListener("click",()=>{ $("intentionId").value=item.id;$("intentionTitle").value=item.title||"";$("intentionText").value=item.intention;$("intentionVisibility").value=item.visibility;$("cancelIntention").hidden=false;$("saveIntention").textContent="Guardar cambios";$("intentionStatus").textContent="Editando tu intención."; $("intentionForm").scrollIntoView({behavior:"smooth",block:"center"});});
-      const toggle=document.createElement("button");toggle.type="button";toggle.className="btn soft";toggle.textContent=item.visibility==="shared"?"Hacer privada":"Compartir";
-      toggle.addEventListener("click",async()=>{toggle.disabled=true;const {error}=await supabase.from("prayer_intentions").update({visibility:item.visibility==="shared"?"private":"shared"}).eq("id",item.id).eq("user_id",user.id);if(error){$("intentionStatus").textContent="No se pudo cambiar la visibilidad: "+error.message;toggle.disabled=false;}else{await loadIntentions();$("intentionStatus").textContent="Visibilidad actualizada.";}});
+      edit.addEventListener("click",()=>{$("intentionId").value=item.id;$("intentionTitle").value=item.title||"";$("intentionText").value=item.intention;$("intentionVisibility").value=item.visibility;$("cancelIntention").hidden=false;$("saveIntention").textContent="Guardar cambios";$("intentionStatus").textContent="Editando tu intención.";$("intentionForm").scrollIntoView({behavior:"smooth",block:"center"});});
+      const toggle=document.createElement("button");toggle.type="button";toggle.className="btn soft";toggle.textContent=item.visibility==="shared"?"Hacer privada":"Compartir con los hermanos";
+      toggle.addEventListener("click",async()=>{toggle.disabled=true;try{const {error}=await supabase.from("prayer_intentions").update({visibility:item.visibility==="shared"?"private":"shared"}).eq("id",item.id).eq("user_id",user.id);if(error)throw error;await loadIntentions();$("intentionStatus").textContent="Visibilidad actualizada.";}catch(error){$("intentionStatus").textContent="No se pudo cambiar la visibilidad: "+error.message;toggle.disabled=false;}});
       const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="Eliminar";
-      remove.addEventListener("click",async()=>{if(!confirm("¿Quieres eliminar esta intención?"))return;remove.disabled=true;const {error}=await supabase.from("prayer_intentions").delete().eq("id",item.id).eq("user_id",user.id);if(error){$("intentionStatus").textContent="No se pudo eliminar: "+error.message;remove.disabled=false;}else{await loadIntentions();$("intentionStatus").textContent="Intención eliminada.";}});
+      remove.addEventListener("click",async()=>{if(!confirm("¿Quieres eliminar esta intención?"))return;remove.disabled=true;try{const {error}=await supabase.from("prayer_intentions").delete().eq("id",item.id).eq("user_id",user.id);if(error)throw error;await loadIntentions();$("intentionStatus").textContent="Intención eliminada.";}catch(error){$("intentionStatus").textContent="No se pudo eliminar: "+error.message;remove.disabled=false;}});
       actions.append(edit,toggle,remove);card.append(actions);
     }
-    list.append(card);
-  }
+    target.append(card);
+  };
+  shared.forEach(item=>addCard(item,sharedList));
+  personal.forEach(item=>addCard(item,privateList));
 }
 function resetIntentionForm(){
   $("intentionForm").reset();$("intentionId").value="";$("cancelIntention").hidden=true;$("saveIntention").textContent="Guardar intención";
@@ -422,10 +451,13 @@ $("intentionForm").addEventListener("submit",async event=>{
   const button=$("saveIntention");button.disabled=true;$("intentionStatus").textContent="Guardando intención…";
   try{
     const result=id
-      ? await supabase.from("prayer_intentions").update({title:payload.title,intention:payload.intention,visibility:payload.visibility}).eq("id",id).eq("user_id",user.id)
-      : await supabase.from("prayer_intentions").insert(payload);
+      ? await supabase.from("prayer_intentions").update({title:payload.title,intention:payload.intention,visibility:payload.visibility}).eq("id",id).eq("user_id",user.id).select("id").maybeSingle()
+      : await supabase.from("prayer_intentions").insert(payload).select("id").single();
     if(result.error)throw result.error;
-    resetIntentionForm();await loadIntentions();$("intentionStatus").textContent="Tu intención se ha guardado.";
+    if(!result.data)throw new Error("No se confirmó que la intención se guardara. Revisa los permisos y vuelve a intentarlo.");
+    resetIntentionForm();
+    const refreshed=await loadIntentions();
+    $("intentionStatus").textContent=refreshed?"Tu intención se ha guardado y ya está colocada en su apartado.":"La intención se guardó, pero no se pudo actualizar la lista. Pulsa para reintentar.";
   }catch(error){$("intentionStatus").textContent="No se pudo guardar: "+error.message;}
   finally{button.disabled=false;}
 });
