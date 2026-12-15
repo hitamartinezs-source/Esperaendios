@@ -818,12 +818,13 @@ async function loadCompleteBiblePassage(reference){
   const response=await fetch(url,{headers:{Accept:"application/json"}});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const data=await response.json();
-  const verses=Array.isArray(data.verses)?data.verses:[];
-  const selected=verses.filter(v=>Number(v.number??v.verse??v.v)>=parsed.start&&(!parsed.end||Number(v.number??v.verse??v.v)<=parsed.end));
+  const rawVerses=data.verses??data.chapter?.verses??data.text?.verses??[];
+  const verses=Array.isArray(rawVerses)?rawVerses:Object.entries(rawVerses).map(([number,value])=>({number,...(typeof value==="string"?{text:value}:value)}));
+  const selected=verses.filter(v=>Number(v.number??v.verse??v.v??v.verse_number)>=parsed.start&&(!parsed.end||Number(v.number??v.verse??v.v??v.verse_number)<=parsed.end));
   if(!selected.length)throw new Error("El capítulo no contiene los versículos esperados.");
   for(const verse of selected){
-   const number=Number(verse.number??verse.verse??verse.v);
-   const content=verse.text??verse.content??verse.texto;
+   const number=Number(verse.number??verse.verse??verse.v??verse.verse_number);
+   const content=verse.text??verse.content??verse.texto??verse.value;
    if(!content)continue;
    const p=document.createElement("p");p.className="daily-verse";
    const n=document.createElement("span");n.className="daily-verse-number";n.textContent=number+".";
