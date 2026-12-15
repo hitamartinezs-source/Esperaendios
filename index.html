@@ -386,6 +386,16 @@ html[data-theme=dark] .daily-scripture h3,html[data-theme=dark] .daily-section-h
 .mural-actions .btn{font-size:12px;padding:8px 12px}
 html[data-theme=dark] .mural-form,html[data-theme=dark] .mural-post{background:#202d26}
 
+
+/* Navegación principal: Inicio y Mural en apartados independientes */
+.main-tabs{display:flex;gap:10px;margin:0 0 22px;padding:7px;background:#e8e1d4;border:1px solid var(--line);border-radius:16px;width:max-content;max-width:100%}
+.main-tab{border:0;border-radius:11px;padding:11px 22px;background:transparent;color:var(--muted);font-weight:750}
+.main-tab[aria-selected="true"]{background:var(--green);color:#fff;box-shadow:0 3px 10px #17294320}
+#muralSection{display:none;margin-top:0}
+main.mural-mode>:not(.main-tabs):not(#muralSection){display:none!important}
+main.mural-mode>#muralSection{display:block}
+@media(max-width:720px){.main-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.main-tab{padding:11px 8px}}
+
 </style>
 </head>
 <body>
@@ -405,6 +415,10 @@ html[data-theme=dark] .mural-form,html[data-theme=dark] .mural-post{background:#
 <p class="muted">El administrador revisará tu solicitud. Hasta que te apruebe, no podrás ver el contenido del grupo.</p>
 </div></section>
 <main>
+<nav class="main-tabs" aria-label="Secciones principales">
+  <button class="main-tab" id="homeTab" type="button" aria-selected="true">Inicio</button>
+  <button class="main-tab" id="muralTab" type="button" aria-selected="false">El mural</button>
+</nav>
 <section class="hero" aria-labelledby="welcomeTitle">
   <div class="hero-copy">
     <div class="eyebrow">Un día a la vez · Juntos en el camino</div>
@@ -467,10 +481,6 @@ html[data-theme=dark] .mural-form,html[data-theme=dark] .mural-post{background:#
     <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M12 5v10m-3-5h6"/></svg></span>
     <span><strong>Oración</strong><small>Rezar y ponerlo todo en manos de Dios</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
   </button>
-  <a class="shortcut-card" href="#muralSection">
-    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5Z"/><path d="m5 17 5-5 3 3 2-2 4 4M8 8h.01"/></svg></span>
-    <span><strong>El mural</strong><small>Compartir y caminar juntos</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
 </section>
 <section class="card help-center" id="helpPanel" aria-labelledby="helpTitle">
   <div class="help-heading">
@@ -990,6 +1000,27 @@ function seasonFor(d){
 document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
 })();
 </script>
+<script>
+(function(){
+ const main=document.querySelector("main");
+ const home=document.getElementById("homeTab");
+ const mural=document.getElementById("muralTab");
+ if(!main||!home||!mural)return;
+ function select(section){
+  const isMural=section==="mural";
+  main.classList.toggle("mural-mode",isMural);
+  home.setAttribute("aria-selected",String(!isMural));
+  mural.setAttribute("aria-selected",String(isMural));
+  if(isMural){history.replaceState(null,"",location.pathname+location.search+"#muralSection");}
+  else{history.replaceState(null,"",location.pathname+location.search);}
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ home.addEventListener("click",()=>select("home"));
+ mural.addEventListener("click",()=>select("mural"));
+ if(location.hash==="#muralSection")select("mural");
+})();
+</script>
+
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
