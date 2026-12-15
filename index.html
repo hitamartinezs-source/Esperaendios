@@ -364,6 +364,28 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 .daily-loading,.daily-error{font-size:13px;color:var(--muted)}
 html[data-theme=dark] .daily-scripture{background:#30382e;border-color:#4b5947}
 html[data-theme=dark] .daily-scripture h3,html[data-theme=dark] .daily-section-heading{color:#ead9b8}
+
+/* Mural comunitario con aprobación previa */
+.mural-section{margin:28px 0;padding:clamp(18px,3vw,30px)}
+.mural-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.mural-form{display:grid;gap:12px;margin:20px 0;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.mural-form textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--paper);color:var(--ink);font:inherit}
+.mural-form input[type=file]{max-width:100%;font:inherit;color:var(--muted)}
+.mural-form .muted{margin:0;font-size:12px}
+.mural-list{display:grid;gap:14px;margin-top:18px}
+.mural-post{border:1px solid var(--line);border-radius:15px;padding:16px;background:var(--paper);overflow:hidden}
+.mural-post-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.mural-author{font-weight:800;color:var(--green)}
+.mural-date{font-size:11px;color:var(--muted)}
+.mural-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:8px 0}
+.mural-photo{display:block;width:100%;max-height:430px;object-fit:contain;background:#eee;border-radius:12px;margin-top:12px}
+.mural-status{font-size:12px;color:var(--muted);margin:8px 0}
+.mural-admin-queue{border:1px solid var(--gold);border-radius:14px;padding:15px;margin:18px 0;background:rgba(193,160,103,.08)}
+.mural-admin-queue h3{margin:0 0 10px;color:var(--green);font:20px Georgia,serif}
+.mural-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mural-actions .btn{font-size:12px;padding:8px 12px}
+html[data-theme=dark] .mural-form,html[data-theme=dark] .mural-post{background:#202d26}
+
 </style>
 </head>
 <body>
@@ -464,6 +486,28 @@ html[data-theme=dark] .daily-scripture h3,html[data-theme=dark] .daily-section-h
     <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
     <p class="muted" id="pushStatus" role="status" aria-live="polite">Actívalas para recibir avisos aunque no tengas la aplicación abierta.</p>
   </div>
+</section>
+
+
+<section class="card mural-section" id="muralSection" aria-labelledby="muralTitle">
+  <div class="mural-intro">
+    <div><div class="eyebrow">Nuestra comunidad</div><h2 id="muralTitle">El mural</h2><p class="muted">Un lugar para compartir palabras, fotografías, testimonios y motivos de oración. Cada publicación será revisada antes de aparecer.</p></div>
+  </div>
+  <form class="mural-form" id="muralForm">
+    <label for="muralContent"><strong>¿Qué quieres compartir?</strong></label>
+    <textarea id="muralContent" maxlength="2000" placeholder="Escribe una reflexión, una palabra de ánimo o algo que quieras compartir…"></textarea>
+    <label for="muralImage"><strong>Añadir una fotografía (opcional)</strong></label>
+    <input id="muralImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <p class="muted">Puedes publicar texto, una fotografía o ambas cosas. Máximo 5 MB por imagen.</p>
+    <button class="btn" id="muralSubmit" type="submit">Enviar para aprobación</button>
+    <p class="mural-status" id="muralFormStatus" role="status" aria-live="polite"></p>
+  </form>
+  <div class="mural-admin-queue" id="muralAdminQueue" hidden>
+    <h3>Publicaciones pendientes de revisar</h3>
+    <div id="muralPendingList"></div>
+  </div>
+  <h3 class="daily-section-heading">Lo que compartimos</h3>
+  <div class="mural-list" id="muralPosts" aria-live="polite"><p class="muted">Cargando el mural…</p></div>
 </section>
 
 <section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle" hidden>
