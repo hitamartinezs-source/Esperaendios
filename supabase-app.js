@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const VAPID_PUBLIC_KEY = "BDqzMCYZypSNDH1uFfV_kNBByCz5Z8WbyMK0105dqXL77ucA8zZNIAi4S8EEILMIGNbBTXJ-pcFMg1B2foMc5-k";
 const $ = id => document.getElementById(id);
 const gate = $("accessGate");
 const form = $("inviteForm");
@@ -85,6 +86,57 @@ async function reviewRequest(id,nextState,button){
     await loadGroup();
   }catch(e){$("inviteAdminStatus").textContent="No se pudo actualizar la solicitud: "+e.message;button.disabled=false;}
 }
+
+function urlBase64ToUint8Array(value) {
+  const padding = "=".repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+}
+async function updatePushButton() {
+  const button=$("togglePushBtn"), label=$("pushStatus");
+  if(!button||!label)return;
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+    button.disabled=true;button.textContent="Notificaciones no disponibles";
+    label.textContent="Este navegador no permite notificaciones push. Prueba con Chrome en Android o instala la PWA en iPhone.";
+    return;
+  }
+  try{
+    const registration=await navigator.serviceWorker.ready;
+    const subscription=await registration.pushManager.getSubscription();
+    button.textContent=subscription?"Desactivar notificaciones en este dispositivo":"Activar notificaciones en este dispositivo";
+    label.textContent=subscription?"Este dispositivo está preparado para recibir avisos.":"Actívalas para recibir avisos aunque no tengas la aplicación abierta.";
+  }catch(error){label.textContent="No se pudo comprobar este dispositivo: "+error.message;}
+}
+async function togglePushNotifications(){
+  const button=$("togglePushBtn"), label=$("pushStatus");
+  button.disabled=true;label.textContent="Configurando notificaciones…";
+  try{
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Este navegador no admite notificaciones push.");
+    const registration=await navigator.serviceWorker.ready;
+    let subscription=await registration.pushManager.getSubscription();
+    if(subscription){
+      const endpoint=subscription.endpoint;
+      await subscription.unsubscribe();
+      const {error}=await supabase.from("push_subscriptions").delete().eq("endpoint",endpoint);
+      if(error)throw error;
+      label.textContent="Notificaciones desactivadas en este dispositivo.";
+    }else{
+      let permission=Notification.permission;
+      if(permission==="default")permission=await Notification.requestPermission();
+      if(permission!=="granted")throw new Error("No se ha concedido permiso. Puedes activarlo desde los ajustes del navegador.");
+      subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+      const json=subscription.toJSON();
+      const {error}=await supabase.from("push_subscriptions").upsert({
+        user_id:user.id,endpoint:subscription.endpoint,
+        p256dh:json.keys?.p256dh,auth:json.keys?.auth
+      },{onConflict:"endpoint"});
+      if(error){await subscription.unsubscribe();throw error;}
+      label.textContent="¡Notificaciones activadas en este dispositivo!";
+    }
+  }catch(error){label.textContent=error.message||"No se pudo configurar las notificaciones.";}
+  finally{button.disabled=false;await updatePushButton();}
+}
+
 async function loadGroup(){
   const p=await supabase.from("profiles").select("id,display_name,status,role,created_at");
   if(p.error)throw p.error;
@@ -103,7 +155,7 @@ async function loadGroup(){
   if(e.error)throw e.error;if(h.error)throw h.error;
   entries=e.data||[];helpRequests=h.data||[];
   showApp();
-  refreshCalendar();refreshHelp();await loadIntentions();
+  refreshCalendar();refreshHelp();await loadIntentions();await updatePushButton();
 }
 async function startRealtime(){
   if(channel)await supabase.removeChannel(channel);
@@ -162,10 +214,15 @@ form.addEventListener("submit",async event=>{
 });
 $("requestHelpBtn").addEventListener("click",async()=>{
   $("requestHelpBtn").disabled=true;$("helpStatus").textContent="Enviando aviso al grupo…";
-  const {error}=await supabase.from("help_requests").insert({user_id:user.id});
-  if(error){$("helpStatus").textContent="No se pudo enviar la solicitud: "+error.message;$("requestHelpBtn").disabled=false;}
-  else $("helpStatus").textContent="Solicitud enviada. Tus hermanos podrán verla cuando abran la aplicación.";
+  const {data:request,error}=await supabase.from("help_requests").insert({user_id:user.id}).select("id").single();
+  if(error){$("helpStatus").textContent="No se pudo enviar la solicitud: "+error.message;$("requestHelpBtn").disabled=false;return;}
+  $("helpStatus").textContent="Solicitud enviada. Enviando notificaciones…";
+  const {data:pushData,error:pushError}=await supabase.functions.invoke("send-help-push",{body:{helpRequestId:request.id}});
+  if(pushError){$("helpStatus").textContent="Solicitud enviada, pero no se pudo enviar la notificación: "+pushError.message;}
+  else if(pushData?.sent>0){$("helpStatus").textContent="Solicitud enviada. Se han enviado "+pushData.sent+" notificaciones." ;}
+  else $("helpStatus").textContent="Solicitud enviada. Todavía no hay otros dispositivos con notificaciones activadas.";
 });
+$("togglePushBtn").addEventListener("click",togglePushNotifications);
 $("resolveHelpBtn").addEventListener("click",async()=>{
   const button=$("resolveHelpBtn");
   button.disabled=true;
