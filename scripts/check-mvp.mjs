@@ -34,7 +34,8 @@ new vm.Script(serverSource.replace(/^import .*;\s*$/gm, ""));
 const firebase = JSON.parse(hosting);
 assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raíz");
 assert.ok(firebase.hosting.ignore.includes("firestore.rules"), "Las reglas no deben publicarse como archivo web");
-assert.ok(config.includes("REEMPLAZAR_API_KEY"), "La configuración debe seguir siendo una plantilla hasta configurar el proyecto");
+assert.ok(config.includes('projectId: "espera-en-dios"'), "La configuración debe apuntar al proyecto Firebase correcto");
+assert.ok(config.includes("export const firebaseConfigured"), "La configuración debe detectar si Firebase está conectado");
 
 const htmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(htmlIds).size, htmlIds.length, "Los IDs HTML no deben repetirse");
@@ -54,6 +55,12 @@ assert.ok(app.includes('$("sharingConsent").checked'), "El alta debe exigir el c
 assert.ok(app.includes("sharingConsentAt"), "El alta debe guardar la fecha de aceptación");
 assert.ok(rules.includes("request.resource.data.sharingConsent == true"), "Las reglas deben exigir consentimiento explícito al crear el perfil");
 
+assert.ok(html.includes('id="helpPanel"') && html.includes('id="requestHelpBtn"'), "Debe existir el botón de solicitud de apoyo");
+assert.ok(html.includes('id="resolveHelpBtn"') && html.includes('id="helpRequestsList"'), "Debe poder retirarse la solicitud y verse el apoyo del grupo");
+assert.ok(app.includes('"helpRequests"') && app.includes("ESPERA_APPLY_HELP_REQUESTS"), "Las solicitudes de apoyo deben sincronizarse con Firestore");
+assert.ok(rules.includes("match /helpRequests/{memberId}"), "Debe existir una ruta protegida para solicitudes de apoyo");
+assert.ok(rules.includes("allow delete: if ownsMember(memberId)"), "Cada miembro solo puede retirar su propia solicitud");
+
 assert.ok(html.includes('id="streakCount"'), "Deben mostrarse estadísticas de racha");
 assert.ok(html.includes('id="groupOverview"') && html.includes('id="groupStatsList"'), "Debe existir el resumen estadístico del grupo");
 assert.ok(html.includes("ESPERA_APPLY_GROUP_OVERVIEW"), "La interfaz debe recibir las estadísticas del grupo");
@@ -70,7 +77,13 @@ for (const feature of ["signInAnonymously", "runTransaction", "onSnapshot", "ESP
 }
 
 assert.ok(rules.includes("allow read, write: if false"), "Las reglas deben terminar en denegación por defecto");
-assert.ok(rules.includes("inviteId.matches('^[A-Za-z0-9_-]{20,64}$')"), "Las invitaciones deben tener IDs aleatorios con longitud limitada");
+assert.ok(rules.includes("inviteId.matches('^[0-9]{18}$')"), "Las invitaciones deben ser números aleatorios de 18 cifras");
+assert.ok(rules.includes("QR personal, sin caducidad y de un solo uso"), "Las invitaciones QR no deben caducar");
+assert.ok(!rules.slice(rules.indexOf("match /invitations/"), rules.indexOf("match /deviceCodes/")).includes("expiresAt"), "Las invitaciones no deben tener fecha de caducidad");
+assert.ok(app.includes("createNumericInviteCode"), "El administrador debe generar números personales aleatorios");
+assert.ok(app.includes("/^[0-9]{18}$/"), "La entrada debe validar el número personal de 18 cifras");
+assert.ok(app.includes("QRCode.toCanvas"), "El administrador debe poder generar un QR");
+assert.ok(app.includes("new URLSearchParams(location.search).get(" + String.fromCharCode(34) + "invite" + String.fromCharCode(34) + ")"), "El QR debe abrir la invitación en la aplicación");
 assert.equal((rules.match(/match \/deviceCodes/g) || []).length, 1, "Debe existir una sola regla para deviceCodes");
 assert.ok(rules.includes("data.role == resource.data.role"), "Los códigos de dispositivo deben conservar el rol autorizado");
 
