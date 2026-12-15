@@ -820,6 +820,79 @@ main{max-width:1500px!important;margin:0 auto!important;padding:14px clamp(12px,
  .app-panel>.layout{gap:10px}
 }
 
+
+/* REDISEÑO COMPACTO: vistas de una pantalla, sin scroll vertical de página */
+.app-workspace{display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important;height:calc(100dvh - 142px)!important}
+.app-nav{position:relative!important;top:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;padding:7px!important;overflow-x:auto!important;white-space:nowrap!important}
+.app-nav-item{width:auto!important;min-width:110px!important;justify-content:center!important;flex-direction:row!important;padding:10px 15px!important;font-size:13px!important}
+.app-nav-icon{width:auto!important;height:auto!important;font-size:17px!important}
+.app-panels{flex:1!important;min-height:0!important;overflow:hidden!important}
+.app-panel{height:100%!important;max-height:none!important;overflow:hidden!important;padding:0!important}
+.app-panel.active{display:flex!important;flex-direction:column!important;gap:10px!important}
+.app-panel>.hero{flex:0 0 118px!important;min-height:118px!important;height:118px!important;margin:0!important;overflow:hidden!important}
+.app-panel>.hero .hero-art{max-height:118px!important}
+.app-panel>.hero .hero-copy{padding:16px 22px!important}
+.app-panel>.hero h1{font-size:clamp(22px,3vw,34px)!important;margin:4px 0!important}
+.app-panel>.hero p{font-size:12px!important;margin:4px 0!important}
+.app-panel>.hero .verse,.app-panel>.hero .ref{font-size:10px!important}
+.app-panel>.daily-discovery{flex:1 1 auto!important;min-height:0!important;height:auto!important;margin:0!important;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr)!important;gap:12px!important}
+.app-panel>.daily-discovery>.daily-card{min-height:0!important;height:100%!important;overflow:hidden!important;padding:15px!important}
+.app-panel>.daily-discovery .daily-card h2{font-size:clamp(18px,2vw,24px)!important;margin:6px 0!important}
+.app-panel>.daily-discovery .daily-scripture{margin:8px 0!important;padding:9px!important}
+.app-panel>.daily-discovery .daily-scripture h3{margin:0 0 5px!important}
+.app-panel>.daily-discovery .daily-verse{font-size:12px!important;line-height:1.45!important;margin:4px 0!important}
+.app-panel>.daily-discovery .daily-card p{font-size:12px!important;line-height:1.45!important;margin:6px 0!important}
+.app-panel>.daily-discovery .daily-more{display:none!important}
+.app-panel>.daily-season{flex:0 0 auto!important;margin:0!important;padding:5px 10px!important;font-size:11px!important}
+.app-panel>.home-shortcuts{display:none!important}
+.app-panel>#helpPanel{flex:0 0 auto!important;margin:0!important;padding:12px 16px!important}
+.app-panel #helpTitle{font-size:18px!important;margin:0!important}
+.app-panel #helpPanel .help-heading{align-items:center!important;gap:10px!important}
+.app-panel #helpPanel .help-heading p{display:none!important}
+.app-panel #helpPanel .help-list,.app-panel #helpPanel .push-settings{display:none!important}
+.app-panel #helpPanel #helpStatus{display:none!important}
+.app-panel>.layout{flex:1!important;min-height:0!important;height:100%!important;margin:0!important;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;gap:12px!important}
+.app-panel #calendarSection,.app-panel #statsSection{height:100%!important;overflow:auto!important;padding:14px!important}
+.app-panel #muralSection,.app-panel #prayerSection{height:100%!important;min-height:0!important;overflow:auto!important}
+.app-panel #muralSection{padding:16px!important}
+.app-panel #muralSection .mural-intro{padding:14px 18px!important;margin:0 0 12px!important}
+.app-panel #muralSection .mural-intro h2{font-size:24px!important;margin:4px 0!important}
+.app-panel #muralSection .mural-intro p{font-size:12px!important;margin:4px 0!important}
+.app-panel #prayerSection{padding:16px!important}
+.app-panel #prayerSection .prayer-intro{margin-bottom:10px!important}
+.app-panel #prayerSection .prayer-columns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.app-panel #prayerSection .prayer-library details{margin:4px 0!important}
+.app-panel #groupOverview{margin:0!important;overflow:auto!important}
+.app-panel>#groupOverview[hidden]{display:none!important}
+@media(max-width:850px){
+ .app-workspace{height:calc(100dvh - 135px)!important;gap:8px!important}
+ .app-nav{justify-content:space-between!important;gap:3px!important;padding:5px!important}
+ .app-nav-item{min-width:0!important;flex:1!important;flex-direction:column!important;gap:2px!important;padding:6px 3px!important;font-size:10px!important}
+ .app-nav-icon{font-size:17px!important}
+ .app-panel.active{gap:8px!important}
+ .app-panel>.hero{display:none!important}
+ .app-panel>.daily-discovery{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)!important;gap:7px!important}
+ .app-panel>.daily-discovery>.daily-card{padding:10px!important}
+ .app-panel>.daily-discovery .daily-card h2{font-size:16px!important}
+ .app-panel>.daily-discovery .daily-kicker{font-size:9px!important;letter-spacing:1px!important}
+ .app-panel>.daily-discovery .daily-scripture{padding:7px!important}
+ .app-panel>.daily-discovery .daily-card p{font-size:11px!important}
+ .app-panel>.layout{grid-template-columns:1fr!important}
+ .app-panel #statsSection{display:none!important}
+ .app-panel #calendarSection{height:100%!important}
+ .app-panel #prayerSection .prayer-columns{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){
+ main{padding:6px 8px!important}
+ .app-workspace{height:calc(100dvh - 112px)!important}
+ .app-panel>.daily-discovery{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto!important}
+ .app-panel>.daily-discovery>.daily-card{height:auto!important}
+ .app-panel>.daily-discovery>.saint-card{display:none!important}
+ .app-panel #helpPanel{padding:9px 12px!important}
+ .app-panel #helpTitle{font-size:15px!important}
+ .app-panel #helpPanel .help-primary{padding:9px 12px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1512,6 +1585,39 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
  main.querySelectorAll('.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
  const prayerToggle=document.getElementById("prayerToggle");
  if(prayerToggle) prayerToggle.addEventListener("click",()=>select("prayer"));const prayerClose=document.getElementById("prayerClose");if(prayerClose)prayerClose.addEventListener("click",()=>select("home"));
+})();
+
+</script>
+<script>
+
+/* Textos extensos plegables para que el inicio muestre solo lo esencial */
+(function(){
+ const reading=document.querySelector("#dailyDiscovery .daily-card");
+ if(reading && !reading.querySelector(".reading-expand")){
+  const nodes=["daily-scripture","daily-section-heading","dailyReadingSummary","daily-reflection","dailyReadingReflection","daily-more"];
+  const firstHeading=reading.querySelector(".daily-section-heading");
+  const details=document.createElement("details");details.className="reading-expand";
+  const summary=document.createElement("summary");summary.textContent="Abrir lectura, reflexión y pregunta";details.append(summary);
+  const wrap=document.createElement("div");wrap.className="reading-expand-content";details.append(wrap);
+  const scripture=document.getElementById("dailyScriptureHeading");
+  const verseBlock=document.getElementById("dailyReadingVerses");
+  if(scripture && verseBlock){const section=scripture.closest(".daily-scripture");if(section)wrap.append(section);}
+  const heading=reading.querySelector(".daily-section-heading");
+  const reflection=document.getElementById("dailyReadingSummary");
+  const question=document.getElementById("dailyReadingReflection");
+  [heading,reflection].forEach(el=>{if(el)wrap.append(el);});
+  const qHeading=Array.from(reading.querySelectorAll(".daily-section-heading")).find(el=>el.textContent.toLowerCase().includes("pregunta"));
+  if(qHeading)wrap.append(qHeading);
+  if(question)wrap.append(question);
+  const more=reading.querySelector(".daily-more");if(more)wrap.append(more);
+  reading.append(details);
+ }
+ const saint=document.querySelector("#dailyDiscovery .saint-card");
+ if(saint && !saint.querySelector(".saint-expand")){
+  const els=Array.from(saint.children).filter(el=>el.tagName!=="H2" && !el.classList.contains("daily-kicker"));
+  const d=document.createElement("details");d.className="saint-expand";const s=document.createElement("summary");s.textContent="Conocer su vida y virtudes";d.append(s);
+  els.forEach(el=>d.append(el));saint.append(d);
+ }
 })();
 
 </script>
