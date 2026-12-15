@@ -86,13 +86,9 @@ async function reviewRequest(id,nextState,button){
   }catch(e){$("inviteAdminStatus").textContent="No se pudo actualizar la solicitud: "+e.message;button.disabled=false;}
 }
 async function loadGroup(){
-  const [p,e,h]=await Promise.all([
-    supabase.from("profiles").select("id,display_name,status,role,created_at"),
-    supabase.from("calendar_entries").select("id,user_id,entry_date,had_fall,note,created_at"),
-    supabase.from("help_requests").select("id,user_id,status,created_at").eq("status","open")
-  ]);
-  if(p.error)throw p.error;if(e.error)throw e.error;if(h.error)throw h.error;
-  members=p.data||[];entries=e.data||[];helpRequests=h.data||[];
+  const p=await supabase.from("profiles").select("id,display_name,status,role,created_at");
+  if(p.error)throw p.error;
+  members=p.data||[];
   profile=members.find(m=>m.id===user.id)||null;
   if(!profile)throw new Error("No se encontró tu solicitud de acceso.");
   refreshAdmin();
@@ -100,6 +96,12 @@ async function loadGroup(){
     showGate(profile.status==="rejected"?"Tu solicitud no ha sido aprobada. Contacta con el administrador.":"Solicitud enviada. Espera a que el administrador apruebe tu acceso.");
     return;
   }
+  const [e,h]=await Promise.all([
+    supabase.from("calendar_entries").select("id,user_id,entry_date,had_fall,note,created_at"),
+    supabase.from("help_requests").select("id,user_id,status,created_at").eq("status","open")
+  ]);
+  if(e.error)throw e.error;if(h.error)throw h.error;
+  entries=e.data||[];helpRequests=h.data||[];
   showApp();
   refreshCalendar();refreshHelp();
 }
