@@ -2,73 +2,67 @@
 
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
-Primera versión centrada exclusivamente en un **calendario diario compartido** y estadísticas sencillas para los diez miembros iniciales.
+Primera versión centrada en un **calendario diario compartido** para el grupo inicial de diez personas.
 
-## Qué hace esta versión
+## Qué hace el MVP
 
 - Cada miembro puede registrar cada día como **«He caído»**, **«No he caído»** o dejarlo **sin registrar**.
-- Cada miembro puede consultar el calendario de los demás miembros activos.
-- Cada persona solo puede crear, cambiar o borrar sus propios registros.
-- Los registros compartidos se agrupan en un documento por miembro y año para reducir lecturas y mantener el uso dentro de la cuota gratuita.
-- Los días futuros no se pueden marcar.
-- Estadísticas por miembro: caídas anotadas, días sin caída anotados, racha consecutiva de días marcados expresamente como «No he caído», última caída anotada y último día registrado.
-- La racha no atraviesa días sin registrar. Un día vacío no se considera un día sin caída.
-- Acceso previsto mediante invitaciones individuales, sin correo ni contraseña, con Firebase Authentication anónima.
-- Interfaz adaptada a móvil y ordenador, con soporte PWA básico.
+- Todos los miembros activos pueden consultar todos los calendarios del grupo.
+- Cada persona solo puede crear, cambiar o borrar los registros de su propio calendario.
+- Las estadísticas son individuales y de grupo, sin rankings ni competición.
+- El botón **«Necesito ayuda»** publica una solicitud breve para que el grupo pueda acompañar al miembro; se puede retirar con **«Ya estoy mejor»**.
+- Las solicitudes se muestran en directo mientras los miembros tienen la aplicación abierta. Esta versión no envía notificaciones push cuando la web está cerrada.
+- No se guardan explicaciones ni motivos de los registros ni de las solicitudes de apoyo.
+- El acceso se realiza con una invitación QR o número personal de 18 cifras, de un solo uso, sin correo ni contraseña.
+- La sesión anónima queda vinculada al dispositivo. Para añadir otro dispositivo se genera un código temporal de un solo uso.
+- La web tiene diseño adaptable e instalación PWA básica.
 
-## Estado real
+## Web publicada
 
-**La interfaz y la integración Firebase están preparadas en código, pero el backend aún no está configurado ni desplegado.**
+La versión web está publicada en GitHub Pages:
 
-- Con valores de ejemplo en `firebase-config.js`, funciona en modo local: los registros permanecen en el navegador y no se comparten.
-- Con Firebase configurado, la aplicación mostrará acceso por invitación y podrá sincronizar calendarios mediante Firestore.
-- No hay todavía proyecto Firebase conectado, invitaciones reales, perfiles reales ni URL privada `web.app`.
-- La interfaz usa los estados `fall` y `clear`; los días sin documento quedan sin registrar. Las reglas limitan cada escritura al calendario del propio miembro y a un documento anual de hasta 366 fechas, pero siguen pendientes de compilación y pruebas en Firebase Emulator Suite.
-- No introducir datos reales ni invitar al grupo hasta completar esas pruebas.
+**https://hitamartinezs-source.github.io/Esperaendios/**
 
-## Privacidad y uso compartido
+El código fuente del repositorio es público. La aplicación no debe tratarse como una web pública de registro: los datos de Firestore deben quedar protegidos por autenticación y reglas de seguridad. Compartir la URL no concede acceso; cada persona necesita su invitación individual.
 
-Los registros diarios pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas, y registra la aceptación en el perfil con su fecha. No se guardan explicaciones, motivos, notas ni detalles íntimos.
+## Estado de configuración
 
-La aplicación no se publica como sitio abierto para registrar datos del grupo. El repositorio de código es público, pero el acceso a la aplicación debe estar protegido por autenticación y reglas de base de datos. No activar GitHub Pages.
+- Proyecto Firebase: `espera-en-dios`.
+- Aplicación web Firebase: configuración pública añadida a `firebase-config.js`.
+- Authentication anónima: habilitada en el proyecto.
+- Cloud Firestore: base de datos creada en `europe-southwest1`.
+- GitHub Pages: publicado desde la rama `gh-pages`.
+- Las comprobaciones estáticas y las pruebas de reglas en Firebase Emulator Suite se ejecutan mediante GitHub Actions.
+
+**Pendiente antes de invitar al grupo:** confirmar que las reglas actuales de `firestore.rules` se han publicado en el proyecto Firebase y completar el arranque del primer administrador. Las pruebas del emulador no publican reglas en Firebase ni verifican por sí solas la configuración externa de la consola. No distribuir invitaciones hasta completar esas comprobaciones y probar el acceso desde dos dispositivos.
+
+## Privacidad y consentimiento
+
+Los registros diarios y las solicitudes de apoyo pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas; esa aceptación se guarda con fecha. Las solicitudes solo muestran el nombre visible y la fecha, sin campo para contar motivos o detalles. Los días sin registrar no se interpretan como días sin caída.
+
+Cada miembro puede consultar todos los calendarios, pero solo editar el suyo. El administrador puede generar invitaciones y gestionar el acceso de los dispositivos. No se piden datos de correo ni contraseñas.
 
 ## Coste
 
-**Objetivo: 0 €.** Firebase se mantendrá en Spark. No vincular facturación, no introducir tarjeta, no activar Blaze ni contratar servicios. Si una cuota gratuita se agota, se detendrá la función hasta el siguiente ciclo, sin pagar para ampliarla.
+**Objetivo: 0 €.** Mantener Firebase en el plan Spark. No vincular facturación, no introducir tarjeta, no activar Blaze ni contratar servicios. Si una cuota gratuita se agota, se detendrá la función hasta el siguiente ciclo; no se ampliará pagando.
 
-## Probar el prototipo local
+## Comprobar el proyecto
 
-Con Node.js 22 o superior:
-
-```bash
-npm run dev
-```
-
-Abre `http://127.0.0.1:4173`. No hace falta instalar dependencias. Los datos se guardan solo en ese navegador.
-
-Para comprobar la estructura:
+Con Node.js 20 o superior:
 
 ```bash
 npm run check
 ```
 
-## Siguientes pasos para la versión privada
-
-1. Crear el proyecto Firebase en Spark y añadir su configuración web pública en `firebase-config.js`.
-2. Habilitar Authentication anónima y Firestore, sin vincular facturación.
-3. Probar las reglas con Emulator Suite: invitaciones de un solo uso, lectura de calendarios del grupo y escritura limitada al calendario propio.
-4. Inicializar al administrador y crear las invitaciones para los miembros.
-5. Probar desde varios dispositivos antes de compartir el enlace.
+Las reglas se prueban automáticamente en Firebase Emulator Suite mediante el flujo **Firestore rules tests** de GitHub Actions. Las pruebas no sustituyen la comprobación de que las reglas estén publicadas en el proyecto real.
 
 ## Archivos principales
 
-- `index.html`: calendario y estadísticas.
-- `firebase-app.js`: acceso, invitaciones y sincronización.
-- `firebase-config.js`: plantilla de configuración pública Firebase (no contiene secretos).
-- `firestore.rules`: reglas en borrador, pendientes de pruebas.
-- `firebase.json`: configuración de Firebase Hosting.
-- `scripts/serve.mjs`: vista previa local sin dependencias.
-- `scripts/check-mvp.mjs`: comprobaciones estáticas del MVP.
-- `sw.js`, `manifest.webmanifest`, `icons/icon.svg`: soporte PWA.
-- `docs/CONFIGURACION_FIREBASE_MVP.md`: instrucciones de configuración.
-- `docs/PRUEBAS_MVP.md`: lista de pruebas necesarias.
+- `index.html`: interfaz del calendario y estadísticas.
+- `firebase-app.js`: autenticación, invitaciones y sincronización.
+- `firebase-config.js`: configuración web pública de Firebase; no contiene credenciales privadas.
+- `firestore.rules`: permisos de Firestore.
+- `firebase.json`: configuración de Firebase Hosting y reglas.
+- `scripts/test-firestore-rules.mjs`: pruebas de permisos con Emulator Suite.
+- `docs/CONFIGURACION_FIREBASE_MVP.md`: procedimiento de configuración y arranque.
+- `docs/PRUEBAS_MVP.md`: pruebas de aceptación antes del lanzamiento.
