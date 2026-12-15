@@ -22,6 +22,7 @@ main{max-width:1040px;margin:26px auto;padding:0 18px 70px}.hero{background:radi
 .help-actions{display:flex;gap:9px;flex-wrap:wrap}
 .btn.help-primary{background:#9e4b43;color:#fff;padding:13px 20px}
 .help-list{display:grid;gap:8px;margin-top:12px}
+.push-settings{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.push-settings p{margin:8px 0 0}
 .help-request{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e6dfd1;background:#fff;border-radius:12px}
 .help-request strong{font-size:14px}.help-request span{font-size:12px;color:#718076}
 .help-empty{font-size:13px;color:#718076;padding:10px 0}
@@ -457,8 +458,12 @@ html[data-theme=dark] .daily-scripture h3,html[data-theme=dark] .daily-section-h
       <button class="btn soft" id="resolveHelpBtn" type="button" hidden>Ya estoy mejor</button>
     </div>
   </div>
-  <p class="muted" id="helpStatus" role="status" aria-live="polite">Las solicitudes aparecen aquí para los miembros que tengan la aplicación abierta.</p>
+  <p class="muted" id="helpStatus" role="status" aria-live="polite">Cuando necesites apoyo, avisa al grupo.</p>
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
+  <div class="push-settings">
+    <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
+    <p class="muted" id="pushStatus" role="status" aria-live="polite">Actívalas para recibir avisos aunque no tengas la aplicación abierta.</p>
+  </div>
 </section>
 
 <section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle" hidden>
