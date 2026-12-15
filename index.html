@@ -520,6 +520,82 @@ html[data-theme=dark] .daily-card:before,html[data-theme=dark] .help-center:befo
  .daily-card:before,.help-center:before,.calendar-card:before,.stats-card:before,.prayer-section:before,#muralSection:before{background-position:center}
 }
 
+
+/* MURAL SACRO: composición aplicada a las secciones reales de la app */
+:root{--mural-img:url("https://neocatechumenaleiter.org/wp-content/uploads/2026/07/Camino_Neocatecumenal_Pinturas_Catedral_Almudena_Madrid_Kiko_Arguello.jpg")}
+.hero{
+ background-image:linear-gradient(90deg,rgba(18,31,53,.94),rgba(18,31,53,.65) 52%,rgba(18,31,53,.18)),var(--mural-img);
+ background-size:cover;background-position:center 38%;border:1px solid #d5bd8d;
+}
+.hero-art{display:none}
+.hero:before{content:"";position:absolute;inset:10px;border:1px solid #f1dfba66;border-radius:17px;pointer-events:none}
+.hero-caption{z-index:2}
+.daily-discovery{display:grid;grid-template-columns:1.35fr .65fr;gap:17px;margin:18px 0}
+.daily-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#fffaf1ed,#fffaf1d9),var(--mural-img);
+ background-size:cover;background-position:20% 35%;
+ border:1px solid #d8c6a5;border-radius:20px;box-shadow:var(--shadow);
+}
+.daily-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:var(--mural-img);background-size:cover;background-position:68% 30%;mix-blend-mode:multiply}
+.daily-card.saint-card{
+ color:#fffaf0;background:linear-gradient(125deg,#1b2b48eF,#283c5bdc),var(--mural-img);
+ background-size:cover;background-position:78% 52%;border-color:#b99a68;
+}
+.daily-card.saint-card:before{opacity:.42;background-position:15% 65%;mix-blend-mode:screen}
+.daily-card.saint-card .daily-more,.daily-card.saint-card .daily-reflection{color:#f1dfbd}
+.daily-card.saint-card h2,.daily-card.saint-card h3{color:#fffaf0}
+.daily-card>*{position:relative}
+#helpPanel{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(110deg,#fffaf1f2,#fffaf1d9),var(--mural-img);
+ background-size:cover;background-position:36% 58%;
+ border:1px solid #d8c6a5;
+}
+#helpPanel:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mural-img) right 40%/48% auto no-repeat;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+#muralSection{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#172943ed,#263d5be8),var(--mural-img);
+ background-size:cover;background-position:70% 50%;
+ border:1px solid #b99a68;border-radius:22px;padding:24px;
+ color:#fffaf1;
+}
+#muralSection h2,#muralSection h3,#muralSection strong{color:#fffaf1}
+#muralSection p,#muralSection label{color:#eee2cc}
+#muralSection:before{content:"";position:absolute;inset:12px;border:1px solid #f0dfbd55;border-radius:14px;pointer-events:none}
+#muralSection .mural-form,#muralSection .mural-admin-queue,#muralSection .mural-list{position:relative}
+#muralSection textarea,#muralSection input{background:#fffaf1;color:#263247;border:1px solid #d7c6a5;border-radius:12px}
+#prayerSection{
+ background:linear-gradient(125deg,#fffaf1ed,#fffaf1d6),var(--mural-img);
+ background-size:cover;background-position:48% 28%;
+ border:1px solid #d8c6a5;
+}
+#prayerSection .prayer-tile,#prayerSection .prayer-library{background:#fffaf1e8;border-color:#dfcfb2}
+#calendarSection{
+ background:linear-gradient(140deg,#fffaf1ef,#fffaf1d9),var(--mural-img);
+ background-size:cover;background-position:15% 70%;
+ border-color:#d8c6a5;
+}
+#calendarSection:before{content:"";display:block;height:7px;margin:-22px -22px 18px;background:linear-gradient(90deg,#263d5b,#bd9659,#8b4e43,#263d5b);opacity:.85}
+#statsSection{
+ background:linear-gradient(145deg,#fffaf1eF,#fffaf1d8),var(--mural-img);
+ background-size:cover;background-position:82% 28%;
+ border-color:#d8c6a5;
+}
+#statsSection:before{content:"";display:block;height:7px;margin:-22px -22px 18px;background:linear-gradient(90deg,#8b4e43,#bd9659,#263d5b);opacity:.85}
+.group-overview{
+ background:linear-gradient(135deg,#fffaf1ec,#fffaf1d9),var(--mural-img);
+ background-size:cover;background-position:center 60%;border-color:#d8c6a5;
+}
+.daily-kicker,.eyebrow{letter-spacing:2px}
+.card,.daily-card{box-shadow:0 12px 30px #17294314}
+@media(max-width:720px){
+ .daily-discovery{grid-template-columns:1fr}
+ .hero{background-position:63% center;min-height:400px}
+ #muralSection{padding:18px}
+ #calendarSection:before,#statsSection:before{margin:-18px -18px 15px}
+}
+
 </style>
 </head>
 <body>
