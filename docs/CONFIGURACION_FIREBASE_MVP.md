@@ -77,7 +77,7 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 ## Flujo de los miembros
 
 1. El administrador crea un QR individual con un número aleatorio de 18 cifras desde la aplicación.
-2. El QR personal no caduca y solo se puede usar una vez. Al escanearlo, queda consumido y vinculado al perfil y al dispositivo de ese hermano. El administrador puede revocarlo si todavía no se ha utilizado.
+2. El QR personal no caduca y solo se puede usar una vez. Al escanearlo, queda consumido y vinculado al perfil y al dispositivo de ese hermano. El administrador puede borrarlo manualmente desde Firestore Console si todavía no se ha utilizado; la interfaz aún no incluye una pantalla para gestionar invitaciones pendientes.
 3. El miembro escanea el QR (o introduce sus 18 cifras manualmente), elige su nombre visible y acepta el consentimiento. No se solicita correo ni contraseña.
 4. Firebase Authentication crea una identidad anónima para ese dispositivo.
 5. En una transacción de Firestore se consume la invitación y se crean el perfil y el permiso privado del dispositivo.
@@ -101,7 +101,7 @@ Antes de desplegar `firestore.rules`:
 - Probar que el administrador puede revocar/reactivar un dispositivo y que el dispositivo revocado pierde acceso.
 - Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
 
-La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Los registros compartidos se agrupan en un documento `calendarYears/{año}` por miembro, con un mapa de fechas y estados, para reducir las lecturas repetidas. La interfaz solo muestra los estados `fall` y `clear`; no se guardan explicaciones ni motivos.
+La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas han superado la batería de pruebas automatizadas de Firebase Emulator Suite del repositorio; esto no sustituye la comprobación de publicación en el proyecto real ni las pruebas finales entre móviles, y no equivale a una certificación de seguridad. Los registros compartidos se agrupan en un documento `calendarYears/{año}` por miembro, con un mapa de fechas y estados, para reducir las lecturas repetidas. La interfaz solo muestra los estados `fall` y `clear`; no se guardan explicaciones ni motivos.
 
 ## Despliegue cuando se hayan superado las pruebas
 
