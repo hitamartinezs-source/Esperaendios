@@ -1004,6 +1004,111 @@ main{max-width:1280px!important;margin:24px auto!important}
  .app-panel #muralSection,.app-panel #prayerSection{padding:15px!important}
 }
 
+
+/* INICIO · jerarquía editorial y más aire */
+.app-panel#view-home{gap:13px!important}
+.app-panel#view-home>.hero{display:none!important}
+.app-panel#view-home>.daily-season{
+ order:-1!important;align-self:flex-start!important;margin:0 0 1px!important;
+ padding:5px 11px!important;border:1px solid #e3e8e2!important;
+ border-radius:999px!important;background:#fff!important;
+ color:#66766c!important;font-size:11px!important;letter-spacing:.35px!important
+}
+.app-panel#view-home>.daily-discovery{
+ flex:0 0 auto!important;height:auto!important;min-height:0!important;
+ display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr)!important;
+ grid-template-rows:auto!important;gap:18px!important;align-items:stretch!important
+}
+.app-panel#view-home>.daily-discovery>.daily-card{
+ height:auto!important;min-height:0!important;overflow:visible!important;
+ padding:clamp(20px,2.4vw,32px)!important;border-radius:20px!important;
+ box-shadow:0 5px 22px rgba(38,54,49,.04)!important
+}
+.app-panel#view-home>.daily-discovery>.daily-card:first-child{
+ background:linear-gradient(145deg,#fff 0%,#fff 78%,#f7f8f3 100%)!important;
+ border-color:#e1e8e1!important;position:relative!important
+}
+.app-panel#view-home .daily-kicker{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ color:#8a744f!important;font-size:10px!important;font-weight:700!important;
+ letter-spacing:1.6px!important;text-transform:uppercase!important
+}
+.app-panel#view-home .daily-kicker:before{
+ content:"";display:inline-block;width:19px;height:1px;background:#b99a69
+}
+.app-panel#view-home #dailyDate{margin:12px 0 5px!important;color:#89918b!important;font-size:11px!important}
+.app-panel#view-home #dailyReadingTitle{
+ margin:7px 0 8px!important;color:#263d36!important;
+ font:clamp(25px,2.6vw,34px)/1.15 Georgia,serif!important;letter-spacing:-.5px!important
+}
+.app-panel#view-home #dailyReadingReference{
+ color:#8b744f!important;font-size:12px!important;font-weight:650!important;margin:0 0 16px!important
+}
+.app-panel#view-home .daily-scripture{
+ margin:0 0 15px!important;padding:17px 19px!important;
+ border:0!important;border-left:3px solid #b99a69!important;
+ border-radius:0 12px 12px 0!important;background:#f5f7f3!important
+}
+.app-panel#view-home .daily-scripture h3{
+ margin:0 0 9px!important;color:#52675b!important;
+ font:600 11px system-ui,sans-serif!important;letter-spacing:1px!important;text-transform:uppercase!important
+}
+.app-panel#view-home .daily-verse{
+ color:#35483f!important;font:17px/1.65 Georgia,serif!important
+}
+.app-panel#view-home .reading-expand{
+ margin-top:12px!important;border-top:1px solid #edf0eb!important;padding-top:12px!important
+}
+.app-panel#view-home .reading-expand summary,
+.app-panel#view-home .saint-expand summary{
+ color:#496858!important;font-size:12px!important;font-weight:650!important;
+ cursor:pointer!important;list-style:none!important
+}
+.app-panel#view-home .reading-expand summary:after,
+.app-panel#view-home .saint-expand summary:after{content:"＋";float:right;color:#a78958}
+.app-panel#view-home .reading-expand[open] summary:after,
+.app-panel#view-home .saint-expand[open] summary:after{content:"−"}
+.app-panel#view-home .reading-expand-content{padding-top:14px!important}
+.app-panel#view-home .saint-card{
+ background:#f0f4ef!important;border:1px solid #e2e9e1!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ gap:12px!important
+}
+.app-panel#view-home .saint-card h2{
+ font:25px/1.18 Georgia,serif!important;color:#304b3e!important;margin:3px 0 4px!important
+}
+.app-panel#view-home .saint-card>p:first-of-type{
+ color:#5f6d64!important;font-size:13px!important;line-height:1.7!important
+}
+.app-panel#view-home .saint-card .daily-reflection{
+ padding-top:12px!important;border-top:1px solid #dfe7dd!important;
+ color:#486253!important;font:italic 14px/1.6 Georgia,serif!important
+}
+.app-panel#view-home .saint-expand{padding-top:11px!important;border-top:1px solid #dfe7dd!important}
+.app-panel#view-home>#helpPanel{
+ flex:0 0 auto!important;margin:0!important;padding:13px 18px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:18px!important;background:#fff!important;border:1px solid #e5eae6!important;
+ border-radius:15px!important;box-shadow:none!important
+}
+.app-panel#view-home #helpPanel .help-heading{display:flex!important;align-items:center!important;gap:15px!important}
+.app-panel#view-home #helpPanel .help-heading>div:first-child{display:flex!important;align-items:center!important;gap:10px!important}
+.app-panel#view-home #helpPanel .help-heading .eyebrow{display:none!important}
+.app-panel#view-home #helpTitle{font:19px Georgia,serif!important;margin:0!important;color:#334b40!important}
+.app-panel#view-home #helpPanel .help-heading p{display:none!important}
+.app-panel#view-home #helpPanel .help-primary{padding:10px 17px!important;border-radius:10px!important}
+.app-panel#view-home>.home-shortcuts{display:none!important}
+@media(max-width:720px){
+ .app-panel#view-home{gap:10px!important}
+ .app-panel#view-home>.daily-discovery{grid-template-columns:1fr!important;gap:10px!important}
+ .app-panel#view-home>.daily-discovery>.daily-card{padding:18px!important}
+ .app-panel#view-home>.daily-discovery>.saint-card{display:flex!important}
+ .app-panel#view-home #dailyReadingTitle{font-size:25px!important}
+ .app-panel#view-home .daily-verse{font-size:15px!important}
+ .app-panel#view-home #helpPanel{padding:11px 13px!important}
+ .app-panel#view-home #helpTitle{font-size:16px!important}
+}
+
 </style>
 </head>
 <body>
