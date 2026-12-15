@@ -1109,6 +1109,60 @@ main{max-width:1280px!important;margin:24px auto!important}
  .app-panel#view-home #helpTitle{font-size:16px!important}
 }
 
+
+/* ESTRUCTURA ESTABLE · vistas completas y desplazamiento propio */
+.app-workspace{
+ display:grid!important;
+ grid-template-columns:190px minmax(0,1fr)!important;
+ gap:18px!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:calc(100dvh - 150px)!important;
+}
+.app-nav{
+ position:sticky!important;top:14px!important;align-self:start!important;
+ display:flex!important;flex-direction:column!important;
+ width:100%!important;overflow:visible!important;white-space:normal!important;
+}
+.app-panels{
+ display:block!important;min-width:0!important;min-height:0!important;
+ height:auto!important;overflow:visible!important;
+}
+.app-panel,.app-panel.active{
+ display:none!important;
+ width:100%!important;height:auto!important;max-height:none!important;
+ min-height:0!important;overflow:visible!important;
+ padding:0!important;gap:16px!important;
+}
+.app-panel.active{display:flex!important;flex-direction:column!important}
+.app-panel[hidden]{display:none!important}
+.app-panel #muralSection,.app-panel #prayerSection{
+ display:block!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:clamp(18px,2.5vw,30px)!important;
+}
+.app-panel #muralSection .mural-intro,
+.app-panel #muralSection .mural-form,
+.app-panel #muralSection .mural-admin-queue,
+.app-panel #muralSection .mural-list{display:block!important;width:100%!important;max-height:none!important;overflow:visible!important}
+.app-panel #muralSection .mural-form{display:grid!important}
+.app-panel #muralSection .mural-list{margin-top:16px!important}
+.app-panel #prayerSection .prayer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.app-panel #prayerSection .prayer-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important}
+.app-panel #prayerSection .prayer-library{max-height:none!important;overflow:visible!important}
+.app-panel #calendarSection,.app-panel #statsSection{height:auto!important;max-height:none!important;overflow:visible!important}
+.app-panel>.layout{height:auto!important;min-height:0!important;overflow:visible!important}
+@media(max-width:850px){
+ .app-workspace{display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important}
+ .app-nav{position:sticky!important;top:0!important;z-index:30!important;flex-direction:row!important;justify-content:space-between!important;gap:3px!important;padding:6px!important}
+ .app-nav-item{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;gap:3px!important;padding:8px 3px!important;font-size:11px!important}
+ .app-panel.active{gap:12px!important}
+ .app-panel>.daily-discovery{grid-template-columns:1fr!important}
+ .app-panel>.layout{grid-template-columns:1fr!important}
+ .app-panel #statsSection{display:block!important}
+ .app-panel #prayerSection .prayer-grid{grid-template-columns:1fr!important}
+ .app-panel #prayerSection .prayer-columns{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
@@ -1741,69 +1795,114 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 <script>
 
-/* Navegación tipo aplicación: paneles independientes sin página interminable */
+/* Navegación estable: cada apartado conserva su sección y su contenido */
 (function(){
  const main=document.querySelector("main");
- if(!main || document.getElementById("appWorkspace")) return;
- const oldTabs=main.querySelector(".main-tabs");
- if(!oldTabs) return;
- main.classList.remove("mural-mode");
- oldTabs.innerHTML="";
- oldTabs.className="app-nav";
- oldTabs.setAttribute("aria-label","Navegación principal");
- const shell=document.createElement("div");shell.className="app-workspace";shell.id="appWorkspace";
- const content=document.createElement("div");content.className="app-panels";
- const specs=[
+ const nav=main?.querySelector(".main-tabs");
+ if(!main||!nav||document.getElementById("appWorkspace"))return;
+
+ const definitions=[
   {id:"home",label:"Inicio",icon:"⌂"},
   {id:"calendar",label:"Calendario",icon:"▦"},
   {id:"prayer",label:"Oración",icon:"✧"},
   {id:"mural",label:"Mural",icon:"♡"},
   {id:"community",label:"Comunidad",icon:"♧"}
  ];
+ const workspace=document.createElement("div");
+ workspace.className="app-workspace";
+ workspace.id="appWorkspace";
+ const panelsHost=document.createElement("div");
+ panelsHost.className="app-panels";
  const panels={};
- specs.forEach((s)=>{
-  const p=document.createElement("section");p.className="app-panel";p.id="view-"+s.id;
-  p.setAttribute("aria-label",s.label);panels[s.id]=p;content.append(p);
-  const b=document.createElement("button");b.type="button";b.className="app-nav-item";
-  b.dataset.view=s.id;b.innerHTML='<span class="app-nav-icon" aria-hidden="true">'+s.icon+'</span><span>'+s.label+'</span>';
-  b.addEventListener("click",()=>select(s.id));oldTabs.append(b);
- });
- shell.append(oldTabs,content);main.insertBefore(shell,main.firstChild);
- const move=(id,target)=>{const el=document.getElementById(id);if(el)panels[target].append(el);};
- ["welcomeTitle"].forEach(()=>{});
- const hero=main.querySelector(".hero");if(hero)panels.home.append(hero);
- move("dailyDiscovery","home");move("dailyLiturgicalSeason","home");const shortcuts=main.querySelector(".home-shortcuts");if(shortcuts)panels.home.append(shortcuts);move("helpPanel","home");
- move("muralSection","mural");
- const prayer=document.getElementById("prayerSection");if(prayer){prayer.hidden=false;panels.prayer.append(prayer);}
- const layout=main.querySelector(".layout");if(layout)panels.calendar.append(layout);
- move("groupOverview","community");move("storageNotice","community");move("adminInvitePanel","community");move("deviceAdminStatus","community");
- const legacyTabs=main.querySelector(".main-tabs");
- // Cualquier elemento restante no interactivo se conserva en Comunidad para no perder herramientas de administración.
- Array.from(main.children).forEach(el=>{
-  if(el!==shell && el.tagName!=="SCRIPT" && !el.classList.contains("app-workspace")) panels.community.append(el);
- });
- function select(id){
-  if(!panels[id]) return;
-  Object.entries(panels).forEach(([key,p])=>{p.hidden=key!==id;p.classList.toggle("active",key===id);});
-  oldTabs.querySelectorAll(".app-nav-item").forEach(b=>{
-   const active=b.dataset.view===id;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false");
+
+ nav.replaceChildren();
+ nav.className="app-nav";
+ nav.setAttribute("aria-label","Navegación principal");
+
+ for(const item of definitions){
+  const panel=document.createElement("section");
+  panel.className="app-panel";
+  panel.id="view-"+item.id;
+  panel.setAttribute("aria-label",item.label);
+  panel.hidden=true;
+  panels[item.id]=panel;
+  panelsHost.append(panel);
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="app-nav-item";
+  button.dataset.view=item.id;
+  button.innerHTML='<span class="app-nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';
+  button.addEventListener("click",()=>show(item.id,true));
+  nav.append(button);
+ }
+
+ workspace.append(nav,panelsHost);
+ main.insertBefore(workspace,main.firstChild);
+
+ const place=(id,target)=>{
+  const element=document.getElementById(id);
+  if(element)panels[target].append(element);
+ };
+ const hero=main.querySelector(".hero");
+ if(hero)panels.home.append(hero);
+ place("dailyDiscovery","home");
+ place("dailyLiturgicalSeason","home");
+ const shortcuts=main.querySelector(".home-shortcuts");
+ if(shortcuts)panels.home.append(shortcuts);
+ place("helpPanel","home");
+ place("calendarSection","calendar");
+ place("statsSection","calendar");
+ place("prayerSection","prayer");
+ place("muralSection","mural");
+ place("groupOverview","community");
+ place("storageNotice","community");
+ place("adminInvitePanel","community");
+ place("deviceAdminStatus","community");
+
+ // Mantener cualquier otro bloque existente: no se descarta contenido al reorganizar.
+ for(const child of [...main.children]){
+  if(child!==workspace && child.tagName!=="SCRIPT" && !child.closest("#appWorkspace")){
+   panels.community.append(child);
+  }
+ }
+
+ function show(id,writeHash){
+  if(!panels[id])id="home";
+  for(const [key,panel] of Object.entries(panels)){
+   const active=key===id;
+   panel.hidden=!active;
+   panel.classList.toggle("active",active);
+  }
+  nav.querySelectorAll(".app-nav-item").forEach(button=>{
+   const active=button.dataset.view===id;
+   button.classList.toggle("active",active);
+   button.setAttribute("aria-current",active?"page":"false");
+   button.setAttribute("aria-pressed",String(active));
   });
   document.body.dataset.appView=id;
-  history.replaceState(null,"",location.pathname+location.search+"#"+(id==="home"?"":id));
-  const prayerToggle=document.getElementById("prayerToggle");
-  if(id==="prayer"){const prayerPanel=document.getElementById("prayerSection");if(prayerPanel)prayerPanel.hidden=false;if(prayerToggle)prayerToggle.setAttribute("aria-expanded","true");}
+  if(writeHash){
+   const url=location.pathname+location.search+(id==="home"?"":"#"+id);
+   history.replaceState(null,"",url);
+  }
+  if(id==="prayer"){
+   const prayer=document.getElementById("prayerSection");
+   if(prayer)prayer.hidden=false;
+  }
  }
- oldTabs.querySelector('[data-view="home"]').classList.add("active");
- select(location.hash==="#muralSection"?"mural":(["calendar","prayer","mural","community"].includes(location.hash.slice(1))?location.hash.slice(1):"home"));
- // Las tarjetas de acceso rápido pasan a abrir su panel, no a desplazar la página.
- main.querySelectorAll('.shortcut-card[href="#calendarSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
- main.querySelectorAll('.shortcut-card[href="#groupOverview"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("community");}));
- main.querySelectorAll('.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
+ const initial=location.hash==="#muralSection"?"mural":location.hash.slice(1);
+ show(definitions.some(x=>x.id===initial)?initial:"home",false);
+ window.addEventListener("hashchange",()=>{
+  const hash=location.hash==="#muralSection"?"mural":location.hash.slice(1);
+  show(definitions.some(x=>x.id===hash)?hash:"home",false);
+ });
+ document.querySelectorAll('.shortcut-card[href="#calendarSection"],.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show("calendar",true);}));
+ document.querySelectorAll('.shortcut-card[href="#groupOverview"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show("community",true);}));
  const prayerToggle=document.getElementById("prayerToggle");
- if(prayerToggle) prayerToggle.addEventListener("click",()=>select("prayer"));const prayerClose=document.getElementById("prayerClose");if(prayerClose)prayerClose.addEventListener("click",()=>select("home"));
-})();
-
-</script>
+ if(prayerToggle)prayerToggle.addEventListener("click",()=>show("prayer",true));
+ const prayerClose=document.getElementById("prayerClose");
+ if(prayerClose)prayerClose.addEventListener("click",()=>show("home",true));
+})();</script>
 <script>
 
 /* Textos extensos plegables para que el inicio muestre solo lo esencial */
