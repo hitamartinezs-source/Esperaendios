@@ -1,4 +1,4 @@
-// Borrador restrictivo del MVP. Validar SIEMPRE con Firebase Emulator Suite antes de desplegar.
+// Reglas de seguridad del MVP. Probadas con Firebase Emulator Suite; falta publicarlas en el proyecto real.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
