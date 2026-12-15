@@ -329,6 +329,11 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 .intention-empty{font-size:13px;color:#777d83;padding:12px 0}
 @media(max-width:760px){.prayer-grid{grid-template-columns:1fr}.prayer-columns{grid-template-columns:1fr}.prayer-intro{display:block}.prayer-section{margin:15px 0}.rosary-box{padding:15px}}
 
+
+/* La sección Oración se despliega desde su tarjeta de inicio */
+.prayer-toggle{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.prayer-toggle:focus-visible,#prayerClose:focus-visible{outline:3px solid #c59b5b;outline-offset:3px}
+#prayerSection[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -380,10 +385,10 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
     <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
     <span><strong>Mi seguimiento</strong><small>Reconoce tu camino</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
   </a>
-  <a class="shortcut-card" href="#prayerSection">
+  <button class="shortcut-card prayer-toggle" id="prayerToggle" type="button" aria-expanded="false" aria-controls="prayerSection">
     <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M12 5v10m-3-5h6"/></svg></span>
     <span><strong>Oración</strong><small>Rezar y ponerlo todo en manos de Dios</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
+  </button>
 </section>
 <section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
   <div class="help-heading">
@@ -401,10 +406,10 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
 </section>
 
-<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle">
+<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle" hidden>
   <div class="prayer-intro">
     <div><div class="eyebrow">Un momento con Dios</div><h2 id="prayerTitle">Oración</h2><p class="muted">Haz silencio, encuentra una oración y presenta al Señor aquello que llevas en el corazón.</p></div>
-    <span class="pill">Tu espacio de oración</span>
+    <button class="btn soft" id="prayerClose" type="button">Cerrar oración</button>
   </div>
   <div class="prayer-grid">
     <article class="prayer-tile"><h3>Oraciones tradicionales</h3><p>Textos en español y latín para rezar y aprender.</p></article>
@@ -709,6 +714,19 @@ function render(){
 next.addEventListener("click",()=>{if(current<6){current++;render()}else{current=0;render();next.textContent="Comenzar"}});
 document.getElementById("rosaryReset").addEventListener("click",()=>{current=0;render();});
 render();
+
+const prayerToggle=document.getElementById("prayerToggle");
+const prayerPanel=document.getElementById("prayerSection");
+function setPrayerOpen(open){
+ prayerPanel.hidden=!open;
+ prayerToggle.setAttribute("aria-expanded",String(open));
+ prayerToggle.querySelector("strong").textContent=open?"Oración · Abierta":"Oración";
+ if(open){setTimeout(()=>prayerPanel.scrollIntoView({behavior:"smooth",block:"start"}),30);}
+ else{prayerToggle.scrollIntoView({behavior:"smooth",block:"center"});}
+}
+prayerToggle.addEventListener("click",()=>setPrayerOpen(prayerPanel.hidden));
+document.getElementById("prayerClose").addEventListener("click",()=>setPrayerOpen(false));
+
 })();
 </script>
 
