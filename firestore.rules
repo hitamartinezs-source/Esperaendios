@@ -193,6 +193,29 @@ service cloud.firestore {
       allow delete: if ownsMember(resource.data.memberId);
     }
 
+    // Solicitudes breves de apoyo visibles para el grupo. No admiten mensajes ni detalles.
+    match /helpRequests/{memberId} {
+      allow get, list: if activeMember();
+
+      allow create: if ownsMember(memberId)
+        && request.resource.data.keys().hasOnly([
+          'memberId', 'displayName', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'memberId', 'displayName', 'status', 'createdAt'
+        ])
+        && request.resource.data.memberId == memberId
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time;
+
+      // Solo el propio miembro puede retirar su solicitud; no se puede editar.
+      allow update: if false;
+      allow delete: if ownsMember(memberId);
+    }
+
     // Todo lo que no se declara expresamente queda denegado.
     match /{document=**} {
       allow read, write: if false;
