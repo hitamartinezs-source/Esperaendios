@@ -58,6 +58,23 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
  
 .group-overview{margin-top:17px}.member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}.member-summary{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}.member-summary h3{font:18px Georgia,serif;margin:0 0 7px}.member-summary p{margin:4px 0;font-size:12px;color:var(--muted)}.member-summary strong{color:var(--ink)}.member-summary .btn{margin-top:8px;padding:8px 12px;font-size:12px}
 @media(max-width:720px){.member-grid{grid-template-columns:1fr}}
+
+/* Nueva identidad visual: camino hacia la cruz, ilustración vectorial original. */
+.hero{min-height:390px;padding:48px clamp(22px,5vw,48px);background:linear-gradient(112deg,#172947 0%,#263d63 54%,#344b58 100%);display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2;max-width:53%;text-shadow:0 2px 12px #101c32a6}
+.hero h1{max-width:520px}.hero p{max-width:430px;color:#e5e8ed}
+.hero .verse{color:#f5e7c8}.hero .ref{color:#e8c98c}
+.hero:after{content:none}
+.hero-art{position:absolute;right:0;top:0;width:61%;height:100%;object-fit:cover;opacity:.98}
+.hero-caption{position:absolute;right:24px;bottom:17px;z-index:2;font-size:9px;letter-spacing:2px;color:#f1d9a7;text-shadow:0 1px 5px #172947}
+@media(max-width:720px){
+ .hero{min-height:530px;display:block;padding:28px 22px 220px}
+ .hero-copy{max-width:100%}
+ .hero h1{font-size:42px}
+ .hero-art{top:auto;bottom:0;width:100%;height:265px}
+ .hero-caption{right:15px;bottom:12px;font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -77,7 +94,40 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
 <p class="muted">El administrador revisará tu solicitud. Hasta que te apruebe, no podrás ver el contenido del grupo.</p>
 </div></section>
 <main>
-<section class="hero" aria-labelledby="welcomeTitle"><div class="eyebrow">Un día a la vez</div><h1 id="welcomeTitle">No caminas solo.</h1><p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p><div class="verse">«Velad y orad para no caer en la tentación»</div><div class="ref">MATEO 26, 41</div></section>
+<section class="hero" aria-labelledby="welcomeTitle">
+  <div class="hero-copy">
+    <div class="eyebrow">Un día a la vez · Juntos en el camino</div>
+    <h1 id="welcomeTitle">No caminas solo.</h1>
+    <p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p>
+    <div class="verse">«Velad y orad para no caer en la tentación»</div>
+    <div class="ref">MATEO 26, 41</div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 620 430" role="img" aria-label="Ilustración original de un camino que conduce a una cruz, con varias personas caminando juntas">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#526a91"/><stop offset=".55" stop-color="#263d66"/><stop offset="1" stop-color="#172847"/></linearGradient>
+      <linearGradient id="golden" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2d89b"/><stop offset="1" stop-color="#b98a4e"/></linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7b779"/><stop offset="1" stop-color="#8f6947"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#f7dfaa" stop-opacity=".85"/><stop offset="1" stop-color="#f7dfaa" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="620" height="430" fill="url(#sky)"/>
+    <circle cx="430" cy="118" r="155" fill="url(#glow)"/>
+    <path d="M0 278 Q100 215 210 260 T420 245 T620 250 V430 H0Z" fill="#263d39"/>
+    <path d="M0 330 Q110 265 235 310 Q355 250 470 305 Q550 275 620 300 V430 H0Z" fill="#344b3c"/>
+    <path d="M230 430 Q275 345 315 302 Q355 255 395 214 Q420 180 430 150 Q455 200 453 238 Q445 285 430 320 Q420 370 455 430Z" fill="url(#road)" opacity=".95"/>
+    <path d="M390 145 V50 M365 82 H415" stroke="#f0d59a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M390 145 V50 M365 82 H415" stroke="#fff0c8" stroke-width="2" opacity=".55"/>
+    <path d="M40 315 Q115 270 190 300 M475 300 Q540 270 610 310" fill="none" stroke="#8d9a72" stroke-width="5" opacity=".7"/>
+    <g fill="#c6a66c" stroke="#e9d4a5" stroke-width="2">
+      <circle cx="264" cy="285" r="12"/><path d="M251 302 Q264 294 277 302 L286 356 L242 356Z"/>
+      <circle cx="307" cy="268" r="11"/><path d="M295 283 Q307 278 319 283 L326 339 L287 339Z"/>
+      <circle cx="346" cy="280" r="10"/><path d="M335 294 Q346 288 357 294 L363 344 L329 344Z"/>
+    </g>
+    <g fill="#26334b" opacity=".9"><path d="M250 354 L244 388 H256 L266 360 L275 388 H287 L278 354Z"/><path d="M294 337 L289 374 H300 L307 345 L316 374 H327 L321 337Z"/><path d="M335 342 L331 376 H341 L347 350 L356 376 H366 L360 342Z"/></g>
+    <path d="M0 400 Q120 370 230 405 T460 395 T620 410 V430 H0Z" fill="#182c2c" opacity=".65"/>
+    <g fill="#e7c98e" opacity=".8"><circle cx="90" cy="100" r="2"/><circle cx="160" cy="65" r="2"/><circle cx="540" cy="80" r="2"/><circle cx="490" cy="180" r="2"/></g>
+  </svg>
+  <div class="hero-caption">UN CAMINO · UNA COMUNIDAD · UNA ESPERANZA</div>
+</section>
 <section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
   <div class="help-heading">
     <div>
