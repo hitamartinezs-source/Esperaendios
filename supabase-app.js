@@ -7,7 +7,7 @@ const gate = $("accessGate");
 const form = $("inviteForm");
 const status = $("accessStatus");
 const submit = $("inviteSubmit");
-let user = null, profile = null, members = [], entries = [], helpRequests = [];
+let user = null, profile = null, members = [], entries = [], helpRequests = [], intentions = [];
 let selectedMemberId = null, channel = null;
 
 function showGate(message = "") {
@@ -103,7 +103,7 @@ async function loadGroup(){
   if(e.error)throw e.error;if(h.error)throw h.error;
   entries=e.data||[];helpRequests=h.data||[];
   showApp();
-  refreshCalendar();refreshHelp();
+  refreshCalendar();refreshHelp();await loadIntentions();
 }
 async function startRealtime(){
   if(channel)await supabase.removeChannel(channel);
@@ -111,6 +111,7 @@ async function startRealtime(){
     .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_entries"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
     .subscribe();
 }
 async function boot(){
@@ -192,4 +193,56 @@ window.ESPERA_REMOTE_SET_STATUS=async(day,state)=>{
   if(result.error){window.ESPERA_REMOTE_ERROR?.("No se pudo guardar el registro: "+result.error.message);return false;}
   await loadGroup();return true;
 };
+
+async function loadIntentions(){
+  const {data,error}=await supabase.from("prayer_intentions").select("id,user_id,title,intention,visibility,created_at,updated_at").order("created_at",{ascending:false});
+  if(error)throw error;
+  intentions=data||[];
+  renderIntentions();
+}
+function renderIntentions(){
+  const list=$("intentionList");if(!list)return;list.replaceChildren();
+  if(!intentions.length){const empty=document.createElement("p");empty.className="intention-empty";empty.textContent="Todavía no hay intenciones visibles. Puedes escribir la primera.";list.append(empty);return;}
+  for(const item of intentions){
+    const own=item.user_id===user.id;
+    const author=members.find(m=>m.id===item.user_id)?.display_name||"Miembro";
+    const card=document.createElement("article");card.className="intention-item";
+    const heading=document.createElement("h4");heading.textContent=item.title||"Intención de oración";
+    const body=document.createElement("p");body.textContent=item.intention;
+    const meta=document.createElement("div");meta.className="intention-meta";
+    meta.textContent=(own?"Tu intención":author)+" · "+(item.visibility==="shared"?"Compartida":"Privada")+" · "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium"}).format(new Date(item.created_at));
+    card.append(heading,body,meta);
+    if(own){
+      const actions=document.createElement("div");actions.className="intention-actions";
+      const edit=document.createElement("button");edit.type="button";edit.className="btn soft";edit.textContent="Editar";
+      edit.addEventListener("click",()=>{ $("intentionId").value=item.id;$("intentionTitle").value=item.title||"";$("intentionText").value=item.intention;$("intentionVisibility").value=item.visibility;$("cancelIntention").hidden=false;$("saveIntention").textContent="Guardar cambios";$("intentionStatus").textContent="Editando tu intención."; $("intentionForm").scrollIntoView({behavior:"smooth",block:"center"});});
+      const toggle=document.createElement("button");toggle.type="button";toggle.className="btn soft";toggle.textContent=item.visibility==="shared"?"Hacer privada":"Compartir";
+      toggle.addEventListener("click",async()=>{toggle.disabled=true;const {error}=await supabase.from("prayer_intentions").update({visibility:item.visibility==="shared"?"private":"shared"}).eq("id",item.id).eq("user_id",user.id);if(error){$("intentionStatus").textContent="No se pudo cambiar la visibilidad: "+error.message;toggle.disabled=false;}else{await loadIntentions();$("intentionStatus").textContent="Visibilidad actualizada.";}});
+      const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="Eliminar";
+      remove.addEventListener("click",async()=>{if(!confirm("¿Quieres eliminar esta intención?"))return;remove.disabled=true;const {error}=await supabase.from("prayer_intentions").delete().eq("id",item.id).eq("user_id",user.id);if(error){$("intentionStatus").textContent="No se pudo eliminar: "+error.message;remove.disabled=false;}else{await loadIntentions();$("intentionStatus").textContent="Intención eliminada.";}});
+      actions.append(edit,toggle,remove);card.append(actions);
+    }
+    list.append(card);
+  }
+}
+function resetIntentionForm(){
+  $("intentionForm").reset();$("intentionId").value="";$("cancelIntention").hidden=true;$("saveIntention").textContent="Guardar intención";
+}
+$("intentionForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const id=$("intentionId").value;
+  const payload={user_id:user.id,title:$("intentionTitle").value.trim(),intention:$("intentionText").value.trim(),visibility:$("intentionVisibility").value};
+  if(payload.intention.length<5){$("intentionStatus").textContent="Escribe una intención de al menos cinco caracteres.";return;}
+  const button=$("saveIntention");button.disabled=true;$("intentionStatus").textContent="Guardando intención…";
+  try{
+    const result=id
+      ? await supabase.from("prayer_intentions").update({title:payload.title,intention:payload.intention,visibility:payload.visibility}).eq("id",id).eq("user_id",user.id)
+      : await supabase.from("prayer_intentions").insert(payload);
+    if(result.error)throw result.error;
+    resetIntentionForm();await loadIntentions();$("intentionStatus").textContent="Tu intención se ha guardado.";
+  }catch(error){$("intentionStatus").textContent="No se pudo guardar: "+error.message;}
+  finally{button.disabled=false;}
+});
+$("cancelIntention").addEventListener("click",()=>{resetIntentionForm();$("intentionStatus").textContent="Edición cancelada.";});
+
 boot().catch(e=>showGate("No se pudo iniciar la aplicación: "+e.message));
