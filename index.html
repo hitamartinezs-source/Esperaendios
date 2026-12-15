@@ -400,7 +400,7 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
     <div class="daily-reference" id="dailyReadingReference"></div>
     <p id="dailyReadingSummary"></p>
     <p class="daily-reflection" id="dailyReadingReflection"></p>
-    <p class="daily-more">Pasaje seleccionado fuera del leccionario de la Eucaristía.</p>
+    <p class="daily-more">Lectura temática sobre la tentación y la libertad interior; no pertenece al leccionario diario.</p>
   </article>
   <article class="daily-card saint-card" aria-labelledby="dailySaintTitle">
     <div class="daily-kicker">Conoce a nuestros santos</div>
@@ -773,30 +773,32 @@ document.getElementById("prayerClose").addEventListener("click",()=>setPrayerOpe
 <script>
 (function(){
 const readings=[
-["Génesis 12,1-9","La llamada de Abrahán","Abrahán se pone en camino confiando en una promesa, aunque todavía no conoce el destino.","¿Qué paso de confianza puedo dar hoy, aunque no tenga todas las respuestas?"],
-["Éxodo 3,1-12","Dios llama a Moisés","En la zarza ardiente, Moisés descubre que Dios ve el sufrimiento de su pueblo y cuenta con él para liberarlo.","¿En qué situación puedo ser hoy instrumento de ayuda para alguien?"],
-["1 Samuel 3,1-10","Habla, Señor, que tu siervo escucha","El joven Samuel aprende a reconocer la voz de Dios con la ayuda de Elí.","¿Estoy dejando un momento de silencio para escuchar a Dios?"],
-["Salmo 23","El Señor es mi pastor","La imagen del pastor expresa la confianza en Dios, que guía, acompaña y sostiene incluso en los valles oscuros.","¿En qué aspecto de mi vida necesito dejarme guiar?"],
-["Salmo 27","Buscar el rostro de Dios","El salmista expresa su deseo de permanecer cerca de Dios y encontrar en Él luz y fortaleza.","¿Qué miedo puedo poner hoy delante de Dios?"],
-["Salmo 51","Un corazón renovado","Una oración sincera pide misericordia y un corazón limpio, capaz de comenzar de nuevo.","¿Hay algo que necesito reconocer y entregar a Dios?"],
-["Proverbios 3,1-12","Confiar más allá de mis propios planes","La sabiduría bíblica invita a confiar en Dios y a no apoyarse únicamente en la propia prudencia.","¿En qué decisión necesito pedir luz y consejo?"],
-["Isaías 43,1-7","No temas: eres valioso","El profeta transmite al pueblo que Dios no lo abandona y lo llama por su nombre.","¿Me creo de verdad que mi vida tiene valor para Dios?"],
-["Miqueas 6,6-8","Lo que Dios espera de nosotros","La vida creyente se concreta en practicar la justicia, amar la misericordia y caminar humildemente con Dios.","¿Cómo puedo vivir hoy la misericordia de forma concreta?"],
-["Mateo 5,1-12","Las bienaventuranzas","Jesús llama felices a quienes viven con corazón pobre, misericordioso, limpio y comprometido con la paz.","¿Qué bienaventuranza me cuesta más vivir?"],
-["Mateo 6,25-34","No vivir dominados por la preocupación","Jesús invita a confiar en el cuidado del Padre y a vivir el presente sin quedar atrapados por la ansiedad del mañana.","¿Qué preocupación puedo dejar hoy en manos de Dios?"],
-["Mateo 7,24-27","Construir sobre roca","Jesús compara la vida con una casa: escuchar sus palabras y ponerlas en práctica le da cimientos firmes.","¿Qué enseñanza de Jesús puedo convertir hoy en una acción?"],
-["Marcos 4,35-41","La tempestad y la confianza","Los discípulos sienten miedo en medio de la tormenta; Jesús les invita a confiar incluso cuando parece ausente.","¿Qué tormenta interior necesito atravesar con confianza?"],
-["Lucas 10,25-37","El buen samaritano","La parábola muestra que el prójimo es quien se acerca y actúa con compasión, más allá de diferencias y excusas.","¿Quién necesita que me acerque y no pase de largo?"],
-["Lucas 15,11-32","El padre misericordioso","La parábola presenta un amor que espera, sale al encuentro y celebra el regreso de quien se había perdido.","¿Me cuesta más aceptar el perdón o perdonar a otra persona?"],
-["Lucas 19,1-10","Jesús mira a Zaqueo","Zaqueo descubre que Jesús lo mira sin desprecio; ese encuentro transforma sus decisiones y su relación con los demás.","¿Qué tendría que cambiar en mi vida después de encontrarme con Jesús?"],
-["Juan 4,4-26","El encuentro junto al pozo","Jesús conversa con una mujer samaritana y abre un diálogo que despierta en ella una búsqueda más profunda.","¿Qué sed interior intento llenar y dónde busco saciarla?"],
-["Juan 8,1-11","Misericordia que abre un futuro","Jesús evita la condena y llama a una vida nueva, sin negar la verdad ni humillar a la persona.","¿Cómo puedo corregir sin juzgar ni despreciar?"],
-["Juan 15,1-11","Permanecer unidos a Jesús","La imagen de la vid y los sarmientos enseña que la vida cristiana nace de permanecer unidos a Cristo.","¿Qué me ayuda a mantener viva mi relación con Jesús?"],
-["Romanos 8,31-39","Nada puede separarnos del amor de Dios","Pablo proclama una esperanza firme: ninguna dificultad tiene la última palabra sobre el amor de Dios.","¿Qué dificultad necesito mirar desde esta esperanza?"],
-["1 Corintios 13,1-13","El amor es lo que permanece","Pablo describe un amor paciente, servicial y verdadero, que no busca imponerse ni guardar rencor.","¿Qué gesto concreto puede hacer hoy más paciente mi amor?"],
-["Gálatas 5,16-25","Los frutos del Espíritu","La vida guiada por el Espíritu se reconoce por el amor, la alegría, la paz, la paciencia y el dominio de uno mismo.","¿Qué fruto del Espíritu necesito cultivar especialmente?"],
-["Filipenses 4,4-9","La paz en medio de las inquietudes","Pablo anima a presentar las preocupaciones a Dios y a cuidar aquello que alimenta el bien y la paz interior.","¿Qué pensamiento bueno puedo elegir alimentar hoy?"],
-["Santiago 1,19-27","Escuchar y poner en práctica","La fe no se queda en palabras: se expresa en una escucha humilde y en obras concretas de amor.","¿Qué puedo hacer hoy para que mi fe se note en mis actos?"]
+["Génesis 4,1-16","Cuando el pecado llama a la puerta","La historia de Caín muestra cómo la envidia y la ira pueden crecer si no las reconocemos y ponemos freno a tiempo.","¿Qué sentimiento necesito reconocer hoy antes de que me domine?"],
+["Génesis 39,1-23","José elige la fidelidad","José atraviesa una tentación difícil y decide no traicionar la confianza recibida, aunque su decisión tenga consecuencias injustas para él.","¿Qué me ayuda a mantenerme fiel cuando nadie me ve?"],
+["Éxodo 17,1-7","La tentación de desconfiar","En el desierto, el pueblo duda y reclama pruebas de la presencia de Dios. La sed se convierte también en una prueba de confianza.","¿En qué momento me cuesta confiar en Dios?"],
+["Deuteronomio 8,1-10","Recordar a Dios en la abundancia y en la necesidad","El pueblo aprende que el camino del desierto pone a prueba el corazón y enseña a no olvidar a Dios cuando llegan los bienes.","¿Me acuerdo de Dios solo cuando necesito algo?"],
+["Salmo 19,8-15","Que mis palabras y pensamientos te agraden","El salmista pide ser preservado de errores ocultos y de aquello que puede dominar su voluntad.","¿Qué pensamiento o hábito está ocupando demasiado espacio en mí?"],
+["Salmo 51","Reconocer la caída y pedir un corazón nuevo","Esta oración expresa arrepentimiento sincero y confianza en la misericordia de Dios, que puede renovar el corazón.","¿Soy capaz de reconocer mis errores sin esconderme ni desesperar?"],
+["Salmo 119,9-16","Guardar la Palabra en el corazón","El salmo relaciona la fidelidad con aprender, recordar y meditar la Palabra para orientar las decisiones.","¿Qué palabra de Dios puedo llevar conmigo cuando llegue una tentación?"],
+["Proverbios 4,20-27","Custodiar el corazón","La sabiduría invita a cuidar el corazón y vigilar el camino que siguen nuestros pasos.","¿Qué situaciones me acercan al bien y cuáles me ponen en riesgo?"],
+["Eclesiástico 2,1-11","Mantenerse firme en la prueba","El texto anima a preparar el corazón para la prueba, permanecer unidos a Dios y confiar en su misericordia.","¿Qué puedo hacer para no alejarme de Dios cuando algo se complica?"],
+["Mateo 4,1-11","Jesús es tentado en el desierto","Jesús afronta las tentaciones sin abandonar su confianza en el Padre y responde desde la Palabra de Dios.","¿Qué mentira suele acompañar mis tentaciones y qué verdad puede responderle?"],
+["Mateo 5,27-30","Cuidar la mirada y el corazón","Jesús invita a ir a la raíz de las decisiones y a tomar en serio aquello que alimenta el deseo y puede apartarnos del amor.","¿Qué debo apartar de mi vida para cuidar mejor mi corazón?"],
+["Mateo 6,13","Pedir ayuda ante la tentación","En el Padrenuestro, Jesús enseña a pedir al Padre que nos sostenga en la prueba y nos libre del mal.","¿Pido ayuda a Dios antes de sentirme vencido?"],
+["Mateo 26,36-41","Velad y orad","En Getsemaní, Jesús invita a sus discípulos a velar y orar para no caer en la tentación, reconociendo la fragilidad humana.","¿Qué momento del día necesito convertir en un momento de oración?"],
+["Marcos 9,42-50","Evitar lo que nos hace caer","Jesús utiliza imágenes fuertes para enseñar que debemos actuar con decisión frente a aquello que nos conduce al pecado.","¿Qué límite concreto puedo poner para proteger mi libertad?"],
+["Lucas 4,1-13","Responder a la tentación con la Palabra","Jesús atraviesa el desierto y rechaza propuestas que lo apartarían de su misión y de la confianza en el Padre.","¿Qué palabra bíblica puedo recordar cuando aparezca una tentación?"],
+["Lucas 22,31-34","La fragilidad de Pedro","Jesús conoce la debilidad de Pedro, reza por él y le anuncia que podrá fortalecer a sus hermanos después de volver.","¿Creo que puedo volver a empezar después de una caída?"],
+["Juan 8,1-11","No quedarse atrapado en la culpa","Jesús no justifica el pecado, pero tampoco reduce a la persona a su error: ofrece misericordia y una invitación a cambiar de vida.","¿Sé aceptar la misericordia y dar un paso nuevo?"],
+["Romanos 6,12-14","No dejar que el pecado gobierne","Pablo anima a no entregar la propia vida a aquello que esclaviza, sino a ponerse al servicio del bien.","¿Qué hábito está debilitando mi libertad?"],
+["Romanos 7,14-25","La lucha interior","Pablo describe la tensión de querer hacer el bien y experimentar, a la vez, una fuerza que empuja en otra dirección.","¿A quién puedo pedir ayuda para no luchar solo?"],
+["Romanos 8,1-13","Vivir guiados por el Espíritu","La vida en el Espíritu abre un camino de libertad y permite no quedar encerrados en los impulsos que nos dañan.","¿Qué decisión pequeña puede ayudarme hoy a elegir el bien?"],
+["1 Corintios 10,12-13","La tentación no tiene la última palabra","Pablo invita a la humildad, a no confiarse demasiado y a recordar que Dios ofrece ayuda para atravesar la prueba.","¿Cuál puede ser mi salida concreta cuando aparezca una tentación?"],
+["Gálatas 5,16-25","Elegir los frutos del Espíritu","Pablo contrapone los impulsos que destruyen la comunión con los frutos del Espíritu: amor, paz, paciencia y dominio de uno mismo.","¿Qué fruto del Espíritu necesito pedir y practicar hoy?"],
+["Efesios 6,10-18","La armadura de Dios","La imagen de la armadura recuerda que la vida cristiana necesita verdad, justicia, fe, oración y perseverancia.","¿Qué herramienta espiritual estoy descuidando: oración, comunidad, verdad o confianza?"],
+["Santiago 1,12-18","La prueba y la responsabilidad","Santiago anima a perseverar en la prueba y recuerda que Dios es fuente de todo bien; no debemos culparlo de nuestras decisiones.","¿Qué responsabilidad puedo asumir hoy sin excusarme?"],
+["Santiago 4,7-10","Resistir y acercarse a Dios","El texto une dos movimientos: resistir aquello que nos aparta de Dios y acercarnos humildemente a Él.","¿Qué paso concreto puedo dar hoy para acercarme a Dios?"],
+["1 Pedro 5,6-10","Mantenerse alerta y firmes en la fe","Pedro invita a confiar las preocupaciones a Dios, mantenerse sobrios y firmes, y recordar que no estamos solos en la prueba.","¿Qué preocupación necesito entregar y con quién puedo compartir mi lucha?"]
 ];
 const saints=[
 ["San José","Esposo de María y custodio de Jesús, los Evangelios lo presentan como un hombre justo que acoge la voluntad de Dios y cuida de su familia con discreción.","Humildad, fidelidad y trabajo cotidiano.","Memoria: 19 de marzo."],
@@ -849,19 +851,15 @@ function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return 
 function seasonFor(d){
  const y=d.getUTCFullYear(),easter=easterSunday(y),ash=addDays(easter,-46),pentecost=addDays(easter,49);
  const christmasStart=new Date(Date.UTC(y,11,25));
- const nextChristmas=new Date(Date.UTC(y+1,11,25));
- const lastSundayBeforeChristmas=addDays(nextChristmas,-((nextChristmas.getUTCDay()+7)%7));
- const adventStart=addDays(lastSundayBeforeChristmas,-21);
+ const adventBoundary=new Date(Date.UTC(y,10,27));
+ const adventStart=addDays(adventBoundary,(7-adventBoundary.getUTCDay())%7);
  const baptism=new Date(Date.UTC(y,0,7));
  baptism.setUTCDate(baptism.getUTCDate()+((7-baptism.getUTCDay())%7));
- const ordinaryStart=addDays(baptism,1);
- if(d>=christmasStart&&d<new Date(Date.UTC(y+1,0,7)))return "Tiempo de Navidad";
+ const christmasEnd=addDays(baptism,1);
+ if(d>=christmasStart||d<christmasEnd&&d.getUTCMonth()===0)return "Tiempo de Navidad";
  if(d>=ash&&d<easter)return "Cuaresma";
  if(d>=easter&&d<=pentecost)return "Tiempo de Pascua";
  if(d>=adventStart&&d<christmasStart)return "Adviento";
- const previousChristmas=new Date(Date.UTC(y-1,11,25));
- if(d>=previousChristmas&&d<new Date(Date.UTC(y,0,7)))return "Tiempo de Navidad";
- if(d>=new Date(Date.UTC(y,0,7))&&d<ordinaryStart)return "Tiempo de Navidad";
  return "Tiempo Ordinario";
 }
 document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
