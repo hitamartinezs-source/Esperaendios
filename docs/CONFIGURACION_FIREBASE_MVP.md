@@ -84,6 +84,7 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 6. Antes de entrar, el miembro debe aceptar que los estados y estadísticas serán visibles para los miembros activos del grupo.
 7. Cada miembro puede registrar cada día como `fall` (He caído), `clear` (No he caído) o dejarlo sin documento (Sin registrar). Puede consultar todos los calendarios, pero solo crear, cambiar o borrar los registros de su propio calendario.
 8. Las estadísticas distinguen caídas anotadas, días sin caída anotados y rachas de días consecutivos marcados expresamente como `clear`. Un día vacío nunca aumenta la racha.
+9. Las solicitudes de apoyo se guardan en `helpRequests/{memberId}`: el miembro crea y retira únicamente su propio documento; los miembros activos pueden leer las solicitudes del grupo. Solo se almacena el nombre visible, el identificador y la fecha. La notificación es en directo dentro de la aplicación abierta; no es una notificación push.
 
 **Importante:** la sesión anónima queda vinculada al dispositivo/navegador. La aplicación ya incluye un panel para generar un código temporal de un solo uso, válido durante 30 minutos, que permite vincular otro dispositivo mientras se conserva acceso desde el dispositivo original. No borres los datos del navegador ni cambies de móvil antes de preparar otro acceso. No hay recuperación por correo o contraseña.
 
