@@ -487,6 +487,39 @@ html[data-theme=dark] #muralSection .mural-content{color:#e8ece5}
   #muralSection .mural-form{padding:14px}
   #muralSection #muralSubmit{width:100%}
 }
+
+/* Espera en Dios · collage artístico por secciones */
+:root{--mural-art:url("https://neocatechumenaleiter.org/wp-content/uploads/2026/07/Camino_Neocatecumenal_Pinturas_Catedral_Almudena_Madrid_Kiko_Arguello.jpg");}
+.hero{
+ background-image:linear-gradient(90deg,rgba(17,31,52,.97) 0%,rgba(23,42,67,.83) 44%,rgba(23,42,67,.24) 100%),var(--mural-art);
+ background-size:cover;background-position:center 42%;
+}
+.hero-art{display:none}
+.daily-card,.help-center,.calendar-card,.stats-card,.prayer-section,#muralSection{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.daily-card:before,.help-center:before,.calendar-card:before,.stats-card:before,.prayer-section:before,#muralSection:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(135deg,rgba(255,250,240,.94),rgba(255,250,240,.84)),var(--mural-art);
+ background-size:cover;background-position:center;
+ opacity:1;
+}
+.daily-card:before{background-position:15% 30%;transform:scale(1.02)}
+.daily-card.saint-card:before{background-image:linear-gradient(135deg,rgba(23,40,64,.91),rgba(23,40,64,.78)),var(--mural-art);background-position:75% 42%}
+.help-center:before{background-image:linear-gradient(110deg,rgba(255,249,238,.93),rgba(255,249,238,.80)),var(--mural-art);background-position:30% 55%}
+.calendar-card:before{background-image:linear-gradient(145deg,rgba(255,250,240,.95),rgba(255,250,240,.84)),var(--mural-art);background-position:52% 25%}
+.stats-card:before{background-image:linear-gradient(145deg,rgba(248,242,230,.93),rgba(248,242,230,.82)),var(--mural-art);background-position:80% 60%}
+.prayer-section:before{background-image:linear-gradient(145deg,rgba(255,249,238,.92),rgba(255,249,238,.82)),var(--mural-art);background-position:5% 70%}
+#muralSection:before{background-image:linear-gradient(145deg,rgba(249,246,237,.93),rgba(249,246,237,.84)),var(--mural-art);background-position:65% 45%}
+.daily-card>* , .help-center>* , .calendar-card>* , .stats-card>* , .prayer-section>* , #muralSection>*{position:relative}
+html[data-theme=dark] .daily-card:before,html[data-theme=dark] .help-center:before,html[data-theme=dark] .calendar-card:before,html[data-theme=dark] .stats-card:before,html[data-theme=dark] .prayer-section:before,html[data-theme=dark] #muralSection:before{
+ background-image:linear-gradient(135deg,rgba(25,34,29,.92),rgba(25,34,29,.84)),var(--mural-art);
+}
+@media(max-width:760px){
+ .hero{background-position:58% center}
+ .daily-card:before,.help-center:before,.calendar-card:before,.stats-card:before,.prayer-section:before,#muralSection:before{background-position:center}
+}
+
 </style>
 </head>
 <body>
