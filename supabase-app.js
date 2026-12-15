@@ -152,8 +152,18 @@ $("requestHelpBtn").addEventListener("click",async()=>{
   else $("helpStatus").textContent="Solicitud enviada. Tus hermanos podrán verla cuando abran la aplicación.";
 });
 $("resolveHelpBtn").addEventListener("click",async()=>{
-  const {error}=await supabase.from("help_requests").delete().eq("user_id",user.id);
-  if(error)$("helpStatus").textContent="No se pudo retirar la solicitud: "+error.message;
+  const button=$("resolveHelpBtn");
+  button.disabled=true;
+  $("helpStatus").textContent="Retirando tu solicitud…";
+  try{
+    const {error}=await supabase.from("help_requests").delete().eq("user_id",user.id);
+    if(error)throw error;
+    await loadGroup();
+    $("helpStatus").textContent="Has retirado tu solicitud. Nos alegramos de que estés mejor.";
+  }catch(e){
+    $("helpStatus").textContent="No se pudo retirar la solicitud: "+e.message;
+    button.disabled=false;
+  }
 });
 $("calendarMemberSelect").addEventListener("change",event=>{
   selectedMemberId=event.target.value;refreshCalendar();
