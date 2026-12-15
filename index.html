@@ -1483,7 +1483,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
  const move=(id,target)=>{const el=document.getElementById(id);if(el)panels[target].append(el);};
  ["welcomeTitle"].forEach(()=>{});
  const hero=main.querySelector(".hero");if(hero)panels.home.append(hero);
- move("dailyDiscovery","home");move("dailyLiturgicalSeason","home");move("home-shortcuts","home");move("helpPanel","home");
+ move("dailyDiscovery","home");move("dailyLiturgicalSeason","home");const shortcuts=main.querySelector(".home-shortcuts");if(shortcuts)panels.home.append(shortcuts);move("helpPanel","home");
  move("muralSection","mural");
  const prayer=document.getElementById("prayerSection");if(prayer){prayer.hidden=false;panels.prayer.append(prayer);}
  const layout=main.querySelector(".layout");if(layout)panels.calendar.append(layout);
@@ -1502,7 +1502,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
   document.body.dataset.appView=id;
   history.replaceState(null,"",location.pathname+location.search+"#"+(id==="home"?"":id));
   const prayerToggle=document.getElementById("prayerToggle");
-  if(id==="prayer" && prayerToggle) prayerToggle.setAttribute("aria-expanded","true");
+  if(id==="prayer"){const prayerPanel=document.getElementById("prayerSection");if(prayerPanel)prayerPanel.hidden=false;if(prayerToggle)prayerToggle.setAttribute("aria-expanded","true");}
  }
  oldTabs.querySelector('[data-view="home"]').classList.add("active");
  select(location.hash==="#muralSection"?"mural":(["calendar","prayer","mural","community"].includes(location.hash.slice(1))?location.hash.slice(1):"home"));
@@ -1511,7 +1511,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
  main.querySelectorAll('.shortcut-card[href="#groupOverview"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("community");}));
  main.querySelectorAll('.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
  const prayerToggle=document.getElementById("prayerToggle");
- if(prayerToggle) prayerToggle.addEventListener("click",()=>select("prayer"));
+ if(prayerToggle) prayerToggle.addEventListener("click",()=>select("prayer"));const prayerClose=document.getElementById("prayerClose");if(prayerClose)prayerClose.addEventListener("click",()=>select("home"));
 })();
 
 </script>
