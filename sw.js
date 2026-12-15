@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v25";
+const CACHE_NAME = "espera-en-dios-static-v26";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,37 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+
+self.addEventListener("push", (event) => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch (_) {}
+  const title = payload.title || "Espera en Dios";
+  const options = {
+    body: payload.body || "Un hermano necesita acompañamiento. Dedícale una oración.",
+    icon: "./icons/icon.svg?v=16",
+    badge: "./icons/icon.svg?v=16",
+    tag: payload.tag || "espera-en-dios-help",
+    renotify: true,
+    data: { url: payload.url || "./" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "./", self.registration.scope).href;
+  event.waitUntil((async () => {
+    const clientsList = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of clientsList) {
+      if (client.url.startsWith(self.registration.scope) && "focus" in client) {
+        await client.focus();
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
