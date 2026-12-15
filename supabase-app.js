@@ -129,15 +129,29 @@ form.addEventListener("submit",async event=>{
   const name=$("displayName").value.trim();
   if(name.length<2||name.length>40){status.textContent="El nombre debe tener entre 2 y 40 caracteres.";return;}
   if(!$("sharingConsent").checked){status.textContent="Debes aceptar la visibilidad de los registros del grupo.";return;}
-  submit.disabled=true;status.textContent="Enviando solicitud…";
+  submit.disabled=true;status.textContent="Comprobando tu acceso…";
   try{
-    const {data:{user:created},error:authError}=await supabase.auth.signInAnonymously();
-    if(authError)throw authError;
-    user=created;
+    // Reutiliza siempre la sesión existente. Nunca crea otra cuenta al volver a pulsar.
+    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(sessionData.session?.user){
+      user=sessionData.session.user;
+      const {data:existing,error:lookupError}=await supabase.from("profiles").select("*").eq("id",user.id).maybeSingle();
+      if(lookupError)throw lookupError;
+      if(existing){
+        await loadGroup();
+        await startRealtime();
+        return;
+      }
+    }else{
+      const {data:{user:created},error:authError}=await supabase.auth.signInAnonymously();
+      if(authError)throw authError;
+      user=created;
+    }
+    status.textContent="Enviando solicitud…";
     const {error}=await supabase.from("profiles").insert({id:user.id,display_name:name});
     if(error)throw error;
     await loadGroup();
-    if(profile?.status!=="approved")status.textContent="Solicitud enviada. Para que el administrador te dé el primer acceso, comparte este identificador con él: "+user.id;
     await startRealtime();
   }catch(e){
     status.textContent=e.message?.includes("anonymous")||e.message?.includes("Anonymous")
