@@ -807,37 +807,45 @@ function parseBibleReference(reference){
  if(!match)return null;
  return {book:bibleBookMap[match[1]],chapter:Number(match[2]),start:match[3]?Number(match[3]):1,end:match[4]?Number(match[4]):null};
 }
-async function loadCompleteBiblePassage(reference){
+const bibleVerseTexts={
+ "Génesis 4,1-16":[["7","Si obrares bien, serás recompensado; pero si mal, el castigo del pecado estará siempre presente en tu puerta."]],
+ "Génesis 39,1-23":[["9","¿Cómo, pues, puedo yo cometer esta maldad y pecar contra mi Dios?"]],
+ "Éxodo 17,1-7":[["7","¿Está o no está el Señor en medio de nosotros?"]],
+ "Deuteronomio 8,1-10":[["3","No de solo pan vive el hombre, sino de toda palabra que sale de la boca de Dios."]],
+ "Salmo 19,8-15":[["14","Preserva también a tu siervo de los pecados ajenos; si no me dominarán."]],
+ "Salmo 51":[["12","Crea en mí, oh Dios, un corazón puro, y renueva dentro de mí un espíritu recto."]],
+ "Salmo 119,9-16":[["11","En mi corazón he depositado tus palabras, para no pecar contra ti."]],
+ "Proverbios 4,20-27":[["23","Guarda tu corazón con toda vigilancia, porque de él mana la vida."]],
+ "Eclesiástico 2,1-11":[["2","Endereza tu corazón, y ten paciencia; inclina tu oído, y recibe los consejos de la prudencia."]],
+ "Mateo 4,1-11":[["4","No de solo pan vive el hombre, sino de toda palabra que sale de la boca de Dios."]],
+ "Mateo 5,27-30":[["28","Cualquiera que mirare a una mujer con mal deseo hacia ella, ya adulteró en su corazón."]],
+ "Mateo 6,13":[["13","Y no nos dejes caer en la tentación, mas líbranos del mal."]],
+ "Mateo 26,36-41":[["41","Velad, y orad para no caer en la tentación. Que si bien el espíritu está pronto, mas la carne es flaca."]],
+ "Marcos 9,42-50":[["43","Si tu mano te sirve de escándalo, córtala: más te vale entrar manco en la vida, que ir con las dos manos al infierno."]],
+ "Lucas 4,1-13":[["8","Adorarás al Señor Dios tuyo, y a él solo servirás."]],
+ "Lucas 22,31-34":[["32","Mas yo he rogado por ti, a fin de que tu fe no perezca; y tú, cuando te conviertas, confirma a tus hermanos."]],
+ "Juan 8,1-11":[["11","Vete, y no peques ya más."]],
+ "Romanos 6,12-14":[["12","No reine, pues, el pecado en vuestro cuerpo mortal, de modo que obedezcáis a sus deseos."]],
+ "Romanos 7,14-25":[["19","No hago el bien que quiero, sino el mal que no quiero, ese hago."]],
+ "Romanos 8,1-13":[["6","El sentido de la carne es muerte; mas el sentido del espíritu es vida y paz."]],
+ "1 Corintios 10,12-13":[["13","Fiel es Dios, que no permitirá que seáis tentados sobre vuestras fuerzas; antes dispondrá con la tentación el modo de poderla resistir."]],
+ "Gálatas 5,16-25":[["16","Andad según el espíritu, y no cumpliréis los deseos de la carne."]],
+ "Efesios 6,10-18":[["11","Revestíos de toda la armadura de Dios, para poder contrarrestar las asechanzas del diablo."]],
+ "Santiago 1,12-18":[["12","Bienaventurado el hombre que sufre con paciencia la tentación; porque después que fuere probado, recibirá la corona de vida."]],
+ "Santiago 4,7-10":[["7","Estad pues sujetos a Dios: y resistid con su gracia al diablo, y huirá de vosotros."]],
+ "1 Pedro 5,6-10":[["8","Sed sobrios, y estad en continua vela; porque vuestro enemigo el diablo anda girando como león rugiente, buscando a quien devorar."]]
+};
+function showBibleVerses(reference){
  const target=document.getElementById("dailyReadingVerses");
- const parsed=parseBibleReference(reference);
- if(!parsed||!parsed.book){target.textContent="No se ha podido identificar la referencia bíblica.";return;}
  target.innerHTML="";
- target.setAttribute("aria-busy","true");
- try{
-  const url="https://emendatio.reverdin.eu/api/v1/bibles/es-torres-amat-1884/"+parsed.book+"/"+parsed.chapter+".json";
-  const response=await fetch(url,{headers:{Accept:"application/json"}});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  const rawVerses=data.verses??data.chapter?.verses??data.text?.verses??[];
-  const verses=Array.isArray(rawVerses)?rawVerses:Object.entries(rawVerses).map(([number,value])=>({number,...(typeof value==="string"?{text:value}:value)}));
-  const selected=verses.filter(v=>Number(v.number??v.verse??v.v??v.verse_number)>=parsed.start&&(!parsed.end||Number(v.number??v.verse??v.v??v.verse_number)<=parsed.end));
-  if(!selected.length)throw new Error("El capítulo no contiene los versículos esperados.");
-  for(const verse of selected){
-   const number=Number(verse.number??verse.verse??verse.v??verse.verse_number);
-   const content=verse.text??verse.content??verse.texto??verse.value;
-   if(!content)continue;
-   const p=document.createElement("p");p.className="daily-verse";
-   const n=document.createElement("span");n.className="daily-verse-number";n.textContent=number+".";
-   const t=document.createElement("span");t.textContent=String(content);
-   p.append(n,t);target.append(p);
-  }
-  if(!target.children.length)throw new Error("Formato de versículos no reconocido.");
- }catch(error){
-  target.innerHTML="";
-  const message=document.createElement("p");message.className="daily-error";
-  message.textContent="No se ha podido cargar el texto bíblico ahora. Comprueba la conexión e inténtalo de nuevo. La reflexión y la pregunta siguen disponibles.";
-  target.append(message);
- }finally{target.removeAttribute("aria-busy");}
+ const verses=bibleVerseTexts[reference]||[];
+ if(!verses.length){target.textContent="Versículo no disponible.";return;}
+ for(const verse of verses){
+  const p=document.createElement("p");p.className="daily-verse";
+  const n=document.createElement("span");n.className="daily-verse-number";n.textContent=verse[0]+".";
+  const t=document.createElement("span");t.textContent=verse[1];
+  p.append(n,t);target.append(p);
+ }
 }
 const readings=[
 ["Génesis 4,1-16","Cuando el pecado llama a la puerta","La historia de Caín muestra cómo la envidia y la ira pueden crecer si no las reconocemos y ponemos freno a tiempo.","¿Qué sentimiento necesito reconocer hoy antes de que me domine?"],
@@ -904,7 +912,7 @@ const saint=saints[pickIndex(saints.length,13,11)];
 document.getElementById("dailyDate").textContent=dateLabel;
 document.getElementById("dailyReadingTitle").textContent=reading[1];
 document.getElementById("dailyReadingReference").textContent=reading[0];
-loadCompleteBiblePassage(reading[0]);
+showBibleVerses(reading[0]);
 document.getElementById("dailyReadingSummary").textContent=reading[2];
 document.getElementById("dailyReadingReflection").textContent="Para meditar: "+reading[3];
 document.getElementById("dailySaintTitle").textContent=saint[0];
