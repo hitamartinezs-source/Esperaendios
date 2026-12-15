@@ -1,12 +1,12 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v8";
+const CACHE_NAME = "espera-en-dios-static-v9";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./firebase-config.js",
-  "./firebase-app.js",
+  "./supabase-config.js",
+  "./supabase-app.js",
   "./icons/icon.svg"
 ];
 
@@ -55,8 +55,8 @@ self.addEventListener("fetch", (event) => {
 
   // Los módulos de acceso y la configuración pública deben actualizarse
   // desde la red en cada visita; si no hay conexión, se usa la última copia.
-  const networkFirst = url.pathname.endsWith("/firebase-app.js")
-    || url.pathname.endsWith("/firebase-config.js");
+  const networkFirst = url.pathname.endsWith("/supabase-app.js")
+    || url.pathname.endsWith("/supabase-config.js");
 
   if (networkFirst) {
     event.respondWith(
