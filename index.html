@@ -272,7 +272,7 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
     const count=document.createElement('p');count.textContent=summary.falls+' caídas anotadas · '+summary.clears+' días sin caída anotados';
     const last=document.createElement('p');last.textContent=summary.lastFall?'Última caída: '+dateLabel(summary.lastFall):'Sin caídas registradas';
     const button=document.createElement('button');button.type='button';button.className='btn soft';button.textContent='Ver calendario';
-    button.addEventListener('click',()=>window.ESPERA_SELECT_MEMBER?.(entry.id));
+    button.addEventListener('click',()=>{window.ESPERA_SELECT_MEMBER?.(entry.id);$('calendarMemberSelect').value=entry.id;$('calendarGrid').scrollIntoView({behavior:'smooth',block:'center'});});
     card.append(title,streak,count,last,button);list.append(card);
   }
 };
