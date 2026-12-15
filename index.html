@@ -296,6 +296,39 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shortcut-card{transition:none}}
 
+
+/* Oración: contenido tradicional y herramientas de oración */
+.prayer-section{margin:22px 0 20px;scroll-margin-top:95px}
+.prayer-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:17px}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.prayer-tile{background:#f5efe3;border:1px solid #e6dac5;border-radius:16px;padding:15px}
+.prayer-tile h3{margin:0 0 5px;font-size:19px}
+.prayer-tile p{font-size:12px;color:#777d83;margin:0}
+.prayer-library{display:grid;gap:10px;margin-top:12px}
+.prayer-library details{border:1px solid #e6dccb;background:#fffdf8;border-radius:13px;padding:13px 15px}
+.prayer-library summary{cursor:pointer;font:18px Georgia,serif;color:#304967}
+.prayer-text{font:16px/1.7 Georgia,serif;white-space:pre-line;margin:12px 0;color:#35465a}
+.prayer-latin{font-style:italic;color:#76684f}
+.prayer-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rosary-box{margin-top:17px;padding:19px;border:1px solid #e5d8c2;border-radius:17px;background:linear-gradient(145deg,#f6efe2,#fffaf1)}
+.rosary-progress{height:7px;background:#e6ddcd;border-radius:20px;overflow:hidden;margin:12px 0}
+.rosary-progress span{display:block;height:100%;width:0;background:#bd9659;transition:width .2s}
+.rosary-step{font:21px Georgia,serif;color:#2d4664;margin:8px 0}
+.rosary-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.intention-form{display:grid;gap:10px;margin:15px 0;padding:16px;border:1px solid #e6dccb;background:#fffdf8;border-radius:15px}
+.intention-form label{font-size:12px;font-weight:750;color:#5e6570}
+.intention-form input,.intention-form textarea,.intention-form select{width:100%;padding:11px 12px;border:1px solid #ded5c6;border-radius:10px;background:#fff;color:#26384d;font:inherit}
+.intention-form textarea{min-height:88px;resize:vertical}
+.intention-list{display:grid;gap:10px;margin-top:13px}
+.intention-item{border:1px solid #e6dccb;border-radius:14px;padding:14px;background:#fffdf8}
+.intention-item h4{font:18px Georgia,serif;margin:0 0 6px;color:#304967}
+.intention-item p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.intention-meta{font-size:11px;color:#777d83}
+.intention-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.intention-actions button{font-size:12px;padding:8px 11px}
+.intention-empty{font-size:13px;color:#777d83;padding:12px 0}
+@media(max-width:760px){.prayer-grid{grid-template-columns:1fr}.prayer-columns{grid-template-columns:1fr}.prayer-intro{display:block}.prayer-section{margin:15px 0}.rosary-box{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -347,6 +380,10 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
     <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
     <span><strong>Mi seguimiento</strong><small>Reconoce tu camino</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
   </a>
+  <a class="shortcut-card" href="#prayerSection">
+    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M12 5v10m-3-5h6"/></svg></span>
+    <span><strong>Oración</strong><small>Rezar y ponerlo todo en manos de Dios</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
+  </a>
 </section>
 <section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
   <div class="help-heading">
@@ -363,6 +400,65 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
   <p class="muted" id="helpStatus" role="status" aria-live="polite">Las solicitudes aparecen aquí para los miembros que tengan la aplicación abierta.</p>
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
 </section>
+
+<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle">
+  <div class="prayer-intro">
+    <div><div class="eyebrow">Un momento con Dios</div><h2 id="prayerTitle">Oración</h2><p class="muted">Haz silencio, encuentra una oración y presenta al Señor aquello que llevas en el corazón.</p></div>
+    <span class="pill">Tu espacio de oración</span>
+  </div>
+  <div class="prayer-grid">
+    <article class="prayer-tile"><h3>Oraciones tradicionales</h3><p>Textos en español y latín para rezar y aprender.</p></article>
+    <article class="prayer-tile"><h3>Rosario guiado</h3><p>Los misterios y las oraciones, paso a paso.</p></article>
+    <article class="prayer-tile"><h3>Mis intenciones</h3><p>Privadas o compartidas con la comunidad.</p></article>
+  </div>
+  <div class="prayer-columns">
+    <div>
+      <h3>Oraciones tradicionales</h3>
+      <div class="prayer-library">
+        <details><summary>Padre Nuestro</summary><div class="prayer-text">Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</div><div class="prayer-text prayer-latin">Pater noster, qui es in caelis: sanctificetur nomen tuum; adveniat regnum tuum; fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie; et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris; et ne nos inducas in tentationem, sed libera nos a malo. Amen.</div></details>
+        <details><summary>Ave María</summary><div class="prayer-text">Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</div><div class="prayer-text prayer-latin">Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.</div></details>
+        <details><summary>Gloria</summary><div class="prayer-text">Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</div><div class="prayer-text prayer-latin">Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.</div></details>
+        <details><summary>Credo de los Apóstoles</summary><div class="prayer-text">Creo en Dios, Padre todopoderoso, creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.</div></details>
+        <details><summary>Ángelus</summary><div class="prayer-text">El ángel del Señor anunció a María. —Y concibió por obra del Espíritu Santo.
+Dios te salve, María…
+He aquí la esclava del Señor. —Hágase en mí según tu palabra.
+Dios te salve, María…
+Y el Verbo de Dios se hizo carne. —Y habitó entre nosotros.
+Dios te salve, María…
+Ruega por nosotros, santa Madre de Dios. —Para que seamos dignos de alcanzar las promesas de Jesucristo.
+Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos conocido por el anuncio del ángel la encarnación de tu Hijo Jesucristo, lleguemos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo, nuestro Señor. Amén.</div></details>
+        <details><summary>Oración de la mañana</summary><div class="prayer-text">Señor, gracias por este nuevo día. Acompaña mis pensamientos, palabras y obras. Enséñame a amar, a servir y a elegir el bien. Que hoy camine en tu presencia y confíe en tu misericordia. Amén.</div></details>
+        <details><summary>Oración de la noche</summary><div class="prayer-text">Señor, al terminar este día me pongo en tus manos. Gracias por lo recibido y perdón por aquello en lo que no he amado. Cuida a quienes sufren, concede descanso a quienes lo necesitan y renueva mi corazón para mañana. Amén.</div></details>
+      </div>
+    </div>
+    <div>
+      <h3>Rezar el Rosario</h3>
+      <div class="rosary-box" id="rosaryGuide">
+        <p class="muted" id="rosaryMysteryDay">Cinco misterios para acompañar la vida de Jesús y María.</p>
+        <div class="rosary-step" id="rosaryStepTitle">Comenzar el Rosario</div>
+        <p id="rosaryStepText" class="muted">Haz la señal de la cruz. Después, reza el Credo, un Padre Nuestro y tres Ave Marías.</p>
+        <div class="rosary-progress"><span id="rosaryProgress"></span></div>
+        <p class="intention-meta" id="rosaryCounter">Preparación · 0 de 6 pasos</p>
+        <div class="rosary-actions"><button class="btn" id="rosaryNext" type="button">Comenzar</button><button class="btn soft" id="rosaryReset" type="button">Reiniciar</button></div>
+      </div>
+      <div class="notice">Misterios: gozosos (lunes y sábado), luminosos (jueves), dolorosos (martes y viernes) y gloriosos (miércoles y domingo).</div>
+    </div>
+  </div>
+  <div class="divider" style="height:1px;background:#e6dccb;margin:24px 0"></div>
+  <div>
+    <div class="row-between"><div><h3>Mis intenciones</h3><p class="muted">Puedes guardarlas solo para ti o compartirlas para que la comunidad las tenga presentes en su oración.</p></div><span class="pill">Sin comentarios</span></div>
+    <form class="intention-form" id="intentionForm">
+      <input type="hidden" id="intentionId">
+      <div><label for="intentionTitle">Título (opcional)</label><input id="intentionTitle" maxlength="80" placeholder="Por mi familia, por un amigo…"></div>
+      <div><label for="intentionText">¿Por qué quieres rezar?</label><textarea id="intentionText" minlength="5" maxlength="1000" required placeholder="Escribe aquí tu intención…"></textarea></div>
+      <div><label for="intentionVisibility">Visibilidad</label><select id="intentionVisibility"><option value="private">Privada · Solo yo</option><option value="shared">Compartida · Toda la comunidad puede leerla</option></select></div>
+      <div class="intention-actions"><button class="btn" id="saveIntention" type="submit">Guardar intención</button><button class="btn soft" id="cancelIntention" type="button" hidden>Cancelar edición</button></div>
+      <p class="intention-meta" id="intentionStatus" role="status" aria-live="polite">Las intenciones compartidas solo se pueden leer; no tienen comentarios ni respuestas.</p>
+    </form>
+    <div class="intention-list" id="intentionList" aria-live="polite"><p class="intention-empty">Cargando tus intenciones…</p></div>
+  </div>
+</section>
+
 <div class="layout">
 <div class="card calendar-card" id="calendarSection">
   <div class="row-between"><div><h2>Calendario compartido</h2><p class="muted">Cada hermano registra su día. Todos los miembros pueden consultar los calendarios del grupo.</p></div><span class="pill" id="calendarMode">Calendario personal</span></div>
@@ -578,6 +674,44 @@ window.ESPERA_HELP_ERROR=message=>{$('helpStatus').textContent=message};
 window.ESPERA_REMOTE_ERROR=message=>{$('calendarStatus').textContent=message};
 })();
 </script>
+
+<script>
+(function(){
+const days={
+  0:["Misterios gloriosos",["La Resurrección del Señor","La Ascensión del Señor","La venida del Espíritu Santo","La Asunción de la Virgen María","La Coronación de María"]],
+  1:["Misterios gozosos",["La Anunciación del ángel a María","La Visitación de María a Isabel","El nacimiento de Jesús","La presentación de Jesús en el templo","El Niño Jesús perdido y hallado en el templo"]],
+  2:["Misterios dolorosos",["La oración de Jesús en el huerto","La flagelación del Señor","La coronación de espinas","Jesús carga con la cruz","La crucifixión y muerte de Jesús"]],
+  3:["Misterios gloriosos",["La Resurrección del Señor","La Ascensión del Señor","La venida del Espíritu Santo","La Asunción de la Virgen María","La Coronación de María"]],
+  4:["Misterios luminosos",["El Bautismo de Jesús en el Jordán","Las bodas de Caná","El anuncio del Reino de Dios","La Transfiguración del Señor","La institución de la Eucaristía"]],
+  5:["Misterios dolorosos",["La oración de Jesús en el huerto","La flagelación del Señor","La coronación de espinas","Jesús carga con la cruz","La crucifixión y muerte de Jesús"]],
+  6:["Misterios gozosos",["La Anunciación del ángel a María","La Visitación de María a Isabel","El nacimiento de Jesús","La presentación de Jesús en el templo","El Niño Jesús perdido y hallado en el templo"]]
+};
+const steps=[
+ ["Preparación","Haz la señal de la cruz. Reza el Credo, un Padre Nuestro y tres Ave Marías."],
+ ["Primer misterio","Anuncia el primer misterio. Reza un Padre Nuestro, diez Ave Marías y un Gloria."],
+ ["Segundo misterio","Anuncia el segundo misterio. Reza un Padre Nuestro, diez Ave Marías y un Gloria."],
+ ["Tercer misterio","Anuncia el tercer misterio. Reza un Padre Nuestro, diez Ave Marías y un Gloria."],
+ ["Cuarto misterio","Anuncia el cuarto misterio. Reza un Padre Nuestro, diez Ave Marías y un Gloria."],
+ ["Quinto misterio","Anuncia el quinto misterio. Reza un Padre Nuestro, diez Ave Marías y un Gloria."],
+ ["Conclusión","Reza la Salve y termina con la señal de la cruz."]
+];
+let current=0;
+const day=days[new Date().getDay()];
+const title=document.getElementById("rosaryStepTitle"),text=document.getElementById("rosaryStepText"),counter=document.getElementById("rosaryCounter"),progress=document.getElementById("rosaryProgress"),next=document.getElementById("rosaryNext");
+document.getElementById("rosaryMysteryDay").textContent=day[0]+" · "+day[1].join(" · ");
+function render(){
+ const step=steps[current];title.textContent=step[0];
+ text.textContent=current>=1&&current<=5?day[1][current-1]+". "+step[1]:step[1];
+ counter.textContent=(current===0?"Preparación":current===6?"Conclusión":"Misterio "+current+" de 5")+" · "+(current+1)+" de 7 pasos";
+ progress.style.width=((current+1)/7*100)+"%";
+ next.textContent=current===0?"Siguiente":current===6?"Terminar":"Siguiente misterio";
+}
+next.addEventListener("click",()=>{if(current<6){current++;render()}else{current=0;render();next.textContent="Comenzar"}});
+document.getElementById("rosaryReset").addEventListener("click",()=>{current=0;render();});
+render();
+})();
+</script>
+
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
