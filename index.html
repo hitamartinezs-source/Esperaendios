@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172943">
+<meta name="theme-color" content="#704438">
 <meta name="description" content="Espera en Dios: calendario compartido para caminar juntos con esperanza.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg?v=16" type="image/svg+xml">
@@ -594,6 +594,97 @@ html[data-theme=dark] .daily-card:before,html[data-theme=dark] .help-center:befo
  .hero{background-position:63% center;min-height:400px}
  #muralSection{padding:18px}
  #calendarSection:before,#statsSection:before{margin:-18px -18px 15px}
+}
+
+
+/* PALETA CÁLIDA DEFINITIVA: marfil, tierra, granate y oliva */
+:root{
+ --bg:#eee5d6;--paper:#fffaf0;--ink:#392f2a;--muted:#82776c;
+ --green:#704438;--green2:#91634d;--gold:#bd9458;--line:#e4d3bb;
+ --red:#a64e43;--shadow:0 16px 42px rgba(67,43,32,.10)
+}
+html{background:#eee5d6}
+body{
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(255,253,246,.95),transparent 40%),
+  radial-gradient(ellipse at 88% 35%,rgba(195,153,104,.14),transparent 36%),
+  #eee5d6;
+ color:#392f2a
+}
+header{
+ background:linear-gradient(105deg,#513329 0%,#704438 58%,#835641 100%);
+ border-bottom:1px solid rgba(218,184,137,.55);
+ box-shadow:0 7px 24px rgba(66,39,29,.18)
+}
+.brand small,.header-note{color:#f0dfc4}
+.hero{
+ background:linear-gradient(112deg,#493129 0%,#704638 52%,#927052 100%);
+ box-shadow:0 24px 58px rgba(66,39,29,.22);
+ border-color:rgba(222,190,145,.48)
+}
+.hero:before{
+ background:linear-gradient(90deg,rgba(57,37,29,.96) 0%,rgba(75,47,36,.86) 32%,rgba(75,47,36,.30) 70%,rgba(75,47,36,.08) 100%)
+}
+.hero h1{color:#fff8e9}
+.hero p{color:#f2e7d8}
+.hero .verse{color:#f5dfb8}
+.hero .ref,.eyebrow,.hero-caption{color:#e8c58c}
+h2,h3,.monthbar strong,.selected-day>div:first-child strong{color:#49372e}
+.card,.access-card{background:rgba(255,250,240,.96);border-color:#e4d3bb}
+.pill{background:#f0e5d4;color:#79503d;border-color:#e4d3bb}
+.iconbtn{background:#f8f0e3;border-color:#e4d3bb;color:#79503d}
+.day{background:#fffdf7;border-color:#eee2d0;color:#493b32}
+.day:hover:not(:disabled){background:#f3e7d3;border-color:#c9a477}
+.day.fall,.day.marked{background:#f4e1d9;border-color:#d6a398;color:#8f443a}
+.day.clear{background:#e8ecdf;border-color:#bdc9a9;color:#52643d}
+.day.today{outline-color:#bd9458}
+.selected-day{background:linear-gradient(135deg,#f5ead8,#fffaf0);border-color:#e4d3bb}
+.btn{background:#80503d;box-shadow:0 4px 12px rgba(90,52,36,.16)}
+.btn:hover:not(:disabled){box-shadow:0 7px 17px rgba(90,52,36,.22)}
+.btn.gold{background:#bd9458;color:#392f2a}
+.btn.success{background:#62744c}
+.btn.danger,.btn.help-primary{background:#a64e43}
+.btn.soft{background:#eee9dc;color:#5d6548}
+.stats-card{background:linear-gradient(160deg,#fffaf0,#f4ead9)}
+.stat-box{background:#f4ecdf;border-color:#e4d3bb}
+.stat-box strong,.stat{color:#76513b}
+.notice{background:#f3ead9;border-left-color:#bd9458;color:#715b40}
+.prayer{background:linear-gradient(120deg,#f1e2c9,#fffaf0);border-color:#e1cba8}
+.prayer blockquote{color:#684b3b}
+.help-center{background:linear-gradient(135deg,#fffaf0,#f0e2cf);border-color:#dfcbb0}
+.help-request,.help-step,.member-summary{background:#fffdf7;border-color:#e4d3bb}
+.num{background:#ecebdc;color:#626a48}
+.stats-grid .stat-box strong{color:#76513b}
+.access-card input,.calendar-member select{background:#fffdf7;border-color:#e4d3bb;color:#392f2a}
+#inviteOutput{background:#f1e7d8;color:#704438}
+footer{color:#82776c;border-color:#e4d3bb}
+html[data-theme=dark]{
+ --bg:#211d19;--paper:#302923;--ink:#f2e8d8;--muted:#c0ad98;
+ --green:#9a6a4e;--green2:#b17d5a;--gold:#d0aa70;--line:#514237;
+ --shadow:0 14px 36px #0005
+}
+html[data-theme=dark] body{background:#211d19;color:#f2e8d8}
+html[data-theme=dark] header{background:linear-gradient(105deg,#30211c,#513329 65%,#684535)}
+html[data-theme=dark] .hero:before{background:linear-gradient(90deg,rgba(39,27,23,.96),rgba(57,37,29,.78) 42%,rgba(57,37,29,.18))}
+html[data-theme=dark] .card,html[data-theme=dark] .access-card,
+html[data-theme=dark] .member-summary,html[data-theme=dark] .help-request,
+html[data-theme=dark] .help-step{background:#302923;border-color:#514237}
+html[data-theme=dark] h2,html[data-theme=dark] h3,
+html[data-theme=dark] .monthbar strong,
+html[data-theme=dark] .selected-day>div:first-child strong{color:#f2e8d8}
+html[data-theme=dark] .day{background:#383027;color:#f2e8d8;border-color:#514237}
+html[data-theme=dark] .day.fall{background:#57352f;color:#f3d9ce}
+html[data-theme=dark] .day.clear{background:#394331;color:#e3e9d4}
+html[data-theme=dark] .selected-day,html[data-theme=dark] .stat-box,
+html[data-theme=dark] .help-center,html[data-theme=dark] .prayer,
+html[data-theme=dark] .stats-card{background:#393027;border-color:#514237}
+html[data-theme=dark] .prayer blockquote{color:#ead8bd}
+html[data-theme=dark] .notice{background:#403528;color:#ead8bd}
+html[data-theme=dark] .btn.soft{background:#454537;color:#e6e2d2}
+html[data-theme=dark] .access-card input,html[data-theme=dark] .calendar-member select{background:#383027;color:#f2e8d8;border-color:#514237}
+html[data-theme=dark] #inviteOutput{background:#211d19;color:#f2e8d8}
+@media(max-width:720px){
+ .hero:before{background:linear-gradient(180deg,rgba(57,37,29,.96),rgba(75,47,36,.82) 42%,rgba(75,47,36,.12) 100%)}
 }
 
 </style>
