@@ -1163,6 +1163,23 @@ main{max-width:1280px!important;margin:24px auto!important}
  .app-panel #prayerSection .prayer-grid{grid-template-columns:1fr!important}
  .app-panel #prayerSection .prayer-columns{grid-template-columns:1fr!important}
 }
+
+/* FIX DE NAVEGACIÓN · un solo controlador para cada vista */
+main.mural-mode{display:block!important}
+main.mural-mode>#appWorkspace{display:grid!important}
+.app-panel.active #muralSection,
+.app-panel.active #prayerSection{display:block!important;visibility:visible!important}
+.app-panel #prayerSection[hidden]{display:none!important}
+.app-panel #muralSection[hidden]{display:none!important}
+.app-panel #muralSection .mural-list{display:grid!important}
+.app-panel #prayerSection .prayer-library{display:grid!important}
+.app-panel #prayerSection .rosary-box{display:block!important}
+.app-panel #prayerSection .rosary-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+@media(max-width:850px){
+ .app-workspace{height:auto!important;max-height:none!important;overflow:visible!important}
+ .app-panels{height:auto!important;max-height:none!important;overflow:visible!important}
+ .app-panel.active{height:auto!important;max-height:none!important;overflow:visible!important}
+}
 </style>
 </head>
 <body>
@@ -1598,17 +1615,11 @@ next.addEventListener("click",()=>{if(current<6){current++;render()}else{current
 document.getElementById("rosaryReset").addEventListener("click",()=>{current=0;render();});
 render();
 
-const prayerToggle=document.getElementById("prayerToggle");
-const prayerPanel=document.getElementById("prayerSection");
-function setPrayerOpen(open){
- prayerPanel.hidden=!open;
- prayerToggle.setAttribute("aria-expanded",String(open));
- prayerToggle.querySelector("strong").textContent=open?"Oración · Abierta":"Oración";
- if(open){setTimeout(()=>prayerPanel.scrollIntoView({behavior:"smooth",block:"start"}),30);}
- else{prayerToggle.scrollIntoView({behavior:"smooth",block:"center"});}
-}
-prayerToggle.addEventListener("click",()=>setPrayerOpen(prayerPanel.hidden));
-document.getElementById("prayerClose").addEventListener("click",()=>setPrayerOpen(false));
+// La apertura y el cierre de esta sección se controlan desde la navegación principal.
+document.getElementById("prayerClose").addEventListener("click",()=>{
+ const homeButton=document.querySelector('.app-nav-item[data-view="home"]');
+ if(homeButton)homeButton.click();
+});
 
 })();
 </script>
@@ -1768,28 +1779,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 })();
 </script>
 <script>
-(function(){
- const main=document.querySelector("main");
- const home=document.getElementById("homeTab");
- const mural=document.getElementById("muralTab");
- if(!main||!home||!mural)return;
- function select(section,updateUrl=true){
-  const isMural=section==="mural";
-  main.classList.toggle("mural-mode",isMural);
-  home.setAttribute("aria-selected",String(!isMural));
-  mural.setAttribute("aria-selected",String(isMural));
-  if(updateUrl){
-   const url=location.pathname+location.search+(isMural?"#muralSection":"");
-   history.replaceState(null,"",url);
-  }
-  window.scrollTo({top:0,behavior:"smooth"});
- }
- home.addEventListener("click",()=>select("home"));
- mural.addEventListener("click",()=>select("mural"));
- window.addEventListener("popstate",()=>select(location.hash==="#muralSection"?"mural":"home",false));
- select(location.hash==="#muralSection"?"mural":"home",false);
-})();
-</script>
+
 
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
