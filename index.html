@@ -1199,10 +1199,6 @@ main.mural-mode>#appWorkspace{display:grid!important}
 <p class="muted">El administrador revisará tu solicitud. Hasta que te apruebe, no podrás ver el contenido del grupo.</p>
 </div></section>
 <main>
-<nav class="main-tabs" aria-label="Secciones principales">
-  <button class="main-tab" id="homeTab" type="button" aria-selected="true">Inicio</button>
-  <button class="main-tab" id="muralTab" type="button" aria-selected="false" aria-controls="muralSection">El mural</button>
-</nav>
 <section class="hero" aria-labelledby="welcomeTitle">
   <div class="hero-copy">
     <div class="eyebrow">Un día a la vez · Juntos en el camino</div>
@@ -1308,7 +1304,7 @@ main.mural-mode>#appWorkspace{display:grid!important}
   <div class="mural-list" id="muralPosts" aria-live="polite"><p class="muted">Cargando el mural…</p></div>
 </section>
 
-<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle" hidden>
+<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle">
   <div class="prayer-intro">
     <div><div class="eyebrow">Un momento con Dios</div><h2 id="prayerTitle">Oración</h2><p class="muted">Haz silencio, encuentra una oración y presenta al Señor aquello que llevas en el corazón.</p></div>
     <button class="btn soft" id="prayerClose" type="button">Cerrar oración</button>
@@ -1615,11 +1611,7 @@ next.addEventListener("click",()=>{if(current<6){current++;render()}else{current
 document.getElementById("rosaryReset").addEventListener("click",()=>{current=0;render();});
 render();
 
-// La apertura y el cierre de esta sección se controlan desde la navegación principal.
-document.getElementById("prayerClose").addEventListener("click",()=>{
- const homeButton=document.querySelector('.app-nav-item[data-view="home"]');
- if(homeButton)homeButton.click();
-});
+// La apertura y el cierre se gestionan desde el botón Oración y el propio apartado.
 
 })();
 </script>
@@ -1784,115 +1776,16 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 <script>
-
-/* Navegación estable: cada apartado conserva su sección y su contenido */
+/* Apertura y cierre sencillos de Oración dentro de la página */
 (function(){
- const main=document.querySelector("main");
- const nav=main?.querySelector(".main-tabs");
- if(!main||!nav||document.getElementById("appWorkspace"))return;
-
- const definitions=[
-  {id:"home",label:"Inicio",icon:"⌂"},
-  {id:"calendar",label:"Calendario",icon:"▦"},
-  {id:"prayer",label:"Oración",icon:"✧"},
-  {id:"mural",label:"Mural",icon:"♡"},
-  {id:"community",label:"Comunidad",icon:"♧"}
- ];
- const workspace=document.createElement("div");
- workspace.className="app-workspace";
- workspace.id="appWorkspace";
- const panelsHost=document.createElement("div");
- panelsHost.className="app-panels";
- const panels={};
-
- nav.replaceChildren();
- nav.className="app-nav";
- nav.setAttribute("aria-label","Navegación principal");
-
- for(const item of definitions){
-  const panel=document.createElement("section");
-  panel.className="app-panel";
-  panel.id="view-"+item.id;
-  panel.setAttribute("aria-label",item.label);
-  panel.hidden=true;
-  panels[item.id]=panel;
-  panelsHost.append(panel);
-
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="app-nav-item";
-  button.dataset.view=item.id;
-  button.innerHTML='<span class="app-nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';
-  button.addEventListener("click",()=>show(item.id,true));
-  nav.append(button);
- }
-
- workspace.append(nav,panelsHost);
- main.insertBefore(workspace,main.firstChild);
-
- const place=(id,target)=>{
-  const element=document.getElementById(id);
-  if(element)panels[target].append(element);
- };
- const hero=main.querySelector(".hero");
- if(hero)panels.home.append(hero);
- place("dailyDiscovery","home");
- place("dailyLiturgicalSeason","home");
- const shortcuts=main.querySelector(".home-shortcuts");
- if(shortcuts)panels.home.append(shortcuts);
- place("helpPanel","home");
- place("calendarSection","calendar");
- place("statsSection","calendar");
- place("prayerSection","prayer");
- place("muralSection","mural");
- place("groupOverview","community");
- place("storageNotice","community");
- place("adminInvitePanel","community");
- place("deviceAdminStatus","community");
-
- // Mantener cualquier otro bloque existente: no se descarta contenido al reorganizar.
- for(const child of [...main.children]){
-  if(child!==workspace && child.tagName!=="SCRIPT" && !child.closest("#appWorkspace")){
-   panels.community.append(child);
-  }
- }
-
- function show(id,writeHash){
-  if(!panels[id])id="home";
-  for(const [key,panel] of Object.entries(panels)){
-   const active=key===id;
-   panel.hidden=!active;
-   panel.classList.toggle("active",active);
-  }
-  nav.querySelectorAll(".app-nav-item").forEach(button=>{
-   const active=button.dataset.view===id;
-   button.classList.toggle("active",active);
-   button.setAttribute("aria-current",active?"page":"false");
-   button.setAttribute("aria-pressed",String(active));
-  });
-  document.body.dataset.appView=id;
-  if(writeHash){
-   const url=location.pathname+location.search+(id==="home"?"":"#"+id);
-   history.replaceState(null,"",url);
-  }
-  if(id==="prayer"){
-   const prayer=document.getElementById("prayerSection");
-   if(prayer)prayer.hidden=false;
-  }
- }
- const initial=location.hash==="#muralSection"?"mural":location.hash.slice(1);
- show(definitions.some(x=>x.id===initial)?initial:"home",false);
- window.addEventListener("hashchange",()=>{
-  const hash=location.hash==="#muralSection"?"mural":location.hash.slice(1);
-  show(definitions.some(x=>x.id===hash)?hash:"home",false);
- });
- document.querySelectorAll('.shortcut-card[href="#calendarSection"],.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show("calendar",true);}));
- document.querySelectorAll('.shortcut-card[href="#groupOverview"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show("community",true);}));
- const prayerToggle=document.getElementById("prayerToggle");
- if(prayerToggle)prayerToggle.addEventListener("click",()=>show("prayer",true));
- const prayerClose=document.getElementById("prayerClose");
- if(prayerClose)prayerClose.addEventListener("click",()=>show("home",true));
-})();</script>
+ const section=document.getElementById("prayerSection");
+ const toggle=document.getElementById("prayerToggle");
+ const close=document.getElementById("prayerClose");
+ if(!section||!toggle||!close)return;
+ toggle.addEventListener("click",()=>{section.hidden=false;section.scrollIntoView({behavior:"smooth",block:"start"});toggle.setAttribute("aria-expanded","true");});
+ close.addEventListener("click",()=>{section.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.scrollIntoView({behavior:"smooth",block:"center"});});
+})();
+</script>
 <script>
 
 /* Textos extensos plegables para que el inicio muestre solo lo esencial */
