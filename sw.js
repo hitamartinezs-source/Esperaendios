@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v12";
+const CACHE_NAME = "espera-en-dios-static-v13";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
