@@ -75,6 +75,48 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
  .hero-caption{right:15px;bottom:12px;font-size:8px}
 }
 
+
+/* Rediseño integral: camino, comunidad y esperanza */
+:root{--bg:#f3efe5;--paper:#fffaf1;--ink:#243247;--muted:#777b7b;--green:#243b58;--green2:#385777;--gold:#bd9659;--line:#e7ddca;--shadow:0 16px 42px #23334a12}
+body{background:radial-gradient(ellipse at 50% -15%,#fffdf7 0,#f3efe5 55%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+header{background:#172943;padding:17px max(22px,calc((100% - 1120px)/2));box-shadow:0 8px 26px #14233a25}
+.brand{font-family:Georgia,serif;font-size:21px;letter-spacing:2.6px}.brand small{color:#d9bd8c;letter-spacing:2.3px}
+main{max-width:1120px;margin:34px auto;padding:0 22px 76px}
+.hero{min-height:480px;border-radius:28px;padding:58px clamp(25px,5vw,62px);background:linear-gradient(112deg,#172943 0%,#243b5a 48%,#394d61 100%);box-shadow:0 24px 60px #1729432c;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#172943 0%,#172943ed 30%,#17294355 68%,#17294315 100%);z-index:1;pointer-events:none}
+.hero-copy{max-width:48%;text-shadow:none;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:2.8px;color:#d9b978;font-weight:750}
+.hero h1{font:clamp(43px,6vw,68px)/.98 Georgia,serif;letter-spacing:-1.6px;margin:18px 0 17px;color:#fff9ed}
+.hero p{font-size:15px;line-height:1.8;color:#e5e8ed;max-width:390px}
+.hero .verse{font:italic 22px/1.35 Georgia,serif;color:#f2dfbd;margin-top:27px;max-width:390px}
+.hero .ref{font-size:10px;letter-spacing:2px;color:#d9b978;margin-top:9px}
+.hero-art{z-index:0;right:0;width:70%;height:100%;object-fit:cover;opacity:1}
+.hero-caption{z-index:3;right:30px;bottom:22px;font-size:9px;letter-spacing:2.4px;color:#f1dcb7}
+.layout{grid-template-columns:minmax(0,1.55fr) minmax(270px,.75fr);gap:20px;margin-top:26px}
+.card{background:var(--paper);border:1px solid #e8dfd0;border-radius:22px;padding:25px;box-shadow:0 12px 36px #26364a0b}
+h2{font:30px/1.12 Georgia,serif;letter-spacing:-.4px;color:#26364b}h3{font:22px Georgia,serif}
+.muted{color:#777d80;line-height:1.6}
+.pill{background:#edf0f0;color:#3e5871;border:1px solid #dfe5e6;letter-spacing:.3px}
+.monthbar{margin:22px 0 15px}.monthbar strong{font:23px Georgia,serif;color:#273d58}
+.iconbtn{background:#f8f3e9;border-color:#e7ddca;color:#334d69;transition:all .2s}.iconbtn:hover{background:#eae0cf;transform:translateY(-1px)}
+.calendar{gap:8px}.dow{font-size:10px;letter-spacing:1.2px;color:#8b887e;padding:9px 0}
+.day{min-height:54px;border-radius:15px;background:#fffdf8;border:1px solid #eee6d8;color:#35465a;font-weight:600;transition:all .18s}
+.day:hover:not(:disabled){background:#f6efdf;border-color:#d6bd91;transform:translateY(-2px)}
+.day.fall{background:#f5e4df;border-color:#d7a69b;color:#914b43}.day.clear{background:#e7eee6;border-color:#b4c8b0;color:#456a4b}
+.day.today{outline:2px solid #bd9659;outline-offset:2px}.day.selected{box-shadow:0 0 0 3px #bd96592a}
+.legend{font-size:11px;color:#777d80}
+.selected-day{background:linear-gradient(135deg,#f7f0e2,#fffaf1);border:1px solid #e8dcc5;border-radius:17px;padding:19px}
+.selected-day>div:first-child strong{font:21px Georgia,serif;color:#2c4059}
+.btn{background:#294764;box-shadow:0 4px 12px #203b5818;transition:transform .18s,box-shadow .18s}.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 7px 17px #203b5824}
+.btn.success{background:#55775c}.btn.danger{background:#a6534b}.btn.soft{background:#ecefe9;color:#3d5b4b;box-shadow:none}
+.stats-card{background:linear-gradient(160deg,#fffaf1,#f8f2e7)}
+.stats-grid{gap:12px}.stat-box{background:#f5f0e6;border:1px solid #e8dfd0;border-radius:16px;padding:17px}
+.stat-box strong{font:36px Georgia,serif;color:#2d4966}.stat-box span{font-size:11px;color:#777d80}
+.notice{background:#f4eddf;border-left-color:#bd9659;color:#746344;line-height:1.6}
+.group-overview{margin-top:22px}.member-summary{border-radius:16px;background:#fffdf8;padding:17px}
+.access-card{border-radius:24px;padding:30px;background:#fffaf1}
+@media(max-width:720px){header{padding:13px 17px}.brand{font-size:18px}main{margin:18px auto;padding:0 13px 45px}.hero{min-height:565px;padding:32px 23px 255px;border-radius:23px}.hero:before{background:linear-gradient(180deg,#172943 0%,#172943f2 34%,#17294340 73%,#17294315 100%)}.hero-copy{max-width:100%}.hero h1{font-size:46px;max-width:330px}.hero p{font-size:13px;max-width:320px}.hero .verse{font-size:19px;max-width:320px}.hero-art{width:100%;height:310px;top:auto;bottom:0;object-fit:cover;object-position:center 55%}.hero-caption{right:13px;bottom:12px;font-size:7px;letter-spacing:1.5px}.layout{grid-template-columns:1fr;gap:15px;margin-top:17px}.card{padding:19px;border-radius:19px}.day{min-height:45px;border-radius:12px}.stats-card{order:2}}
+
 </style>
 </head>
 <body>
@@ -102,30 +144,15 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
     <div class="verse">«Velad y orad para no caer en la tentación»</div>
     <div class="ref">MATEO 26, 41</div>
   </div>
-  <svg class="hero-art" viewBox="0 0 620 430" role="img" aria-label="Ilustración original de un camino que conduce a una cruz, con varias personas caminando juntas">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#526a91"/><stop offset=".55" stop-color="#263d66"/><stop offset="1" stop-color="#172847"/></linearGradient>
-      <linearGradient id="golden" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2d89b"/><stop offset="1" stop-color="#b98a4e"/></linearGradient>
-      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7b779"/><stop offset="1" stop-color="#8f6947"/></linearGradient>
-      <radialGradient id="glow"><stop stop-color="#f7dfaa" stop-opacity=".85"/><stop offset="1" stop-color="#f7dfaa" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="620" height="430" fill="url(#sky)"/>
-    <circle cx="430" cy="118" r="155" fill="url(#glow)"/>
-    <path d="M0 278 Q100 215 210 260 T420 245 T620 250 V430 H0Z" fill="#263d39"/>
-    <path d="M0 330 Q110 265 235 310 Q355 250 470 305 Q550 275 620 300 V430 H0Z" fill="#344b3c"/>
-    <path d="M230 430 Q275 345 315 302 Q355 255 395 214 Q420 180 430 150 Q455 200 453 238 Q445 285 430 320 Q420 370 455 430Z" fill="url(#road)" opacity=".95"/>
-    <path d="M390 145 V50 M365 82 H415" stroke="#f0d59a" stroke-width="12" stroke-linecap="round"/>
-    <path d="M390 145 V50 M365 82 H415" stroke="#fff0c8" stroke-width="2" opacity=".55"/>
-    <path d="M40 315 Q115 270 190 300 M475 300 Q540 270 610 310" fill="none" stroke="#8d9a72" stroke-width="5" opacity=".7"/>
-    <g fill="#c6a66c" stroke="#e9d4a5" stroke-width="2">
-      <circle cx="264" cy="285" r="12"/><path d="M251 302 Q264 294 277 302 L286 356 L242 356Z"/>
-      <circle cx="307" cy="268" r="11"/><path d="M295 283 Q307 278 319 283 L326 339 L287 339Z"/>
-      <circle cx="346" cy="280" r="10"/><path d="M335 294 Q346 288 357 294 L363 344 L329 344Z"/>
-    </g>
-    <g fill="#26334b" opacity=".9"><path d="M250 354 L244 388 H256 L266 360 L275 388 H287 L278 354Z"/><path d="M294 337 L289 374 H300 L307 345 L316 374 H327 L321 337Z"/><path d="M335 342 L331 376 H341 L347 350 L356 376 H366 L360 342Z"/></g>
-    <path d="M0 400 Q120 370 230 405 T460 395 T620 410 V430 H0Z" fill="#182c2c" opacity=".65"/>
-    <g fill="#e7c98e" opacity=".8"><circle cx="90" cy="100" r="2"/><circle cx="160" cy="65" r="2"/><circle cx="540" cy="80" r="2"/><circle cx="490" cy="180" r="2"/></g>
-  </svg>
+  <svg class="hero-art" viewBox="0 0 760 520" role="img" aria-label="Ilustración original de un camino dorado hacia la cruz, acompañado por tres caminantes">
+<defs><linearGradient id="pSky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14213c"/><stop offset=".52" stop-color="#293e62"/><stop offset="1" stop-color="#526276"/></linearGradient><radialGradient id="pLight"><stop stop-color="#f8dfae" stop-opacity=".85"/><stop offset=".35" stop-color="#d8b77d" stop-opacity=".28"/><stop offset="1" stop-color="#d8b77d" stop-opacity="0"/></radialGradient><linearGradient id="pPath" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f4dfb1"/><stop offset=".48" stop-color="#c5a16b"/><stop offset="1" stop-color="#785b4d"/></linearGradient><linearGradient id="pHill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52665f"/><stop offset="1" stop-color="#182c36"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="18"/></filter><pattern id="grain" width="70" height="70" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="1" fill="#fff" opacity=".16"/><circle cx="49" cy="42" r=".8" fill="#f3d9a8" opacity=".18"/><path d="M22 60l8-2" stroke="#fff" opacity=".08"/></pattern></defs>
+<rect width="760" height="520" fill="url(#pSky)"/><circle cx="470" cy="170" r="190" fill="url(#pLight)"/><circle cx="470" cy="170" r="82" fill="#f0d7a8" opacity=".08" filter="url(#soft)"/>
+<path d="M0 315 Q120 230 242 290 T480 272 Q630 230 760 288V520H0Z" fill="#263e43"/><path d="M0 360 Q115 285 230 330 Q340 270 465 326 Q610 264 760 330V520H0Z" fill="url(#pHill)"/><path d="M0 421 Q125 350 255 394 Q380 345 500 390 Q635 335 760 390V520H0Z" fill="#1c3438"/>
+<path d="M260 520 Q300 438 355 372 Q405 310 445 257 Q468 222 478 191 Q506 236 505 279 Q497 341 470 390 Q447 452 496 520Z" fill="url(#pPath)" opacity=".96"/><path d="M352 520 Q382 433 424 370 Q461 310 482 251" fill="none" stroke="#f8e8c5" stroke-width="3" opacity=".38"/>
+<path d="M478 208V77 M448 118H508" stroke="#e9d2a3" stroke-width="11" stroke-linecap="square"/><path d="M478 208V77 M448 118H508" stroke="#fff4d8" stroke-width="2" opacity=".55"/>
+<path d="M44 145q95-60 190-4 M560 112q65-38 140 6 M35 185q75-35 142 0" fill="none" stroke="#c9aa75" opacity=".5"/>
+<g opacity=".95"><path d="M260 346q-16 8-20 33l-7 54h52l-7-55q-3-24-18-32Z" fill="#b68b65"/><circle cx="258" cy="329" r="13" fill="#d5b18a"/><path d="M236 426l-7 42h13l17-38 10 38h13l-9-43Z" fill="#17283a"/><path d="M326 319q-16 7-20 31l-6 49h49l-6-50q-4-24-17-30Z" fill="#d7c6a5"/><circle cx="326" cy="302" r="12" fill="#e1c49d"/><path d="M302 397l-6 42h13l17-38 12 38h12l-8-43Z" fill="#273b4d"/><path d="M385 340q-15 7-18 29l-6 43h43l-5-44q-3-22-14-28Z" fill="#8f6b58"/><circle cx="384" cy="324" r="11" fill="#d0aa83"/><path d="M365 412l-5 38h12l13-35 10 35h12l-7-39Z" fill="#1c2b3d"/></g>
+<g fill="#e9d3a6" opacity=".7"><circle cx="112" cy="93" r="2"/><circle cx="178" cy="62" r="1.5"/><circle cx="618" cy="74" r="2"/><circle cx="686" cy="175" r="1.5"/><circle cx="570" cy="238" r="1.2"/></g><rect width="760" height="520" fill="url(#grain)" opacity=".6"/></svg>
   <div class="hero-caption">UN CAMINO · UNA COMUNIDAD · UNA ESPERANZA</div>
 </section>
 <section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
