@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const VAPID_PUBLIC_KEY = "BHEX_wn2n6bqysZtoSUugSnkOJGASMptaFx9N0VewpVYibiYvoQ6tiI3twrM2dY7hQf3seTHInzdHukIdW7DbbA";
+const VAPID_PUBLIC_KEY = "BNdj0swlwcVXHvYfJOGupUfdr3mVvrJ_DCX7CAe-vNlKsHOfSW56LKbFK9TfxL9gJaNHDzi905mrU07Kn4hvOYw";
 const $ = id => document.getElementById(id);
 const gate = $("accessGate");
 const form = $("inviteForm");
