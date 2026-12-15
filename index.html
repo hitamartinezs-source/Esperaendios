@@ -353,6 +353,18 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 .daily-more{font-size:12px!important;color:#9a7848!important;margin-top:14px!important}
 .saint-card .daily-more{color:#e4c995!important}
 @media(max-width:760px){.daily-discovery{grid-template-columns:1fr}.daily-card{padding:19px}.daily-card h2{font-size:24px}}
+
+/* Lectura bíblica íntegra y reflexión diaria */
+.daily-scripture{margin:18px 0 20px;padding:17px 18px;background:#f7f1e5;border:1px solid #e6d8bf;border-radius:14px}
+.daily-scripture h3,.daily-section-heading{font:19px Georgia,serif;color:#29415e;margin:0 0 10px}
+.daily-scripture p{margin:0 0 10px;line-height:1.75}
+.daily-scripture p:last-child{margin-bottom:0}
+.daily-verse{display:grid;grid-template-columns:23px 1fr;gap:8px;margin:0 0 9px!important}
+.daily-verse-number{font-size:11px;font-weight:800;color:#9b7846;padding-top:4px}
+.daily-section-heading{margin-top:19px;margin-bottom:5px}
+.daily-loading,.daily-error{font-size:13px;color:var(--muted)}
+html[data-theme=dark] .daily-scripture{background:#30382e;border-color:#4b5947}
+html[data-theme=dark] .daily-scripture h3,html[data-theme=dark] .daily-section-heading{color:#ead9b8}
 </style>
 </head>
 <body>
@@ -398,7 +410,13 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
     <div class="daily-date" id="dailyDate"></div>
     <h2 id="dailyReadingTitle">Una lectura para tu camino</h2>
     <div class="daily-reference" id="dailyReadingReference"></div>
+    <section class="daily-scripture" aria-labelledby="dailyScriptureHeading">
+      <h3 id="dailyScriptureHeading">La Palabra de Dios</h3>
+      <div id="dailyReadingVerses" aria-live="polite"><p class="daily-loading">Cargando el pasaje bíblico completo…</p></div>
+    </section>
+    <h3 class="daily-section-heading">Reflexión</h3>
     <p id="dailyReadingSummary"></p>
+    <h3 class="daily-section-heading">Pregunta para meditar</h3>
     <p class="daily-reflection" id="dailyReadingReflection"></p>
     <p class="daily-more">Lectura temática sobre la tentación y la libertad interior; no pertenece al leccionario diario.</p>
   </article>
@@ -772,6 +790,54 @@ document.getElementById("prayerClose").addEventListener("click",()=>setPrayerOpe
 
 <script>
 (function(){
+const bibleBookMap={
+ "Génesis":"GEN","Éxodo":"EXO","Deuteronomio":"DEU","Salmo":"PSA","Proverbios":"PRO",
+ "Eclesiástico":"SIR","Mateo":"MAT","Marcos":"MRK","Lucas":"LUK","Juan":"JHN",
+ "Romanos":"ROM","1 Corintios":"1CO","Gálatas":"GAL","Efesios":"EPH",
+ "Santiago":"JAS","1 Pedro":"1PE"
+};
+const bibleReferenceMap={
+ "Salmo 19,8-15":{book:"PSA",chapter:18,start:8,end:15},
+ "Salmo 51":{book:"PSA",chapter:50,start:1,end:null},
+ "Salmo 119,9-16":{book:"PSA",chapter:118,start:9,end:16}
+};
+function parseBibleReference(reference){
+ if(bibleReferenceMap[reference])return bibleReferenceMap[reference];
+ const match=reference.match(/^(.+?)\\s+(\\d+)(?:,(\\d+)(?:-(\\d+))?)?$/);
+ if(!match)return null;
+ return {book:bibleBookMap[match[1]],chapter:Number(match[2]),start:match[3]?Number(match[3]):1,end:match[4]?Number(match[4]):null};
+}
+async function loadCompleteBiblePassage(reference){
+ const target=document.getElementById("dailyReadingVerses");
+ const parsed=parseBibleReference(reference);
+ if(!parsed||!parsed.book){target.textContent="No se ha podido identificar la referencia bíblica.";return;}
+ target.innerHTML="";
+ target.setAttribute("aria-busy","true");
+ try{
+  const url="https://emendatio.reverdin.eu/api/v1/bibles/es-torres-amat-1884/"+parsed.book+"/"+parsed.chapter+".json";
+  const response=await fetch(url,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  const verses=Array.isArray(data.verses)?data.verses:[];
+  const selected=verses.filter(v=>Number(v.number??v.verse??v.v)>=parsed.start&&(!parsed.end||Number(v.number??v.verse??v.v)<=parsed.end));
+  if(!selected.length)throw new Error("El capítulo no contiene los versículos esperados.");
+  for(const verse of selected){
+   const number=Number(verse.number??verse.verse??verse.v);
+   const content=verse.text??verse.content??verse.texto;
+   if(!content)continue;
+   const p=document.createElement("p");p.className="daily-verse";
+   const n=document.createElement("span");n.className="daily-verse-number";n.textContent=number+".";
+   const t=document.createElement("span");t.textContent=String(content);
+   p.append(n,t);target.append(p);
+  }
+  if(!target.children.length)throw new Error("Formato de versículos no reconocido.");
+ }catch(error){
+  target.innerHTML="";
+  const message=document.createElement("p");message.className="daily-error";
+  message.textContent="No se ha podido cargar el texto bíblico ahora. Comprueba la conexión e inténtalo de nuevo. La reflexión y la pregunta siguen disponibles.";
+  target.append(message);
+ }finally{target.removeAttribute("aria-busy");}
+}
 const readings=[
 ["Génesis 4,1-16","Cuando el pecado llama a la puerta","La historia de Caín muestra cómo la envidia y la ira pueden crecer si no las reconocemos y ponemos freno a tiempo.","¿Qué sentimiento necesito reconocer hoy antes de que me domine?"],
 ["Génesis 39,1-23","José elige la fidelidad","José atraviesa una tentación difícil y decide no traicionar la confianza recibida, aunque su decisión tenga consecuencias injustas para él.","¿Qué me ayuda a mantenerme fiel cuando nadie me ve?"],
@@ -837,6 +903,7 @@ const saint=saints[pickIndex(saints.length,13,11)];
 document.getElementById("dailyDate").textContent=dateLabel;
 document.getElementById("dailyReadingTitle").textContent=reading[1];
 document.getElementById("dailyReadingReference").textContent=reading[0];
+loadCompleteBiblePassage(reading[0]);
 document.getElementById("dailyReadingSummary").textContent=reading[2];
 document.getElementById("dailyReadingReflection").textContent="Para meditar: "+reading[3];
 document.getElementById("dailySaintTitle").textContent=saint[0];
