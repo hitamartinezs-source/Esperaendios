@@ -16,6 +16,18 @@ main{max-width:1040px;margin:26px auto;padding:0 18px 70px}.hero{background:radi
 .tabs{display:flex;gap:9px;margin:22px 0 18px}.tab{border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:11px 18px;border-radius:999px;font-weight:700}.tab[aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}
 .view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:17px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:var(--shadow)}h2{font:27px Georgia,serif;margin:0 0 5px}h3{font:21px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 12px}.monthbar strong{font:20px Georgia,serif;text-transform:capitalize}.iconbtn{border:1px solid var(--line);background:white;color:var(--green);width:38px;height:38px;border-radius:50%;font-size:20px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dow{text-align:center;color:var(--muted);font-size:12px;font-weight:800;padding:7px 0}.day{min-height:48px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-weight:650;position:relative}.day:disabled{opacity:.3;cursor:default}.day.marked{background:#f6e5e1;border-color:#d6a49d;color:#843d37}.day.marked:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--red);bottom:5px;left:calc(50% - 3px)}.day.today{outline:2px solid var(--gold);outline-offset:1px}.legend{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;background:var(--red);border-radius:50%;display:inline-block}.btn{border:0;border-radius:999px;padding:11px 17px;background:var(--green);color:white;font-weight:750}.btn.gold{background:var(--gold);color:#26382f}.btn.soft{background:#edf1eb;color:var(--green)}.btn.danger{background:#f5e6e2;color:#843d37}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.stat{font:34px Georgia,serif;color:var(--green);margin:7px 0}.notice{background:#f2ecdf;border-left:4px solid var(--gold);border-radius:9px;padding:13px 15px;color:#66573e;font-size:13px;margin-top:15px}.help-list{display:grid;gap:11px;margin:18px 0}.help-step{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}.num{flex:0 0 29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e9eee7;color:var(--green);font-weight:800}.prayer{background:linear-gradient(120deg,#f1e8d5,#fffdf8);border:1px solid #e3d5bb;border-radius:15px;padding:19px;margin-top:17px}.prayer blockquote{font:italic 19px/1.5 Georgia,serif;margin:8px 0;color:#3d5545}.breath{border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-top:16px}.orb{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8d7a9,#b58d55 70%);margin:15px auto;transform:scale(.8);transition:transform 4s ease-in-out;box-shadow:0 8px 30px #bd995d35}.orb.in{transform:scale(1.08)}.breath-phase{font:22px Georgia,serif}.breath-time{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px;border-top:1px solid var(--line)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){header{padding:12px 16px}.header-note{display:none}main{margin:17px auto;padding:0 13px 40px}.layout{grid-template-columns:1fr}.hero{padding:28px 22px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}.day{min-height:43px}.card{padding:18px}}
+.help-center{margin:18px 0;background:linear-gradient(135deg,#fffdf8,#f2eadb);border-color:#e4d7bf}
+.help-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.help-heading h2{margin:5px 0}.help-heading p{margin:5px 0}
+.help-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn.help-primary{background:#9e4b43;color:#fff;padding:13px 20px}
+.help-list{display:grid;gap:8px;margin-top:12px}
+.help-request{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e6dfd1;background:#fff;border-radius:12px}
+.help-request strong{font-size:14px}.help-request span{font-size:12px;color:#718076}
+.help-empty{font-size:13px;color:#718076;padding:10px 0}
+@media(max-width:720px){.help-heading{align-items:flex-start;flex-direction:column}.help-actions{width:100%}.help-actions button{flex:1}.help-request{align-items:flex-start;flex-direction:column}}
+html[data-theme=dark] .help-center{background:#30382e;border-color:#4b5947}
+html[data-theme=dark] .help-request{background:#26332b;border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 html[data-theme=dark]{color-scheme:dark;--bg:#171f1b;--paper:#222c26;--ink:#e8e7df;--muted:#aab5ac;--green:#29483b;--line:#39483e;--shadow:0 12px 32px #0003}html[data-theme=dark] .iconbtn,html[data-theme=dark] .day,html[data-theme=dark] .help-step{background:#26332b;color:var(--ink);border-color:var(--line)}html[data-theme=dark] .day.marked{background:#51322f;color:#f1d8d2}html[data-theme=dark] .prayer{background:#30382e;border-color:#4b5947}html[data-theme=dark] .prayer blockquote{color:#e8dfc9}html[data-theme=dark] .notice{background:#393426;color:#e8dfc9}
 
@@ -73,6 +85,21 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
 </div></section>
 <main>
 <section class="hero" aria-labelledby="welcomeTitle"><div class="eyebrow">Un día a la vez</div><h1 id="welcomeTitle">No caminas solo.</h1><p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p><div class="verse">«Velad y orad para no caer en la tentación»</div><div class="ref">MATEO 26, 41</div></section>
+<section class="card help-center" id="helpPanel" hidden aria-labelledby="helpTitle">
+  <div class="help-heading">
+    <div>
+      <div class="eyebrow">Acompañamiento</div>
+      <h2 id="helpTitle">No tienes que pasar por esto solo.</h2>
+      <p class="muted">Cuando necesites apoyo, avisa al grupo. No tendrás que explicar el motivo.</p>
+    </div>
+    <div class="help-actions">
+      <button class="btn help-primary" id="requestHelpBtn" type="button">Necesito ayuda</button>
+      <button class="btn soft" id="resolveHelpBtn" type="button" hidden>Ya estoy mejor</button>
+    </div>
+  </div>
+  <p class="muted" id="helpStatus" role="status" aria-live="polite">Las solicitudes aparecen aquí para los miembros que tengan la aplicación abierta.</p>
+  <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
+</section>
 <div class="layout">
 <div class="card calendar-card">
   <div class="row-between"><div><h2>Calendario compartido</h2><p class="muted">Cada hermano registra su día. Todos los miembros pueden consultar los calendarios del grupo.</p></div><span class="pill" id="calendarMode">Calendario personal</span></div>
@@ -258,6 +285,33 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
     card.append(title,streak,count,last,button);list.append(card);
   }
 };
+window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
+  const wrap=$('helpPanel'),list=$('helpRequestsList');
+  if(!Array.isArray(requests))requests=[];
+  wrap.hidden=false;
+  list.replaceChildren();
+  const ownActive=requests.some(item=>item.id===ownId);
+  $('requestHelpBtn').disabled=ownActive;
+  $('requestHelpBtn').textContent=ownActive?'Solicitud enviada':'Necesito ayuda';
+  $('resolveHelpBtn').hidden=!ownActive;
+  if(!requests.length){
+    const empty=document.createElement('p');empty.className='help-empty';
+    empty.textContent='Ahora mismo no hay solicitudes de apoyo. Seguimos unidos en la oración.';
+    list.append(empty);
+    return;
+  }
+  for(const request of requests){
+    const item=document.createElement('article');item.className='help-request';
+    const name=document.createElement('strong');
+    name.textContent=(request.displayName||'Un hermano')+(request.id===ownId?' · Tú':'')+' necesita acompañamiento';
+    const time=document.createElement('span');
+    const date=request.createdAt?.toDate?request.createdAt.toDate():null;
+    time.textContent=date?'Desde '+new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short'}).format(date):'Solicitud reciente';
+    item.append(name,time);list.append(item);
+  }
+  if(ownActive)$('helpStatus').textContent='Tu solicitud está visible para los miembros activos del grupo.';
+};
+window.ESPERA_HELP_ERROR=message=>{$('helpStatus').textContent=message};
 window.ESPERA_REMOTE_ERROR=message=>{$('calendarStatus').textContent=message};
 })();
 </script>

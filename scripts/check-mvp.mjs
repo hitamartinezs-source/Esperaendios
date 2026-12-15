@@ -55,6 +55,12 @@ assert.ok(app.includes('$("sharingConsent").checked'), "El alta debe exigir el c
 assert.ok(app.includes("sharingConsentAt"), "El alta debe guardar la fecha de aceptación");
 assert.ok(rules.includes("request.resource.data.sharingConsent == true"), "Las reglas deben exigir consentimiento explícito al crear el perfil");
 
+assert.ok(html.includes('id="helpPanel"') && html.includes('id="requestHelpBtn"'), "Debe existir el botón de solicitud de apoyo");
+assert.ok(html.includes('id="resolveHelpBtn"') && html.includes('id="helpRequestsList"'), "Debe poder retirarse la solicitud y verse el apoyo del grupo");
+assert.ok(app.includes('"helpRequests"') && app.includes("ESPERA_APPLY_HELP_REQUESTS"), "Las solicitudes de apoyo deben sincronizarse con Firestore");
+assert.ok(rules.includes("match /helpRequests/{memberId}"), "Debe existir una ruta protegida para solicitudes de apoyo");
+assert.ok(rules.includes("allow delete: if ownsMember(memberId)"), "Cada miembro solo puede retirar su propia solicitud");
+
 assert.ok(html.includes('id="streakCount"'), "Deben mostrarse estadísticas de racha");
 assert.ok(html.includes('id="groupOverview"') && html.includes('id="groupStatsList"'), "Debe existir el resumen estadístico del grupo");
 assert.ok(html.includes("ESPERA_APPLY_GROUP_OVERVIEW"), "La interfaz debe recibir las estadísticas del grupo");

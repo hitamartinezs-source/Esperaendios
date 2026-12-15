@@ -121,6 +121,28 @@ try {
   await assertSucceeds(getDocs(collection(alice, "members")));
   await assertSucceeds(getDoc(memberCalendar(admin, "member-alice")));
 
+  // Solicitudes de apoyo: lectura del grupo, alta/borrado propios y rechazo de terceros.
+  const aliceHelpRequest = doc(alice, "helpRequests", "member-alice");
+  await assertSucceeds(setDoc(aliceHelpRequest, {
+    memberId: "member-alice",
+    displayName: "Alicia",
+    status: "active",
+    createdAt: serverTimestamp()
+  }));
+  await assertSucceeds(getDoc(aliceHelpRequest));
+  await assertSucceeds(getDoc(doc(bob, "helpRequests", "member-alice")));
+  await assertSucceeds(getDocs(collection(bob, "helpRequests")));
+  await assertFails(getDoc(doc(guest, "helpRequests", "member-alice")));
+  await assertFails(setDoc(doc(alice, "helpRequests", "member-bob"), {
+    memberId: "member-bob",
+    displayName: "Bob",
+    status: "active",
+    createdAt: serverTimestamp()
+  }));
+  await assertFails(deleteDoc(doc(bob, "helpRequests", "member-alice")));
+  await assertFails(updateDoc(aliceHelpRequest, { status: "resolved" }));
+  await assertSucceeds(deleteDoc(aliceHelpRequest));
+
   // Visitantes y miembros normales no pueden leer accesos privados de otros.
   await assertFails(getDoc(memberCalendar(guest, "member-alice")));
   await assertFails(getDoc(memberProfile(guest, "member-alice")));

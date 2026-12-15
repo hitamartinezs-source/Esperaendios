@@ -10,7 +10,9 @@ Primera versión centrada en un **calendario diario compartido** para el grupo i
 - Todos los miembros activos pueden consultar todos los calendarios del grupo.
 - Cada persona solo puede crear, cambiar o borrar los registros de su propio calendario.
 - Las estadísticas son individuales y de grupo, sin rankings ni competición.
-- No se guardan explicaciones ni motivos de los registros.
+- El botón **«Necesito ayuda»** publica una solicitud breve para que el grupo pueda acompañar al miembro; se puede retirar con **«Ya estoy mejor»**.
+- Las solicitudes se muestran en directo mientras los miembros tienen la aplicación abierta. Esta versión no envía notificaciones push cuando la web está cerrada.
+- No se guardan explicaciones ni motivos de los registros ni de las solicitudes de apoyo.
 - El acceso se realiza con una invitación QR o número personal de 18 cifras, de un solo uso, sin correo ni contraseña.
 - La sesión anónima queda vinculada al dispositivo. Para añadir otro dispositivo se genera un código temporal de un solo uso.
 - La web tiene diseño adaptable e instalación PWA básica.
@@ -36,7 +38,7 @@ El código fuente del repositorio es público. La aplicación no debe tratarse c
 
 ## Privacidad y consentimiento
 
-Los registros diarios pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas; esa aceptación se guarda con fecha. Los días sin registrar no se interpretan como días sin caída.
+Los registros diarios y las solicitudes de apoyo pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas; esa aceptación se guarda con fecha. Las solicitudes solo muestran el nombre visible y la fecha, sin campo para contar motivos o detalles. Los días sin registrar no se interpretan como días sin caída.
 
 Cada miembro puede consultar todos los calendarios, pero solo editar el suyo. El administrador puede generar invitaciones y gestionar el acceso de los dispositivos. No se piden datos de correo ni contraseñas.
 
