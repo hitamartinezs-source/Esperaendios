@@ -1,6 +1,6 @@
 # Configuración de Firebase para la primera versión
 
-**Estado del proyecto: Firebase está configurado en el frontend y Firestore existe, pero las reglas todavía no se han validado ni desplegado. No introducir datos reales ni compartir QR hasta completar las pruebas.** No introducir datos reales hasta completar la configuración y las pruebas.
+**Estado del proyecto:** el proyecto Firebase `espera-en-dios`, la aplicación web y Firestore ya existen; la configuración web está en el repositorio y los tests se ejecutan automáticamente en GitHub. Las reglas todavía deben publicarse en el proyecto real y el primer administrador debe inicializarse manualmente. No invitar al grupo hasta confirmar la publicación y probar el acceso desde dos dispositivos.
 
 ## Decisión de coste
 
@@ -38,14 +38,14 @@ Con diez miembros y marcas simples de calendario, estas cuotas deberían ser suf
 - `firebase.json`: Hosting sirve los archivos de la raíz y excluye documentación y reglas.
 - `index.html`: si no se ha configurado Firebase, funciona como demostración local. Cuando Firebase está configurado, muestra una pantalla de acceso y no deja entrar a los datos en modo local si falla la conexión.
 
-La integración no está comprobada contra un proyecto real. No hay todavía datos compartidos activos ni una web privada desplegada.
+La web está publicada en GitHub Pages en `https://hitamartinezs-source.github.io/Esperaendios/`. El frontend carga la configuración real de Firebase y exige una invitación. La publicación del frontend no publica las reglas de Firestore: hasta que estas se publiquen, las operaciones de datos deben seguir bloqueadas por las reglas predeterminadas.
 
-## Crear el proyecto gratuito
+## Comprobaciones de la configuración ya creada
 
-1. Abrir [Firebase Console](https://console.firebase.google.com/) con la cuenta del propietario.
-2. Crear el proyecto **Espera en Dios** y mantener el plan Spark. Google Analytics es opcional; se puede desactivar para esta primera versión.
-3. Registrar una aplicación web desde el icono `</>`.
-4. Copiar el objeto de configuración web que proporciona Firebase en `firebase-config.js`, sustituyendo:
+1. Abrir [Firebase Console](https://console.firebase.google.com/) con la cuenta del propietario y seleccionar `espera-en-dios`.
+2. Confirmar que el proyecto sigue en el plan Spark y que no hay cuenta de facturación vinculada.
+3. Verificar que la aplicación web registrada coincide con la configuración que ya está en `firebase-config.js`.
+4. No reemplazar la configuración actual salvo que Firebase muestre valores distintos:
    - `REEMPLAZAR_API_KEY`
    - `REEMPLAZAR_AUTH_DOMAIN`
    - `REEMPLAZAR_PROJECT_ID`
@@ -53,8 +53,8 @@ La integración no está comprobada contra un proyecto real. No hay todavía dat
 
 La configuración web (apiKey, authDomain, projectId y appId) identifica el proyecto y es pública por diseño. **No** copiar claves privadas, archivos de cuenta de servicio ni credenciales de administrador al repositorio. Antes de la primera publicación, dejar esta configuración ya rellenada. Si se cambia después de haber abierto la web en un dispositivo, incrementar también la versión de caché en `sw.js` para que no se reutilice una configuración antigua.
 
-5. En Authentication → Sign-in method, habilitar **Anonymous**.
-6. Crear Cloud Firestore en modo de producción. Elegir con cuidado la ubicación europea disponible más adecuada, ya que la ubicación de la base de datos no se puede cambiar después.
+5. Comprobar que Authentication → Sign-in method mantiene habilitado **Anonymous** y que `hitamartinezs-source.github.io` figura entre los dominios autorizados.
+6. Confirmar que Firestore existe en `europe-southwest1` (Madrid) y permanece en modo producción.
 7. Mantener el proyecto en Spark. No añadir una cuenta de facturación.
 
 ## Preparar el primer administrador
@@ -85,36 +85,34 @@ La creación manual inicial se hace desde la consola del propietario, que tiene 
 7. Cada miembro puede registrar cada día como `fall` (He caído), `clear` (No he caído) o dejarlo sin documento (Sin registrar). Puede consultar todos los calendarios, pero solo crear, cambiar o borrar los registros de su propio calendario.
 8. Las estadísticas distinguen caídas anotadas, días sin caída anotados y rachas de días consecutivos marcados expresamente como `clear`. Un día vacío nunca aumenta la racha.
 
-**Importante:** una cuenta anónima de Firebase queda vinculada al dispositivo/navegador. El acceso desde otros dispositivos mediante códigos temporales está descrito en las reglas como fase posterior, pero la interfaz de recuperación y alta de dispositivos aún no está terminada.
+**Importante:** la sesión anónima queda vinculada al dispositivo/navegador. La aplicación ya incluye un panel para generar un código temporal de un solo uso, válido durante 30 minutos, que permite vincular otro dispositivo mientras se conserva acceso desde el dispositivo original. No borres los datos del navegador ni cambies de móvil antes de preparar otro acceso. No hay recuperación por correo o contraseña.
 
 ## Reglas y pruebas obligatorias
 
 Antes de desplegar `firestore.rules`:
-- Probar en Firebase Emulator Suite las altas con invitación válida y ya utilizada. Las reglas actuales no implementan caducidad ni revocación de invitaciones; no prometer esas funciones hasta corregirlas y probarlas.
+- Probar en Firebase Emulator Suite el alta con invitación activa y el rechazo de una invitación ya utilizada. Las invitaciones QR no caducan; el administrador puede borrar una invitación que todavía no se haya utilizado.
 - Probar dos canjes simultáneos del mismo código: solo uno puede completarse.
 - Probar que una persona sin sesión no puede leer perfiles ni calendarios.
 - Probar que un miembro puede leer los calendarios del grupo.
 - Probar que un miembro no puede escribir ni borrar marcas de otro.
 - Probar que no se pueden añadir notas, explicaciones ni campos extra a una caída.
 - Probar que las fechas futuras se rechazan.
-- Probar acceso desde otro dispositivo solo cuando la interfaz de recuperación esté terminada. La revocación de invitaciones/accesos requiere pruebas específicas antes de habilitarla.
+- Probar el código temporal de vinculación de otro dispositivo, su caducidad a los 30 minutos y el rechazo de su segundo uso.
+- Probar que el administrador puede revocar/reactivar un dispositivo y que el dispositivo revocado pierde acceso.
 - Comprobar que no se almacenan correos, contraseñas ni detalles íntimos.
 
 La lista de aceptación está en `docs/PRUEBAS_MVP.md`. Las reglas actuales son un borrador de trabajo, no una certificación de seguridad. Los registros compartidos se agrupan en un documento `calendarYears/{año}` por miembro, con un mapa de fechas y estados, para reducir las lecturas repetidas. La interfaz solo muestra los estados `fall` y `clear`; no se guardan explicaciones ni motivos.
 
 ## Despliegue cuando se hayan superado las pruebas
 
-Desde un ordenador con Node.js:
+La web ya está publicada en GitHub Pages, así que para habilitar el backend no hace falta desplegar Hosting otra vez. Desde un ordenador con Node.js:
 1. Instalar o ejecutar Firebase CLI: `npx firebase-tools login`.
-2. Vincular el proyecto con el ID real: `npx firebase-tools use --add`.
+2. Seleccionar el proyecto `espera-en-dios`: `npx firebase-tools use --add`.
 3. Ejecutar Emulator Suite y superar las pruebas.
-4. Desplegar únicamente Hosting y reglas:
-   ```bash
-   npx firebase-tools deploy --only hosting,firestore:rules
-   ```
-5. Usar la URL gratuita `web.app` o `firebaseapp.com`. No comprar dominio.
-6. Verificar el acceso desde una sesión sin invitación, con una invitación usada y con una cuenta miembro.
-7. Confirmar en la consola que el proyecto sigue en Spark y que no existe cuenta de facturación vinculada.
+4. Desplegar **solo las reglas**: `npx firebase-tools deploy --only firestore:rules`.
+5. Abrir la consola Firebase → Firestore Database → Rules y comprobar que la fecha de publicación ha cambiado y que el contenido coincide con `firestore.rules`.
+6. Verificar el acceso sin invitación, con una invitación activa, con la misma invitación ya usada, y con un miembro.
+7. Confirmar que el proyecto sigue en Spark y que no existe cuenta de facturación vinculada.
 
 No desplegar reglas sin pruebas ni invitar a los diez miembros mientras la autenticación y los permisos no estén comprobados.
 
