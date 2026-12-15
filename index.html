@@ -277,7 +277,9 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
 window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
   const wrap=$('helpPanel'),list=$('helpRequestsList');
   if(!Array.isArray(requests))requests=[];
-  wrap.hidden=false;
+  // Función conservada para reactivar el acompañamiento en una versión futura.
+  // Por ahora, la sección de ayuda permanece oculta.
+  wrap.hidden=true;
   list.replaceChildren();
   const ownActive=requests.some(item=>item.id===ownId);
   $('requestHelpBtn').disabled=ownActive;
