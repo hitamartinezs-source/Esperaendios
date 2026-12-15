@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#263b32">
+<meta name="theme-color" content="#172943">
 <meta name="description" content="Espera en Dios: calendario compartido para caminar juntos con esperanza.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -216,6 +216,12 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:1px;padding:28px
  .layout{margin-top:18px}
 }
 
+
+/* Emblema oficial: marca visible en la cabecera y en la PWA */
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:2px}
+.brand:before{content:"";display:block;flex:0 0 48px;width:48px;height:48px;background:url("./icons/icon.svg") center/contain no-repeat;filter:drop-shadow(0 2px 5px #0004)}
+.brand small{margin-top:3px}
+@media(max-width:720px){.brand{gap:9px}.brand:before{flex-basis:40px;width:40px;height:40px}}
 </style>
 </head>
 <body>
