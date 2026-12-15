@@ -425,6 +425,68 @@ html[data-theme=dark] #muralSection{background:#202a24;border-color:#48564a;colo
 html[data-theme=dark] .mural-form,html[data-theme=dark] .mural-post{background:#28342c;border-color:#48564a}
 html[data-theme=dark] .mural-form textarea{background:#202a24;color:#eee}
 
+
+/* Rediseño del mural: composición limpia y campos sin desbordamientos */
+#muralSection{
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  padding:clamp(14px,3vw,30px);margin:0 auto;
+  border:1px solid #e4dccd;border-radius:22px;
+  background:#f7f5ef;color:#343a32;box-shadow:0 8px 28px #2636290b;
+}
+#muralSection *,#muralSection *::before,#muralSection *::after{box-sizing:border-box;min-width:0}
+#muralSection .mural-intro{
+  display:block;overflow:hidden;margin:0 0 22px;padding:clamp(22px,4vw,34px);
+  border-radius:17px;background:#344d40;color:#fff;
+}
+#muralSection .mural-intro:after{right:18px;top:14px;font-size:76px;opacity:.13}
+#muralSection .mural-intro h2{max-width:100%;font-size:clamp(26px,4vw,36px);line-height:1.15}
+#muralSection .mural-intro p{max-width:560px;font-size:14px;line-height:1.65}
+#muralSection .mural-form{
+  display:flex;flex-direction:column;align-items:stretch;gap:11px;
+  width:100%;max-width:760px;margin:0 auto 28px;padding:clamp(16px,3vw,22px);
+  border:1px solid #e7e1d6;border-radius:16px;background:#fff;
+  box-shadow:0 3px 14px #26362908;
+}
+#muralSection .mural-form label{display:block;width:100%;line-height:1.45;color:#35483b}
+#muralSection .mural-form textarea{
+  display:block;width:100%;max-width:100%;min-width:0;min-height:132px;
+  margin:0;padding:14px;box-sizing:border-box;resize:vertical;
+  border:1px solid #dcded6;border-radius:11px;background:#fbfcfa;
+  color:#303a32;font:inherit;line-height:1.55;overflow-wrap:anywhere;
+}
+#muralSection .mural-form textarea:focus{outline:2px solid #9aaf9b;outline-offset:1px}
+#muralSection .mural-form input[type=file]{display:block;width:100%;max-width:100%;min-width:0;padding:10px;border:1px dashed #c9cfc5;border-radius:10px;background:#fafbf8;font-size:13px}
+#muralSection .mural-form .muted{line-height:1.5}
+#muralSection #muralSubmit{align-self:flex-start;max-width:100%}
+#muralSection .mural-status{min-height:1.4em;overflow-wrap:anywhere;line-height:1.5}
+#muralSection .mural-admin-queue{width:100%;max-width:900px;margin:0 auto 24px;box-sizing:border-box}
+#muralSection .mural-list{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:13px;
+  width:100%;max-width:900px;margin:14px auto 0;
+}
+#muralSection .mural-post{
+  width:100%;min-width:0;padding:clamp(14px,2.5vw,20px);
+  border:1px solid #e6e1d7;border-radius:15px;background:#fff;
+  box-shadow:0 3px 12px #26362908;overflow:hidden;
+}
+#muralSection .mural-post-head{flex-wrap:wrap;align-items:baseline}
+#muralSection .mural-content{
+  display:block;width:100%;max-width:100%;margin:12px 0 4px;
+  color:#3d423c;line-height:1.7;white-space:pre-wrap;
+  overflow-wrap:anywhere;word-break:normal;
+}
+#muralSection .mural-photo{width:100%;max-width:100%;max-height:520px;object-fit:contain;background:#f0f0eb;border-radius:11px;margin-top:14px}
+#muralSection .daily-section-heading{max-width:900px;margin:24px auto 8px;color:#405545}
+html[data-theme=dark] #muralSection{background:#202a24;border-color:#465448;color:#edf0e9}
+html[data-theme=dark] #muralSection .mural-form,html[data-theme=dark] #muralSection .mural-post{background:#28342c;border-color:#465448}
+html[data-theme=dark] #muralSection .mural-form textarea,html[data-theme=dark] #muralSection .mural-form input[type=file]{background:#202a24;border-color:#526454;color:#edf0e9}
+html[data-theme=dark] #muralSection .mural-content{color:#e8ece5}
+@media(max-width:480px){
+  #muralSection{padding:12px;border-radius:16px}
+  #muralSection .mural-intro{padding:20px 17px}
+  #muralSection .mural-form{padding:14px}
+  #muralSection #muralSubmit{width:100%}
+}
 </style>
 </head>
 <body>
