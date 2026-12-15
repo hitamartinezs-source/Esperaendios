@@ -200,30 +200,67 @@ async function reviewMuralPost(post,nextStatus,button){
     await loadMural();
   }catch(error){$("muralFormStatus").textContent="No se pudo revisar la publicación: "+error.message;button.disabled=false;}
 }
+async function prepareMuralImage(file){
+  // Reduce fotos grandes del móvil antes de subirlas para evitar saturar la conexión.
+  if(!file)return null;
+  if(!file.type.startsWith("image/"))throw new Error("El archivo seleccionado no es una imagen.");
+  if(!("createImageBitmap" in window))return file;
+  let bitmap;
+  try{bitmap=await createImageBitmap(file);}
+  catch(_){return file;}
+  try{
+    const maxSide=1600, scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const context=canvas.getContext("2d");
+    if(!context)throw new Error("No se pudo preparar la fotografía en este dispositivo.");
+    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const blob=await new Promise((resolve,reject)=>{
+      canvas.toBlob(value=>value?resolve(value):reject(new Error("No se pudo comprimir la fotografía.")),"image/jpeg",0.82);
+    });
+    return new File([blob],"mural-"+Date.now()+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+  }finally{bitmap.close?.();}
+}
 async function submitMuralPost(event){
   event.preventDefault();
   const button=$("muralSubmit"), status=$("muralFormStatus");
-  const content=$("muralContent").value.trim(), file=$("muralImage").files[0];
-  if(!content&&!file){status.textContent="Escribe algo o adjunta una fotografía.";return;}
+  const content=$("muralContent").value.trim(), originalFile=$("muralImage").files[0];
+  if(!content&&!originalFile){status.textContent="Escribe algo o adjunta una fotografía.";return;}
   if(content.length>2000){status.textContent="El texto no puede superar los 2.000 caracteres.";return;}
-  if(file&&(!file.type.startsWith("image/")||file.size>5*1024*1024)){status.textContent="Elige una imagen válida de máximo 5 MB.";return;}
-  button.disabled=true;status.textContent="Enviando tu publicación para revisión…";
-  let imagePath=null;
+  if(originalFile&&(!originalFile.type.startsWith("image/")||originalFile.size>15*1024*1024)){
+    status.textContent="Elige una imagen válida de máximo 15 MB.";return;
+  }
+  button.disabled=true;
+  let imagePath=null, uploaded=false, saved=false;
   try{
-    if(file){
-      const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-      imagePath=user.id+"/"+crypto.randomUUID()+"."+extension;
+    let file=null;
+    if(originalFile){
+      status.textContent="Preparando la fotografía…";
+      file=await prepareMuralImage(originalFile);
+      if(file.size>5*1024*1024)throw new Error("La fotografía sigue siendo demasiado grande. Prueba con otra imagen.");
+      status.textContent="Subiendo la fotografía…";
+      imagePath=user.id+"/"+crypto.randomUUID()+".jpg";
       const {error:uploadError}=await supabase.storage.from("mural-images").upload(imagePath,file,{contentType:file.type,upsert:false});
       if(uploadError)throw uploadError;
+      uploaded=true;
     }
-    const {error}=await supabase.from("mural_posts").insert({user_id:user.id,content,image_path:imagePath,status:"pending"});
+    status.textContent="Guardando el texto y la fotografía en una sola publicación…";
+    const {data,error}=await supabase.from("mural_posts")
+      .insert({user_id:user.id,content,image_path:imagePath,status:"pending"})
+      .select("id").single();
     if(error)throw error;
+    saved=true;
     $("muralForm").reset();
-    status.textContent="¡Recibido! Tu publicación está pendiente de aprobación y todavía no es visible para el grupo.";
-    await loadMural();
+    status.textContent="¡Publicación recibida! Está pendiente de tu aprobación.";
+    try{await loadMural();}
+    catch(refreshError){status.textContent="La publicación sí se guardó y está pendiente de aprobación. No se pudo actualizar la vista: "+refreshError.message;}
   }catch(error){
-    if(imagePath)await supabase.storage.from("mural-images").remove([imagePath]);
-    status.textContent="No se pudo enviar la publicación: "+error.message;
+    if(uploaded&&!saved&&imagePath){
+      const {error:cleanupError}=await supabase.storage.from("mural-images").remove([imagePath]);
+      if(cleanupError)console.warn("No se pudo limpiar la imagen temporal:",cleanupError.message);
+    }
+    status.textContent="No se pudo completar la publicación: "+(error.message||"Error desconocido. Inténtalo de nuevo.");
   }finally{button.disabled=false;}
 }
 
