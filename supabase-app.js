@@ -137,6 +137,96 @@ async function togglePushNotifications(){
   finally{button.disabled=false;await updatePushButton();}
 }
 
+
+async function loadMural(){
+  const {data,error}=await supabase.from("mural_posts")
+    .select("id,user_id,content,image_path,status,created_at,reviewed_at")
+    .order("created_at",{ascending:false});
+  if(error)throw error;
+  renderMural(data||[]);
+}
+async function renderMural(posts){
+  const list=$("muralPosts"), queue=$("muralAdminQueue"), pendingList=$("muralPendingList");
+  const isAdmin=profile?.role==="admin" && profile?.status==="approved";
+  const approved=posts.filter(p=>p.status==="approved");
+  const pending=isAdmin?posts.filter(p=>p.status==="pending"):[];
+  queue.hidden=!isAdmin;
+  pendingList.replaceChildren();
+  if(isAdmin){
+    if(!pending.length){pendingList.textContent="No hay publicaciones pendientes."; }
+    for(const post of pending){
+      const card=await buildMuralCard(post,true);
+      pendingList.append(card);
+    }
+  }
+  list.replaceChildren();
+  if(!approved.length){
+    const empty=document.createElement("p");empty.className="muted";
+    empty.textContent="Todavía no hay publicaciones aprobadas. Puedes ser el primero en compartir algo.";
+    list.append(empty);return;
+  }
+  for(const post of approved) list.append(await buildMuralCard(post,false));
+}
+async function buildMuralCard(post,review){
+  const card=document.createElement("article");card.className="mural-post";
+  const head=document.createElement("div");head.className="mural-post-head";
+  const author=document.createElement("span");author.className="mural-author";
+  author.textContent=members.find(m=>m.id===post.user_id)?.display_name||"Un miembro";
+  const date=document.createElement("time");date.className="mural-date";
+  date.dateTime=post.created_at;
+  date.textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeStyle:"short"}).format(new Date(post.created_at));
+  head.append(author,date);card.append(head);
+  if(post.content){const body=document.createElement("p");body.className="mural-content";body.textContent=post.content;card.append(body);}
+  if(post.image_path){
+    const {data,error}=await supabase.storage.from("mural-images").createSignedUrl(post.image_path,3600);
+    if(!error&&data?.signedUrl){const img=document.createElement("img");img.className="mural-photo";img.src=data.signedUrl;img.alt="Fotografía compartida en el mural";img.loading="lazy";card.append(img);}
+  }
+  if(review){
+    const actions=document.createElement("div");actions.className="mural-actions";
+    const approve=document.createElement("button");approve.type="button";approve.className="btn";approve.textContent="Aprobar publicación";
+    approve.addEventListener("click",()=>reviewMuralPost(post,"approved",approve));
+    const reject=document.createElement("button");reject.type="button";reject.className="btn soft";reject.textContent="Rechazar";
+    reject.addEventListener("click",()=>reviewMuralPost(post,"rejected",reject));
+    actions.append(approve,reject);card.append(actions);
+  }
+  return card;
+}
+async function reviewMuralPost(post,nextStatus,button){
+  button.disabled=true;
+  try{
+    const {error}=await supabase.from("mural_posts").update({status:nextStatus,reviewed_at:new Date().toISOString()}).eq("id",post.id);
+    if(error)throw error;
+    $("muralFormStatus").textContent=nextStatus==="approved"?"Publicación aprobada y visible para el grupo.":"Publicación rechazada.";
+    await loadMural();
+  }catch(error){$("muralFormStatus").textContent="No se pudo revisar la publicación: "+error.message;button.disabled=false;}
+}
+async function submitMuralPost(event){
+  event.preventDefault();
+  const button=$("muralSubmit"), status=$("muralFormStatus");
+  const content=$("muralContent").value.trim(), file=$("muralImage").files[0];
+  if(!content&&!file){status.textContent="Escribe algo o adjunta una fotografía.";return;}
+  if(content.length>2000){status.textContent="El texto no puede superar los 2.000 caracteres.";return;}
+  if(file&&(!file.type.startsWith("image/")||file.size>5*1024*1024)){status.textContent="Elige una imagen válida de máximo 5 MB.";return;}
+  button.disabled=true;status.textContent="Enviando tu publicación para revisión…";
+  let imagePath=null;
+  try{
+    if(file){
+      const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+      imagePath=user.id+"/"+crypto.randomUUID()+"."+extension;
+      const {error:uploadError}=await supabase.storage.from("mural-images").upload(imagePath,file,{contentType:file.type,upsert:false});
+      if(uploadError)throw uploadError;
+    }
+    const {error}=await supabase.from("mural_posts").insert({user_id:user.id,content,image_path:imagePath,status:"pending"});
+    if(error)throw error;
+    $("muralForm").reset();
+    status.textContent="¡Recibido! Tu publicación está pendiente de aprobación y todavía no es visible para el grupo.";
+    await loadMural();
+  }catch(error){
+    if(imagePath)await supabase.storage.from("mural-images").remove([imagePath]);
+    status.textContent="No se pudo enviar la publicación: "+error.message;
+  }finally{button.disabled=false;}
+}
+
 async function loadGroup(){
   const p=await supabase.from("profiles").select("id,display_name,status,role,created_at");
   if(p.error)throw p.error;
@@ -155,7 +245,7 @@ async function loadGroup(){
   if(e.error)throw e.error;if(h.error)throw h.error;
   entries=e.data||[];helpRequests=h.data||[];
   showApp();
-  refreshCalendar();refreshHelp();await loadIntentions();await updatePushButton();
+  refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
 async function startRealtime(){
   if(channel)await supabase.removeChannel(channel);
@@ -164,6 +254,7 @@ async function startRealtime(){
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_entries"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))
     .subscribe();
 }
 async function boot(){
@@ -177,6 +268,7 @@ async function boot(){
   }
   showGate("Escribe tu nombre para solicitar acceso.");
 }
+$("muralForm").addEventListener("submit",submitMuralPost);
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   const name=$("displayName").value.trim();
