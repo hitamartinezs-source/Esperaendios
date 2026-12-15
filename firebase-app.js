@@ -41,6 +41,8 @@ if (!firebaseConfigured) {
 
     const app = appSdk.initializeApp(firebaseConfig);
     const auth = authSdk.getAuth(app);
+    // Keep anonymous authentication across page refreshes and browser restarts.
+    await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
     const db = dbSdk.getFirestore(app);
     let ownMemberId = null;
     let selectedMemberId = null;
