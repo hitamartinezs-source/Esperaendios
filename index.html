@@ -334,6 +334,25 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 .prayer-toggle{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .prayer-toggle:focus-visible,#prayerClose:focus-visible{outline:3px solid #c59b5b;outline-offset:3px}
 #prayerSection[hidden]{display:none!important}
+
+/* Descubrimiento espiritual diario */
+.daily-discovery{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin:20px 0 24px}
+.daily-card{position:relative;overflow:hidden;padding:22px;border:1px solid #e6dccb;border-radius:20px;background:linear-gradient(145deg,#fffdf8,#f2eadc);box-shadow:0 8px 24px rgba(27,43,64,.055)}
+.daily-card.saint-card{background:linear-gradient(145deg,#203653,#14243b);color:#fff;border-color:#344b67}
+.daily-kicker{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#9a7848}
+.saint-card .daily-kicker{color:#e4c995}
+.daily-card h2{font:26px/1.15 Georgia,serif;margin:9px 0 7px;color:#263c56}
+.saint-card h2{color:#fff}
+.daily-card p{font-size:14px;line-height:1.65;margin:8px 0;color:#5f6265}
+.saint-card p{color:#e6e9ed}
+.daily-reference{font:italic 18px Georgia,serif;color:#304967;margin:12px 0 5px}
+.daily-reflection{padding-top:10px;border-top:1px solid #e6dccb;margin-top:12px!important}
+.saint-card .daily-reflection{border-color:#ffffff30}
+.daily-season{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:7px 11px;border:1px solid #d9c8a9;border-radius:99px;background:#fffaf0;color:#715b3b;font-size:11px;font-weight:700}
+.daily-date{font-size:11px;color:#89847c;letter-spacing:.7px;text-transform:capitalize}
+.daily-more{font-size:12px!important;color:#9a7848!important;margin-top:14px!important}
+.saint-card .daily-more{color:#e4c995!important}
+@media(max-width:760px){.daily-discovery{grid-template-columns:1fr}.daily-card{padding:19px}.daily-card h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -372,6 +391,26 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 <g fill="#e9d3a6" opacity=".7"><circle cx="112" cy="93" r="2"/><circle cx="178" cy="62" r="1.5"/><circle cx="618" cy="74" r="2"/><circle cx="686" cy="175" r="1.5"/><circle cx="570" cy="238" r="1.2"/></g><rect width="760" height="520" fill="url(#grain)" opacity=".6"/></svg>
   <div class="hero-caption">UN CAMINO · UNA COMUNIDAD · UNA ESPERANZA</div>
 </section>
+
+<section class="daily-discovery" id="dailyDiscovery" aria-label="Descubrimiento espiritual de hoy">
+  <article class="daily-card" aria-labelledby="dailyReadingTitle">
+    <div class="daily-kicker">La Palabra · descubre algo nuevo</div>
+    <div class="daily-date" id="dailyDate"></div>
+    <h2 id="dailyReadingTitle">Una lectura para tu camino</h2>
+    <div class="daily-reference" id="dailyReadingReference"></div>
+    <p id="dailyReadingSummary"></p>
+    <p class="daily-reflection" id="dailyReadingReflection"></p>
+    <p class="daily-more">Pasaje seleccionado fuera del leccionario de la Eucaristía.</p>
+  </article>
+  <article class="daily-card saint-card" aria-labelledby="dailySaintTitle">
+    <div class="daily-kicker">Conoce a nuestros santos</div>
+    <h2 id="dailySaintTitle">Un testimonio para descubrir</h2>
+    <p id="dailySaintLife"></p>
+    <p class="daily-reflection" id="dailySaintVirtue"></p>
+    <p class="daily-more" id="dailySaintFeast"></p>
+  </article>
+</section>
+<div class="daily-season" id="dailyLiturgicalSeason" aria-live="polite">✦ Tiempo litúrgico</div>
 <section class="home-shortcuts" aria-label="Apartados principales">
   <a class="shortcut-card" href="#calendarSection">
     <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2"/></svg></span>
@@ -730,6 +769,101 @@ document.getElementById("prayerClose").addEventListener("click",()=>setPrayerOpe
 })();
 </script>
 
+
+<script>
+(function(){
+const readings=[
+["Génesis 12,1-9","La llamada de Abrahán","Abrahán se pone en camino confiando en una promesa, aunque todavía no conoce el destino.","¿Qué paso de confianza puedo dar hoy, aunque no tenga todas las respuestas?"],
+["Éxodo 3,1-12","Dios llama a Moisés","En la zarza ardiente, Moisés descubre que Dios ve el sufrimiento de su pueblo y cuenta con él para liberarlo.","¿En qué situación puedo ser hoy instrumento de ayuda para alguien?"],
+["1 Samuel 3,1-10","Habla, Señor, que tu siervo escucha","El joven Samuel aprende a reconocer la voz de Dios con la ayuda de Elí.","¿Estoy dejando un momento de silencio para escuchar a Dios?"],
+["Salmo 23","El Señor es mi pastor","La imagen del pastor expresa la confianza en Dios, que guía, acompaña y sostiene incluso en los valles oscuros.","¿En qué aspecto de mi vida necesito dejarme guiar?"],
+["Salmo 27","Buscar el rostro de Dios","El salmista expresa su deseo de permanecer cerca de Dios y encontrar en Él luz y fortaleza.","¿Qué miedo puedo poner hoy delante de Dios?"],
+["Salmo 51","Un corazón renovado","Una oración sincera pide misericordia y un corazón limpio, capaz de comenzar de nuevo.","¿Hay algo que necesito reconocer y entregar a Dios?"],
+["Proverbios 3,1-12","Confiar más allá de mis propios planes","La sabiduría bíblica invita a confiar en Dios y a no apoyarse únicamente en la propia prudencia.","¿En qué decisión necesito pedir luz y consejo?"],
+["Isaías 43,1-7","No temas: eres valioso","El profeta transmite al pueblo que Dios no lo abandona y lo llama por su nombre.","¿Me creo de verdad que mi vida tiene valor para Dios?"],
+["Miqueas 6,6-8","Lo que Dios espera de nosotros","La vida creyente se concreta en practicar la justicia, amar la misericordia y caminar humildemente con Dios.","¿Cómo puedo vivir hoy la misericordia de forma concreta?"],
+["Mateo 5,1-12","Las bienaventuranzas","Jesús llama felices a quienes viven con corazón pobre, misericordioso, limpio y comprometido con la paz.","¿Qué bienaventuranza me cuesta más vivir?"],
+["Mateo 6,25-34","No vivir dominados por la preocupación","Jesús invita a confiar en el cuidado del Padre y a vivir el presente sin quedar atrapados por la ansiedad del mañana.","¿Qué preocupación puedo dejar hoy en manos de Dios?"],
+["Mateo 7,24-27","Construir sobre roca","Jesús compara la vida con una casa: escuchar sus palabras y ponerlas en práctica le da cimientos firmes.","¿Qué enseñanza de Jesús puedo convertir hoy en una acción?"],
+["Marcos 4,35-41","La tempestad y la confianza","Los discípulos sienten miedo en medio de la tormenta; Jesús les invita a confiar incluso cuando parece ausente.","¿Qué tormenta interior necesito atravesar con confianza?"],
+["Lucas 10,25-37","El buen samaritano","La parábola muestra que el prójimo es quien se acerca y actúa con compasión, más allá de diferencias y excusas.","¿Quién necesita que me acerque y no pase de largo?"],
+["Lucas 15,11-32","El padre misericordioso","La parábola presenta un amor que espera, sale al encuentro y celebra el regreso de quien se había perdido.","¿Me cuesta más aceptar el perdón o perdonar a otra persona?"],
+["Lucas 19,1-10","Jesús mira a Zaqueo","Zaqueo descubre que Jesús lo mira sin desprecio; ese encuentro transforma sus decisiones y su relación con los demás.","¿Qué tendría que cambiar en mi vida después de encontrarme con Jesús?"],
+["Juan 4,4-26","El encuentro junto al pozo","Jesús conversa con una mujer samaritana y abre un diálogo que despierta en ella una búsqueda más profunda.","¿Qué sed interior intento llenar y dónde busco saciarla?"],
+["Juan 8,1-11","Misericordia que abre un futuro","Jesús evita la condena y llama a una vida nueva, sin negar la verdad ni humillar a la persona.","¿Cómo puedo corregir sin juzgar ni despreciar?"],
+["Juan 15,1-11","Permanecer unidos a Jesús","La imagen de la vid y los sarmientos enseña que la vida cristiana nace de permanecer unidos a Cristo.","¿Qué me ayuda a mantener viva mi relación con Jesús?"],
+["Romanos 8,31-39","Nada puede separarnos del amor de Dios","Pablo proclama una esperanza firme: ninguna dificultad tiene la última palabra sobre el amor de Dios.","¿Qué dificultad necesito mirar desde esta esperanza?"],
+["1 Corintios 13,1-13","El amor es lo que permanece","Pablo describe un amor paciente, servicial y verdadero, que no busca imponerse ni guardar rencor.","¿Qué gesto concreto puede hacer hoy más paciente mi amor?"],
+["Gálatas 5,16-25","Los frutos del Espíritu","La vida guiada por el Espíritu se reconoce por el amor, la alegría, la paz, la paciencia y el dominio de uno mismo.","¿Qué fruto del Espíritu necesito cultivar especialmente?"],
+["Filipenses 4,4-9","La paz en medio de las inquietudes","Pablo anima a presentar las preocupaciones a Dios y a cuidar aquello que alimenta el bien y la paz interior.","¿Qué pensamiento bueno puedo elegir alimentar hoy?"],
+["Santiago 1,19-27","Escuchar y poner en práctica","La fe no se queda en palabras: se expresa en una escucha humilde y en obras concretas de amor.","¿Qué puedo hacer hoy para que mi fe se note en mis actos?"]
+];
+const saints=[
+["San José","Esposo de María y custodio de Jesús, los Evangelios lo presentan como un hombre justo que acoge la voluntad de Dios y cuida de su familia con discreción.","Humildad, fidelidad y trabajo cotidiano.","Memoria: 19 de marzo."],
+["Santa Teresa de Jesús","Reformadora del Carmelo y maestra de oración, enseñó a cultivar una relación de amistad y confianza con Cristo.","Oración, valentía y perseverancia.","Memoria: 15 de octubre."],
+["San Francisco de Asís","Abandonó una vida acomodada para vivir el Evangelio en pobreza, fraternidad y cercanía a toda la creación.","Sencillez, paz y cuidado de los pobres.","Memoria: 4 de octubre."],
+["Santa Teresa de Calcuta","Fundó las Misioneras de la Caridad y dedicó su vida al servicio de personas pobres y abandonadas en Calcuta y otros lugares.","Caridad concreta y entrega.","Memoria: 5 de septiembre."],
+["San Agustín de Hipona","Tras una larga búsqueda personal, se convirtió al cristianismo y llegó a ser obispo y uno de los grandes pensadores de la Iglesia.","Búsqueda de la verdad y conversión.","Memoria: 28 de agosto."],
+["Santa Clara de Asís","Discípula de san Francisco, fundó la comunidad de las clarisas y vivió con radicalidad la pobreza evangélica.","Confianza, sencillez y libertad interior.","Memoria: 11 de agosto."],
+["San Ignacio de Loyola","Fundador de la Compañía de Jesús, desarrolló los Ejercicios Espirituales para ayudar a discernir y buscar la voluntad de Dios.","Discernimiento y entrega.","Memoria: 31 de julio."],
+["Santa Catalina de Siena","Dominica y doctora de la Iglesia, destacó por su vida de oración y por su compromiso con la unidad y la renovación de la Iglesia.","Valentía, oración y amor a la Iglesia.","Memoria: 29 de abril."],
+["San Juan Bosco","Sacerdote italiano que dedicó su vida a la educación y acompañamiento de jóvenes, especialmente de los más necesitados.","Alegría, educación y cercanía.","Memoria: 31 de enero."],
+["Santa Teresa Benedicta de la Cruz (Edith Stein)","Filósofa y carmelita, buscó la verdad, abrazó la fe católica y murió en Auschwitz durante la persecución nazi.","Búsqueda de la verdad y fortaleza.","Memoria: 9 de agosto."],
+["San Martín de Porres","Religioso dominico peruano conocido por su servicio a enfermos y pobres y por su trato compasivo con todos.","Humildad, servicio y fraternidad.","Memoria: 3 de noviembre."],
+["Santa Mónica","Madre de san Agustín, perseveró durante años en la oración por la conversión de su hijo.","Perseverancia y esperanza.","Memoria: 27 de agosto."],
+["San Óscar Romero","Arzobispo de San Salvador, defendió la dignidad de los pobres y denunció la violencia; fue asesinado mientras celebraba la Eucaristía.","Justicia, valentía y defensa de la vida.","Memoria: 24 de marzo."],
+["Santa Juana de Arco","Joven francesa que, en medio de la guerra, afirmó sentirse llamada a ayudar a su pueblo y mantuvo su fe hasta la muerte.","Coraje y fidelidad a la conciencia.","Memoria: 30 de mayo."],
+["San Felipe Neri","Sacerdote italiano que impulsó una vida cristiana alegre y cercana, reuniendo a jóvenes para la oración y la formación.","Alegría, humildad y amistad.","Memoria: 26 de mayo."],
+["Santa Isabel de Hungría","Princesa que dedicó sus bienes y energías al cuidado de enfermos y personas pobres.","Generosidad y misericordia.","Memoria: 17 de noviembre."],
+["San Benito de Nursia","Abad y padre del monacato occidental, su regla propone una vida equilibrada de oración, trabajo y comunidad.","Estabilidad, oración y equilibrio.","Memoria: 11 de julio."],
+["Santa Josefina Bakhita","Nacida en Sudán, sufrió la esclavitud y después encontró en la fe una experiencia de libertad y esperanza.","Dignidad, perdón y libertad.","Memoria: 8 de febrero."],
+["San Maximiliano Kolbe","Franciscano conventual polaco que ofreció su vida en Auschwitz para salvar a otro prisionero.","Amor sacrificado y entrega.","Memoria: 14 de agosto."],
+["Santa Gianna Beretta Molla","Médica italiana, esposa y madre, vivió su vocación familiar y profesional con generosidad.","Amor a la vida y responsabilidad.","Memoria: 28 de abril."],
+["San Vicente de Paúl","Sacerdote francés que organizó obras de ayuda a pobres y enfermos e impulsó la caridad organizada.","Servicio y compasión eficaz.","Memoria: 27 de septiembre."],
+["Santa Isabel de Portugal","Reina conocida por su trabajo por la paz y por su atención a personas necesitadas.","Reconciliación y generosidad.","Memoria: 4 de julio."],
+["San Juan de la Cruz","Carmelita y poeta místico, enseñó el camino de la unión con Dios a través de la fe, la esperanza y el amor.","Vida interior y confianza.","Memoria: 14 de diciembre."],
+["Santa María Magdalena","Discípula de Jesús, los Evangelios la presentan como testigo de la Resurrección y mensajera para los apóstoles.","Fidelidad y anuncio de la esperanza.","Memoria: 22 de julio."]
+];
+const date=new Date();
+const localDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
+const dateObj=new Date(localDate+"T12:00:00");
+const dateLabel=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(dateObj);
+const dayNumber=Math.floor(Date.UTC(dateObj.getFullYear(),dateObj.getMonth(),dateObj.getDate())/86400000);
+function pickIndex(length,offset,multiplier){return ((dayNumber*multiplier+offset)%length+length)%length;}
+const reading=readings[pickIndex(readings.length,7,17)];
+const saint=saints[pickIndex(saints.length,13,11)];
+document.getElementById("dailyDate").textContent=dateLabel;
+document.getElementById("dailyReadingTitle").textContent=reading[1];
+document.getElementById("dailyReadingReference").textContent=reading[0];
+document.getElementById("dailyReadingSummary").textContent=reading[2];
+document.getElementById("dailyReadingReflection").textContent="Para meditar: "+reading[3];
+document.getElementById("dailySaintTitle").textContent=saint[0];
+document.getElementById("dailySaintLife").textContent=saint[1];
+document.getElementById("dailySaintVirtue").textContent="Para aprender: "+saint[2];
+document.getElementById("dailySaintFeast").textContent=saint[3];
+function easterSunday(year){
+ const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h= (19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+ return new Date(Date.UTC(year,month-1,day));
+}
+function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;}
+function seasonFor(d){
+ const y=d.getUTCFullYear(),easter=easterSunday(y),ash=addDays(easter,-46),pentecost=addDays(easter,49);
+ const christmasStart=new Date(Date.UTC(y,11,25)),christmasEnd=new Date(Date.UTC(y+1,0,7));
+ const nextChristmas=new Date(Date.UTC(y+1,11,25));
+ const adventStart=addDays(nextChristmas,-28);
+ if(d>=christmasStart&&d<christmasEnd)return "Tiempo de Navidad";
+ if(d>=new Date(Date.UTC(y,0,7))&&d<ash)return "Tiempo Ordinario";
+ if(d>=ash&&d<easter)return "Cuaresma";
+ if(d>=easter&&d<=pentecost)return "Tiempo de Pascua";
+ if(d>=adventStart&&d<christmasStart)return "Adviento";
+ const previousChristmas=new Date(Date.UTC(y-1,11,25));
+ const previousChristmasEnd=new Date(Date.UTC(y,0,7));
+ if(d>=previousChristmas&&d<previousChristmasEnd)return "Tiempo de Navidad";
+ return "Tiempo Ordinario";
+}
+document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
+})();
+</script>
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body></html>
