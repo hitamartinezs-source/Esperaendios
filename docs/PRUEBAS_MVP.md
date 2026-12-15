@@ -28,6 +28,15 @@ Todas las pruebas deben realizarse primero con datos ficticios. No invitar a mie
 - [ ] Se muestra la última caída anotada y el último día registrado.
 - [ ] Un miembro no puede editar el calendario de otro.
 
+## Solicitudes de apoyo
+- [ ] Un miembro activo puede publicar una solicitud con el botón «Necesito ayuda».
+- [ ] Los miembros activos pueden ver en directo las solicitudes mientras tienen la aplicación abierta.
+- [ ] La solicitud solo contiene el identificador del miembro, su nombre visible, estado y fecha; no admite motivos ni mensajes.
+- [ ] Un miembro no puede crear ni retirar la solicitud de otra persona.
+- [ ] El autor puede retirar su propia solicitud con «Ya estoy mejor».
+- [ ] Una persona sin sesión activa no puede leer ni crear solicitudes.
+- [ ] Si la aplicación está cerrada, no se promete una notificación push; la solicitud aparece al volver a abrirla.
+
 ## Acceso y consentimiento
 
 - [ ] La pantalla de acceso no pide correo ni contraseña.
