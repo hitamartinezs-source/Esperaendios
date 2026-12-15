@@ -769,6 +769,57 @@ html[data-theme=dark] #dailyDiscovery .daily-card .daily-scripture{
  background:#eadcc7!important;border-color:#d6c0a0!important;
 }
 
+
+/* APP SHELL: navegación lateral y vistas contenidas */
+main{max-width:1500px!important;margin:0 auto!important;padding:14px clamp(12px,2.2vw,30px)!important}
+.app-workspace{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;min-height:calc(100dvh - 150px);align-items:stretch}
+.app-nav{display:flex;flex-direction:column;gap:7px;padding:12px;background:rgba(255,250,240,.92);border:1px solid #dfcfb7;border-radius:20px;align-self:start;position:sticky;top:14px;box-shadow:0 8px 25px rgba(65,46,32,.07)}
+.app-nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:12px;padding:13px 14px;background:transparent;color:#665346;text-align:left;font:600 14px inherit;cursor:pointer;transition:background .16s,color .16s}
+.app-nav-item:hover{background:#f2e7d6}
+.app-nav-item.active{background:#704438;color:#fff;box-shadow:0 4px 12px rgba(80,48,34,.18)}
+.app-nav-icon{display:grid;place-items:center;width:25px;height:25px;font-size:20px;line-height:1}
+.app-panels{min-width:0;min-height:0}
+.app-panel{display:none;min-width:0;max-height:calc(100dvh - 155px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 18px 2px;scrollbar-width:thin}
+.app-panel.active{display:block}
+.app-panel[hidden]{display:none!important}
+.app-panel>.hero{margin:0 0 15px;min-height:180px}
+.app-panel>.daily-discovery{margin:0 0 14px;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:12px}
+.app-panel>.daily-discovery .daily-card{padding:17px}
+.app-panel>.daily-discovery .daily-scripture{margin:10px 0;padding:12px}
+.app-panel>.daily-discovery .daily-card p{font-size:14px!important;line-height:1.65!important}
+.app-panel>.daily-season{margin:0 0 12px}
+.app-panel>.home-shortcuts{display:none}
+.app-panel>#helpPanel{margin-top:12px}
+.app-panel>.layout{margin:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:14px;align-items:start}
+.app-panel>#muralSection{display:block}
+.app-panel>#prayerSection{display:block}
+.app-panel>#groupOverview{display:block}
+.app-panel>#groupOverview[hidden]{display:none}
+.app-panel .calendar-card,.app-panel .stats-card{min-width:0}
+.app-panel #calendarSection{padding:18px}
+.app-panel #statsSection{padding:18px}
+.app-panel #muralSection{padding:clamp(15px,2vw,28px)}
+.app-panel #prayerSection{margin:0}
+@media(max-width:850px){
+ .app-workspace{grid-template-columns:1fr;gap:8px;min-height:calc(100dvh - 140px)}
+ .app-nav{position:sticky;top:0;z-index:20;flex-direction:row;justify-content:space-around;gap:4px;padding:6px;border-radius:14px}
+ .app-nav-item{justify-content:center;flex-direction:column;gap:3px;padding:7px 4px;font-size:11px;flex:1}
+ .app-nav-icon{font-size:18px;width:auto;height:20px}
+ .app-panel{max-height:calc(100dvh - 220px);padding:0 1px 14px}
+ .app-panel>.daily-discovery{grid-template-columns:1fr}
+ .app-panel>.hero{min-height:155px}
+ .app-panel>.layout{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ main{padding:8px 9px!important}
+ .app-workspace{min-height:calc(100dvh - 125px)}
+ .app-nav-item{font-size:10px}
+ .app-panel{max-height:calc(100dvh - 205px)}
+ .app-panel>.hero{min-height:135px}
+ .app-panel>.daily-discovery .daily-card{padding:15px}
+ .app-panel>.layout{gap:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1399,4 +1450,69 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script>
+
+/* Navegación tipo aplicación: paneles independientes sin página interminable */
+(function(){
+ const main=document.querySelector("main");
+ if(!main || document.getElementById("appWorkspace")) return;
+ const oldTabs=main.querySelector(".main-tabs");
+ if(!oldTabs) return;
+ main.classList.remove("mural-mode");
+ oldTabs.innerHTML="";
+ oldTabs.className="app-nav";
+ oldTabs.setAttribute("aria-label","Navegación principal");
+ const shell=document.createElement("div");shell.className="app-workspace";shell.id="appWorkspace";
+ const content=document.createElement("div");content.className="app-panels";
+ const specs=[
+  {id:"home",label:"Inicio",icon:"⌂"},
+  {id:"calendar",label:"Calendario",icon:"▦"},
+  {id:"prayer",label:"Oración",icon:"✧"},
+  {id:"mural",label:"Mural",icon:"♡"},
+  {id:"community",label:"Comunidad",icon:"♧"}
+ ];
+ const panels={};
+ specs.forEach((s)=>{
+  const p=document.createElement("section");p.className="app-panel";p.id="view-"+s.id;
+  p.setAttribute("aria-label",s.label);panels[s.id]=p;content.append(p);
+  const b=document.createElement("button");b.type="button";b.className="app-nav-item";
+  b.dataset.view=s.id;b.innerHTML='<span class="app-nav-icon" aria-hidden="true">'+s.icon+'</span><span>'+s.label+'</span>';
+  b.addEventListener("click",()=>select(s.id));oldTabs.append(b);
+ });
+ shell.append(oldTabs,content);main.insertBefore(shell,main.firstChild);
+ const move=(id,target)=>{const el=document.getElementById(id);if(el)panels[target].append(el);};
+ ["welcomeTitle"].forEach(()=>{});
+ const hero=main.querySelector(".hero");if(hero)panels.home.append(hero);
+ move("dailyDiscovery","home");move("dailyLiturgicalSeason","home");move("home-shortcuts","home");move("helpPanel","home");
+ move("muralSection","mural");
+ const prayer=document.getElementById("prayerSection");if(prayer){prayer.hidden=false;panels.prayer.append(prayer);}
+ const layout=main.querySelector(".layout");if(layout)panels.calendar.append(layout);
+ move("groupOverview","community");move("storageNotice","community");move("adminInvitePanel","community");move("deviceAdminStatus","community");
+ const legacyTabs=main.querySelector(".main-tabs");
+ // Cualquier elemento restante no interactivo se conserva en Comunidad para no perder herramientas de administración.
+ Array.from(main.children).forEach(el=>{
+  if(el!==shell && el.tagName!=="SCRIPT" && !el.classList.contains("app-workspace")) panels.community.append(el);
+ });
+ function select(id){
+  if(!panels[id]) return;
+  Object.entries(panels).forEach(([key,p])=>{p.hidden=key!==id;p.classList.toggle("active",key===id);});
+  oldTabs.querySelectorAll(".app-nav-item").forEach(b=>{
+   const active=b.dataset.view===id;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false");
+  });
+  document.body.dataset.appView=id;
+  history.replaceState(null,"",location.pathname+location.search+"#"+(id==="home"?"":id));
+  const prayerToggle=document.getElementById("prayerToggle");
+  if(id==="prayer" && prayerToggle) prayerToggle.setAttribute("aria-expanded","true");
+ }
+ oldTabs.querySelector('[data-view="home"]').classList.add("active");
+ select(location.hash==="#muralSection"?"mural":(["calendar","prayer","mural","community"].includes(location.hash.slice(1))?location.hash.slice(1):"home"));
+ // Las tarjetas de acceso rápido pasan a abrir su panel, no a desplazar la página.
+ main.querySelectorAll('.shortcut-card[href="#calendarSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
+ main.querySelectorAll('.shortcut-card[href="#groupOverview"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("community");}));
+ main.querySelectorAll('.shortcut-card[href="#statsSection"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();select("calendar");}));
+ const prayerToggle=document.getElementById("prayerToggle");
+ if(prayerToggle) prayerToggle.addEventListener("click",()=>select("prayer"));
+})();
+
+</script>
 </body></html>
