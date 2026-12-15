@@ -431,7 +431,7 @@ function renderIntentions(){
       edit.addEventListener("click",()=>{$("intentionId").value=item.id;$("intentionTitle").value=item.title||"";$("intentionText").value=item.intention;$("intentionVisibility") && ($("intentionVisibility").value="shared");$("cancelIntention").hidden=false;$("saveIntention").textContent="Guardar cambios";$("intentionStatus").textContent="Editando tu intención.";$("intentionForm").scrollIntoView({behavior:"smooth",block:"center"});});
       const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="Eliminar";
       remove.addEventListener("click",async()=>{if(!confirm("¿Quieres eliminar esta intención?"))return;remove.disabled=true;try{const {error}=await supabase.from("prayer_intentions").delete().eq("id",item.id).eq("user_id",user.id);if(error)throw error;await loadIntentions();$("intentionStatus").textContent="Intención eliminada.";}catch(error){$("intentionStatus").textContent="No se pudo eliminar: "+error.message;remove.disabled=false;}});
-      actions.append(edit,toggle,remove);card.append(actions);
+      actions.append(edit,remove);card.append(actions);
     }
     target.append(card);
   };
