@@ -1441,6 +1441,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 const $=id=>document.getElementById(id);
 const storageKey='espera_mvp_daily_status_v2';
 let statuses={};
+let reflections={};
 try{
   const savedRaw=localStorage.getItem(storageKey);
   if(savedRaw!==null){
@@ -1492,6 +1493,12 @@ function renderSelectedDay(){
   $('setFall').disabled=!editable||future;
   $('setClear').disabled=$('setFall').disabled;
   $('removeStatus').disabled=!editable||!current;
+  const support=$('fallSupport');
+  support.hidden=!(current==='fall'&&editable);
+  if(!support.hidden){
+    $('calendarReflection').value=reflections[selectedDate]||'';
+    $('reflectionStatus').textContent=reflections[selectedDate]?'Reflexión guardada. Solo tú puedes leerla.':'Este espacio es privado. Puedes dejarlo en blanco.';
+  }
   $('setFall').setAttribute('aria-pressed',String(current==='fall'));
   $('setClear').setAttribute('aria-pressed',String(current==='clear'));
   if(!editable)$('calendarStatus').textContent='Puedes consultar este calendario, pero solo modificar el tuyo.';
@@ -1549,6 +1556,19 @@ $('nextMonth').addEventListener('click',()=>changeMonth(1));
 $('setFall').addEventListener('click',()=>setStatus('fall'));
 $('setClear').addEventListener('click',()=>setStatus('clear'));
 $('removeStatus').addEventListener('click',()=>setStatus(null));
+$('saveReflection').addEventListener('click',async()=>{
+  const button=$('saveReflection'),status=$('reflectionStatus');
+  button.disabled=true;status.textContent='Guardando tu reflexión…';
+  const ok=await window.ESPERA_SAVE_REFLECTION?.(selectedDate,$('calendarReflection').value);
+  if(ok!==true&&status.textContent==='Guardando tu reflexión…')status.textContent='No se pudo guardar. Inténtalo de nuevo.';
+  button.disabled=false;
+});
+window.ESPERA_APPLY_REFLECTIONS=next=>{reflections=next||{};};
+window.ESPERA_REFLECTION_SAVED=(day,content)=>{
+  if(content)reflections[day]=content;else delete reflections[day];
+  $('reflectionStatus').textContent=content?'Reflexión guardada. Solo tú puedes leerla.':'Reflexión eliminada.';
+};
+window.ESPERA_REFLECTION_ERROR=message=>{$('reflectionStatus').textContent=message;};
 $('calendarMemberSelect').addEventListener('change',event=>window.ESPERA_SELECT_MEMBER?.(event.target.value));
 render();
 window.ESPERA_APPLY_REMOTE_MARKS=(nextStatuses,selectedId,ownId,displayName)=>{
