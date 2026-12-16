@@ -1207,6 +1207,23 @@ html[data-theme=dark] .fall-support textarea{background:#202a24;border-color:#53
 html[data-theme=dark] .fall-reading,html[data-theme=dark] .fall-community-post{background:#202a24;border-color:#53644f}
 html[data-theme=dark] .fall-reading p{color:#e5e9df}
 
+
+.saint-dossier{display:grid;gap:8px;margin-top:16px}
+.saint-dossier details{border:1px solid #e4dccd;border-radius:10px;background:rgba(255,255,255,.62);padding:10px 13px}
+.saint-dossier summary{font-weight:700;color:#365542;cursor:pointer;line-height:1.45}
+.saint-dossier details p{white-space:pre-line;line-height:1.7;margin:10px 0 2px;color:#465147}
+.help-dynamic-reading{margin-top:14px}
+.help-reading-card{padding:16px;border:1px solid #d8cbb1;border-radius:13px;background:#fffaf0;margin:12px 0}
+.help-reading-card h3{margin:0 0 8px;color:#365542;font-family:Georgia,serif}
+.help-reading-card .reading-reference{font-weight:700;color:#6e5730}
+.help-reading-card .reading-verse{line-height:1.65;margin:8px 0}
+.help-reading-card .reading-reflection{line-height:1.7;white-space:pre-line}
+#fallDynamicReflection{margin-top:10px}
+#fallDynamicReflection p{white-space:pre-line;line-height:1.65}
+html[data-theme=dark] .saint-dossier details,html[data-theme=dark] .help-reading-card{background:#202a24;border-color:#53644f}
+html[data-theme=dark] .saint-dossier summary,html[data-theme=dark] .help-reading-card h3{color:#d5c293}
+html[data-theme=dark] .saint-dossier details p,html[data-theme=dark] .help-reading-card p{color:#e5e9df}
+
 </style>
 </head>
 <body>
@@ -1259,8 +1276,10 @@ html[data-theme=dark] .fall-reading p{color:#e5e9df}
       <h3 id="dailyScriptureHeading">La Palabra de Dios</h3>
       <div id="dailyReadingVerses" aria-live="polite"><p class="daily-loading">Cargando el pasaje bíblico completo…</p></div>
     </section>
-    <h3 class="daily-section-heading">Reflexión</h3>
+    <h3 class="daily-section-heading">Contexto del pasaje</h3>
     <p id="dailyReadingSummary"></p>
+    <h3 class="daily-section-heading">Reflexión</h3>
+    <p id="dailyReadingReflectionText"></p>
     <h3 class="daily-section-heading">Pregunta para meditar</h3>
     <p class="daily-reflection" id="dailyReadingReflection"></p>
     <p class="daily-more">Lectura temática sobre la tentación y la libertad interior; no pertenece al leccionario diario. Texto: Biblia Torres Amat (1883–1884), transcripción CC0 de Emendatio.</p>
@@ -1271,6 +1290,7 @@ html[data-theme=dark] .fall-reading p{color:#e5e9df}
     <p id="dailySaintLife"></p>
     <p class="daily-reflection" id="dailySaintVirtue"></p>
     <p class="daily-more" id="dailySaintFeast"></p>
+    <div id="dailySaintDossier" class="saint-dossier" aria-label="Ficha completa del santo"></div>
   </article>
 </section>
 <div class="daily-season" id="dailyLiturgicalSeason" aria-live="polite">✦ Tiempo litúrgico</div>
@@ -1305,6 +1325,7 @@ html[data-theme=dark] .fall-reading p{color:#e5e9df}
     </div>
   </div>
   <p class="muted" id="helpStatus" role="status" aria-live="polite">Cuando necesites apoyo, avisa al grupo.</p>
+  <div id="helpDynamicReading" class="help-dynamic-reading" aria-live="polite"></div>
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
   <div class="push-settings">
     <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
@@ -1426,6 +1447,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
       <div class="fall-reading">
         <strong id="fallVerseReference"></strong>
         <p id="fallPrayerText"></p>
+        <div id="fallDynamicReflection"></div>
         <button class="btn soft" id="newFallVerse" type="button">Otra lectura</button>
       </div>
       <label for="calendarReflection"><strong>¿Qué crees que te ha llevado a caer? ¿Qué reflexión quieres compartir?</strong></label>
@@ -1614,7 +1636,7 @@ $('nextMonth').addEventListener('click',()=>changeMonth(1));
 $('setFall').addEventListener('click',()=>setStatus('fall'));
 $('setClear').addEventListener('click',()=>setStatus('clear'));
 $('removeStatus').addEventListener('click',()=>setStatus(null));
-$('newFallVerse').addEventListener('click',()=>showFallVerse(selectedDate,true));
+$('newFallVerse').addEventListener('click',async()=>{if(window.ESPERA_NEXT_FALL_CONTENT){$('newFallVerse').disabled=true;try{await window.ESPERA_NEXT_FALL_CONTENT();}finally{$('newFallVerse').disabled=false;}}else showFallVerse(selectedDate,true);});
 $('saveReflection').addEventListener('click',async()=>{
   const button=$('saveReflection'),status=$('reflectionStatus');
   button.disabled=true;status.textContent='Guardando tu reflexión…';
@@ -1703,6 +1725,84 @@ window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
   }
   if(ownActive)$('helpStatus').textContent='Tu solicitud está visible para los miembros activos del grupo.';
 };
+
+function appendScriptureVerses(target,verses){
+ target.replaceChildren();
+ if(!Array.isArray(verses)||!verses.length){
+  const empty=document.createElement("p");empty.textContent="No se ha podido cargar el texto bíblico de este pasaje.";target.append(empty);return;
+ }
+ verses.forEach(verse=>{
+  const p=document.createElement("p");p.className="daily-verse";
+  const n=document.createElement("span");n.className="daily-verse-number";n.textContent=String(verse.number)+".";
+  const t=document.createElement("span");t.textContent=verse.text||"";
+  p.append(n,t);target.append(p);
+ });
+}
+function appendReadingSection(parent,title,text,className=""){
+ if(!text)return;
+ const section=document.createElement("section");
+ const heading=document.createElement("h4");heading.textContent=title;
+ const body=document.createElement("p");body.className=className;body.textContent=text;
+ section.append(heading,body);parent.append(section);
+}
+window.ESPERA_APPLY_DAILY_CONTENT=data=>{
+ if(!data?.reading)return;
+ const reading=data.reading;
+ $("dailyDate").textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"full"}).format(new Date(data.local_date+"T12:00:00"));
+ $("dailyReadingTitle").textContent=reading.title||"Una lectura para tu camino";
+ $("dailyReadingReference").textContent=reading.scripture_reference||"";
+ appendScriptureVerses($("dailyReadingVerses"),data.verses||[]);
+ $("dailyReadingSummary").textContent=reading.summary||"";
+ $("dailyReadingReflectionText").textContent=reading.reflection||"";
+ $("dailyReadingReflection").textContent=reading.question||"";
+ const edition=document.querySelector("#dailyDiscovery .daily-more");
+ if(edition)edition.textContent="Texto bíblico: Félix Torres Amat, edición histórica de 1883–1884 (CC0), con numeración de la tradición Vulgata. La reflexión es original para Espera en Dios.";
+ const saint=data.saint;
+ if(!saint)return;
+ $("dailySaintTitle").textContent=saint.name||"Conoce a nuestros santos";
+ $("dailySaintLife").textContent=saint.summary||"";
+ $("dailySaintVirtue").textContent=saint.virtues||"";
+ $("dailySaintFeast").textContent=saint.feast_label||"";
+ const dossier=$("dailySaintDossier");dossier.replaceChildren();
+ (Array.isArray(saint.dossier)?saint.dossier:[]).forEach(section=>{
+  const details=document.createElement("details");
+  const heading=document.createElement("summary");heading.textContent=(section.number?section.number+". ":"")+(section.title||"");
+  const body=document.createElement("p");body.textContent=section.content||"";
+  details.append(heading,body);
+  dossier.append(details);
+ });
+};
+function applySupportReading(data,containerId,kind){
+ if(!data?.reading)return;
+ const reading=data.reading,container=$(containerId);
+ if(!container)return;
+ container.replaceChildren();
+ const card=document.createElement("article");card.className="help-reading-card";
+ const title=document.createElement("h3");title.textContent=kind==="help"?"Una lectura para acompañarte":"Una lectura para volver a empezar";
+ const reference=document.createElement("p");reference.className="reading-reference";reference.textContent=reading.title+" · "+reading.scripture_reference;
+ card.append(title,reference);
+ (data.verses||[]).forEach(verse=>{
+  const p=document.createElement("p");p.className="reading-verse";
+  p.textContent=String(verse.number)+". "+(verse.text||"");card.append(p);
+ });
+ appendReadingSection(card,"Para comprender el pasaje",reading.summary);
+ appendReadingSection(card,"Reflexión",reading.reflection,"reading-reflection");
+ appendReadingSection(card,"Para meditar",reading.question,"reading-reflection");
+ const edition=document.createElement("p");edition.className="daily-more";edition.textContent="Texto: Torres Amat, edición histórica de 1883–1884 (CC0).";card.append(edition);
+ container.append(card);
+}
+window.ESPERA_APPLY_HELP_CONTENT=data=>applySupportReading(data,"helpDynamicReading","help");
+window.ESPERA_APPLY_FALL_CONTENT=data=>{
+ if(!data?.reading)return;
+ $("fallVerseReference").textContent=data.reading.scripture_reference||"";
+ $("fallPrayerText").textContent=(data.verses||[]).map(v=>String(v.number)+". "+v.text).join("\n\n");
+ const box=$("fallDynamicReflection");box.replaceChildren();
+ appendReadingSection(box,"Para comprender el pasaje",data.reading.summary);
+ appendReadingSection(box,"Reflexión",data.reading.reflection);
+ appendReadingSection(box,"Pregunta para meditar",data.reading.question);
+ const edition=document.createElement("p");edition.className="daily-more";edition.textContent="Texto: Torres Amat, edición histórica de 1883–1884 (CC0).";box.append(edition);
+};
+
 window.ESPERA_HELP_ERROR=message=>{$('helpStatus').textContent=message};
 window.ESPERA_REMOTE_ERROR=message=>{$('calendarStatus').textContent=message};
 })();
