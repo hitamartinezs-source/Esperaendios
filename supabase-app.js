@@ -22,7 +22,7 @@ function showApp() {
   $("storageNotice").hidden = false;
   const accountPanel=$("accountAccessPanel");
   if(accountPanel){
-    accountPanel.hidden=false;
+    accountPanel.hidden=profile?.status!=="approved";
     const emailLabel=document.querySelector('label[for="linkEmail"]');
     const emailInput=$("linkEmail");
     const passwordLabel=document.querySelector('label[for="linkPassword"]');
