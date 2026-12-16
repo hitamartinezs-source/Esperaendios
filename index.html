@@ -1194,6 +1194,19 @@ html[data-theme=dark] .fall-support>p{color:#e5e9df}
 html[data-theme=dark] .fall-support textarea{background:#202a24;border-color:#53644f;color:#f1f2eb}
 @media(max-width:480px){.fall-support{padding:14px}.fall-reflection-actions{align-items:stretch}.fall-reflection-actions .btn{width:100%}}
 
+
+.fall-reading{padding:14px 16px;margin:12px 0 18px;border-left:3px solid #b89556;border-radius:8px;background:#fffaf0}
+.fall-reading strong{color:#6e5730;font-family:Georgia,serif}
+.fall-reading p{line-height:1.7;margin:8px 0 12px;color:#3f493f}
+.fall-community{margin-top:22px;padding-top:18px;border-top:1px solid #e4dccd}
+.fall-community-list{display:grid;gap:10px;margin-top:12px}
+.fall-community-post{padding:13px 15px;border:1px solid #e5dfd3;border-radius:12px;background:#fff}
+.fall-community-post strong{color:#405545}
+.fall-community-post p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.fall-community-post small{color:#777}
+html[data-theme=dark] .fall-reading,html[data-theme=dark] .fall-community-post{background:#202a24;border-color:#53644f}
+html[data-theme=dark] .fall-reading p{color:#e5e9df}
+
 </style>
 </head>
 <body>
@@ -1406,14 +1419,23 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
     </div>
     <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p>
     <section class="fall-support" id="fallSupport" hidden aria-live="polite">
-      <div class="fall-support-heading">🌿 Un momento para volver a empezar</div>
-      <p id="fallPrayerText">Señor, aquí estoy de nuevo. Tú conoces mi debilidad y no te apartas de mí. Dame fuerza para levantarme, aprender y seguir caminando contigo. Amén.</p>
-      <label for="calendarReflection"><strong>Si lo necesitas, escribe aquí</strong></label>
-      <textarea id="calendarReflection" maxlength="4000" placeholder="Puedes escribir qué ha pasado, qué te ha llevado a caer, cómo te sientes o simplemente desahogarte. Este espacio es solo tuyo."></textarea>
-      <div class="fall-reflection-actions">
-        <span class="muted" id="reflectionStatus">Tu reflexión es privada.</span>
-        <button class="btn soft" id="saveReflection" type="button">Guardar reflexión</button>
+      <div class="fall-support-heading">🌿 Una palabra de Dios para levantarte</div>
+      <div class="fall-reading">
+        <strong id="fallVerseReference"></strong>
+        <p id="fallPrayerText"></p>
+        <button class="btn soft" id="newFallVerse" type="button">Otra lectura</button>
       </div>
+      <label for="calendarReflection"><strong>¿Qué crees que te ha llevado a caer? ¿Qué reflexión quieres compartir?</strong></label>
+      <textarea id="calendarReflection" maxlength="4000" placeholder="Escribe con sinceridad qué ha pasado, qué has sentido o qué te gustaría compartir con los hermanos."></textarea>
+      <div class="fall-reflection-actions">
+        <span class="muted" id="reflectionStatus">Esta reflexión la podrá leer toda la comunidad.</span>
+        <button class="btn soft" id="saveReflection" type="button">Compartir reflexión</button>
+      </div>
+    </section>
+    <section class="fall-community" id="fallCommunity">
+      <div class="fall-support-heading">🤝 Nos acompañamos en el camino</div>
+      <p class="muted">Las reflexiones que compartimos al registrar una caída están aquí para que podamos acompañarnos y rezar unos por otros.</p>
+      <div id="fallCommunityList" class="fall-community-list"><p class="muted">Cargando las reflexiones de los hermanos…</p></div>
     </section>
   </div>
 </div>
