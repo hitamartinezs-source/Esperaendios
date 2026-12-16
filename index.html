@@ -1610,7 +1610,8 @@ $('saveReflection').addEventListener('click',async()=>{
   if(ok!==true&&status.textContent==='Guardando tu reflexión…')status.textContent='No se pudo guardar. Inténtalo de nuevo.';
   button.disabled=false;
 });
-window.ESPERA_APPLY_REFLECTIONS=(rows,members)=>{
+window.ESPERA_APPLY_REFLECTIONS=(rows,members,ownId,ownName)=>{
+  userIdForReflection=ownId||'';currentDisplayName=ownName||'Hermano';
   reflections={};
   const names=Object.fromEntries((members||[]).map(member=>[member.id,member.display_name]));
   (rows||[]).forEach(row=>{reflections[row.user_id+'|'+row.entry_date]={...row,displayName:names[row.user_id]||'Hermano'};});
