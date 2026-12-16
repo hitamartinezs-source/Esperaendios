@@ -56,6 +56,7 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
  
 .group-overview{margin-top:17px}.member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}.member-summary{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}.member-summary h3{font:18px Georgia,serif;margin:0 0 7px}.member-summary p{margin:4px 0;font-size:12px;color:var(--muted)}.member-summary strong{color:var(--ink)}.member-summary .btn{margin-top:8px;padding:8px 12px;font-size:12px}
 @media(max-width:720px){.member-grid{grid-template-columns:1fr}}
+.help-reading{margin:18px 0 8px;padding:22px;border:1px solid #d9c9a9;border-radius:17px;background:linear-gradient(145deg,#f5eddd,#fffdf8);color:#35483a}.help-reading h3{font:25px Georgia,serif;margin:7px 0 10px}.help-reading p{font-size:14px}.help-reading-lead{font:italic 16px/1.6 Georgia,serif;color:#5a644f}.help-word,.help-saint{margin:15px 0;padding:16px;border-radius:13px;background:#fff9ed;border-left:3px solid var(--gold)}.help-word blockquote,.help-saint blockquote{font:italic 18px/1.55 Georgia,serif;margin:8px 0;color:#3d5545}.help-reading-label{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8a7047}.help-reading-ref{font-size:12px;color:#806b48;font-weight:700}.help-reading-prayer{padding-top:12px;border-top:1px solid #e6dcc9}.help-reading[hidden]{display:none}html[data-theme=dark] .help-reading{background:#30382e;border-color:#58664e;color:var(--ink)}html[data-theme=dark] .help-word,html[data-theme=dark] .help-saint{background:#26332b}html[data-theme=dark] .help-word blockquote,html[data-theme=dark] .help-saint blockquote{color:#e8dfc9}
 </style>
 </head>
 <body>
@@ -98,6 +99,15 @@ html[data-theme=dark] .day.fall{background:#51322f;color:#f1d8d2;border-color:#8
     </div>
   </div>
   <p class="muted" id="helpStatus" role="status" aria-live="polite">Las solicitudes aparecen aquí para los miembros que tengan la aplicación abierta.</p>
+  <section class="help-reading" id="helpReading" hidden aria-labelledby="helpReadingTitle">
+    <div class="eyebrow">Un momento con el Señor</div>
+    <h3 id="helpReadingTitle">Detente. Respira. Dios está contigo.</h3>
+    <p class="help-reading-lead">No tienes que resolverlo todo ahora. Da este pequeño paso: aléjate de aquello que te hace caer y busca un lugar donde puedas estar en paz.</p>
+    <div class="help-word"><span class="help-reading-label">La Palabra de Dios</span><blockquote>«Dios es fiel, y no permitirá que seáis tentados por encima de vuestras fuerzas; con la tentación os dará también el modo de poder soportarla».</blockquote><span class="help-reading-ref">1 Corintios 10, 13</span></div>
+    <p>La tentación no significa que Dios te haya abandonado. No estás obligado a seguir el impulso que sientes: pide ayuda, cambia de lugar y vuelve tu corazón al Señor, aunque sea con una oración muy sencilla.</p>
+    <div class="help-saint"><span class="help-reading-label">Una voz que acompaña</span><blockquote>«Nada te turbe, nada te espante; quien a Dios tiene nada le falta. Solo Dios basta».</blockquote><span class="help-reading-ref">Santa Teresa de Jesús</span></div>
+    <p class="help-reading-prayer"><strong>Reza ahora:</strong> «Señor Jesús, aquí estoy. Dame tu fuerza en este momento, aparta de mí lo que me hace daño y ayúdame a elegir el bien. No me sueltes de tu mano. Amén».</p>
+  </section>
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
 </section>
 <div class="layout">
