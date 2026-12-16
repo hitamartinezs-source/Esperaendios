@@ -439,7 +439,8 @@ $("requestHelpBtn").addEventListener("click",async()=>{
   else if(pushData?.sent>0){$("helpStatus").textContent="Solicitud enviada. Se han enviado "+pushData.sent+" notificaciones." ;}
   else $("helpStatus").textContent="Solicitud enviada. Todavía no hay otros dispositivos con notificaciones activadas.";
 });
-$("togglePushBtn").addEventListener("click",togglePushNotifications);\n$("refreshPushAdminBtn").addEventListener("click",loadAdminPushStatus);
+$("togglePushBtn").addEventListener("click",togglePushNotifications);
+$("refreshPushAdminBtn").addEventListener("click",loadAdminPushStatus);
 $("resolveHelpBtn").addEventListener("click",async()=>{
   const button=$("resolveHelpBtn");
   button.disabled=true;
