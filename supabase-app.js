@@ -337,6 +337,16 @@ let lastDailyContentDate=null;
 async function loadSpiritualContent(slot){
   const {data,error}=await supabase.rpc("next_spiritual_content",{p_slot:slot});
   if(error)throw error;
+  const reading=data?.reading;
+  const {data:quote,error:quoteError}=await supabase.rpc("next_spiritual_quote",{
+    p_slot:slot,
+    p_exclude_book:reading?.book_code||null,
+    p_exclude_chapter:reading?.chapter||null,
+    p_exclude_start:reading?.start_verse||null,
+    p_exclude_end:reading?.end_verse||null
+  });
+  if(quoteError)console.warn("No se pudo cargar la cita bíblica adicional:",quoteError.message);
+  else data.quote=quote;
   if(slot==="daily"){
     lastDailyContentDate=data?.local_date||null;
     window.ESPERA_APPLY_DAILY_CONTENT?.(data);
