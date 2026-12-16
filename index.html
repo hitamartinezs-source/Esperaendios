@@ -1857,7 +1857,13 @@ const dateLabel=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekda
 const dayNumber=Math.floor(Date.UTC(dateObj.getFullYear(),dateObj.getMonth(),dateObj.getDate())/86400000);
 function pickIndex(length,offset,multiplier){return ((dayNumber*multiplier+offset)%length+length)%length;}
 const reading=readings[pickIndex(readings.length,7,17)];
-const saint=saints[pickIndex(saints.length,13,11)];
+// El santo se elige por la fecha local de España, nunca al azar.
+const saintsByDate={
+ "12-16":["San Beano de Hibernia","Ermitaño venerado en la tradición irlandesa. Su memoria aparece en los santorales del 16 de diciembre; los datos biográficos conservados sobre él son escasos y no permiten reconstruir con seguridad una vida detallada.","Fidelidad silenciosa y búsqueda de Dios en la vida retirada.","16 de diciembre · Santoral."],
+ "12-17":["San Juan de Mata","Sacerdote provenzal del siglo XII y fundador de la Orden de la Santísima Trinidad, nacida para atender y liberar a personas cautivas. Su vida unió la oración, la formación teológica y una caridad que buscaba devolver la libertad y la dignidad a quienes sufrían.","Caridad concreta, compasión y servicio a quienes viven privados de libertad.","17 de diciembre · Celebración propia de la Orden Trinitaria. En el calendario común de España es feria privilegiada de Adviento."]
+};
+const dateKey=String(dateObj.getMonth()+1).padStart(2,"0")+"-"+String(dateObj.getDate()).padStart(2,"0");
+const saint=saintsByDate[dateKey]||saints[pickIndex(saints.length,13,11)];
 document.getElementById("dailyDate").textContent=dateLabel;
 document.getElementById("dailyReadingTitle").textContent=reading[1];
 document.getElementById("dailyReadingReference").textContent=reading[0];
