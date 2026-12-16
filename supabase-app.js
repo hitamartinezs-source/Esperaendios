@@ -59,7 +59,9 @@ function refreshAdmin() {
   const panel=$("adminInvitePanel"), list=$("pendingRequestsList");
   const isAdmin=profile?.role==="admin" && profile?.status==="approved";
   panel.hidden=!isAdmin;
+  $("adminPushPanel").hidden=!isAdmin;
   if(!isAdmin)return;
+  loadAdminPushStatus();
   list.replaceChildren();
   const pending=members.filter(m=>m.status==="pending");
   if(!pending.length){list.textContent="No hay solicitudes pendientes.";return;}
@@ -76,6 +78,45 @@ function refreshAdmin() {
     reject.addEventListener("click",()=>reviewRequest(m.id,"rejected",reject));
     actions.append(approve,reject);row.append(label,actions);list.append(row);
   });
+}
+
+async function loadAdminPushStatus(){
+  const list=$("adminPushList"), status=$("adminPushStatus");
+  if(!list||profile?.role!=="admin"||profile?.status!=="approved")return;
+  list.textContent="Consultando suscripciones…";
+  try{
+    const {data,error}=await supabase.from("push_subscriptions")
+      .select("user_id,updated_at,created_at").order("updated_at",{ascending:false});
+    if(error)throw error;
+    const subscriptions=data||[];
+    const counts=new Map();
+    subscriptions.forEach(item=>{
+      if(!counts.has(item.user_id))counts.set(item.user_id,[]);
+      counts.get(item.user_id).push(item);
+    });
+    const approved=members.filter(m=>m.status==="approved");
+    const active=approved.filter(m=>(counts.get(m.id)||[]).length>0).length;
+    $("pushMembersActive").textContent=String(active);
+    $("pushDevicesActive").textContent=String(subscriptions.length);
+    list.replaceChildren();
+    approved.forEach(member=>{
+      const devices=counts.get(member.id)||[];
+      const row=document.createElement("div");row.className="device-admin-row";
+      const label=document.createElement("div");
+      const name=document.createElement("strong");name.textContent=member.display_name;
+      const detail=document.createElement("p");
+      detail.textContent=devices.length
+        ? devices.length+" dispositivo(s) · última actualización "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeStyle:"short"}).format(new Date(devices[0].updated_at||devices[0].created_at))
+        : "Sin suscripciones registradas";
+      label.append(name,detail);
+      const state=document.createElement("span");state.className="pill";state.textContent=devices.length?"Registradas":"Sin registro";
+      row.append(label,state);list.append(row);
+    });
+    status.textContent="Actualizado. Una suscripción registrada no garantiza que el dispositivo esté conectado ni que cada aviso llegue.";
+  }catch(error){
+    list.textContent="No se pudo consultar el estado: "+(error.message||"Error desconocido.");
+    status.textContent="Comprueba los permisos de administración e inténtalo de nuevo.";
+  }
 }
 async function reviewRequest(id,nextState,button){
   button.disabled=true;
@@ -295,7 +336,7 @@ async function startRealtime(){
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_reflections"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
-    .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))\n    .on("postgres_changes",{event:"*",schema:"public",table:"push_subscriptions"},()=>{if(profile?.role==="admin")loadAdminPushStatus().catch(console.error);})
     .subscribe();
 }
 async function boot(){
@@ -355,7 +396,7 @@ $("requestHelpBtn").addEventListener("click",async()=>{
   else if(pushData?.sent>0){$("helpStatus").textContent="Solicitud enviada. Se han enviado "+pushData.sent+" notificaciones." ;}
   else $("helpStatus").textContent="Solicitud enviada. Todavía no hay otros dispositivos con notificaciones activadas.";
 });
-$("togglePushBtn").addEventListener("click",togglePushNotifications);
+$("togglePushBtn").addEventListener("click",togglePushNotifications);\n$("refreshPushAdminBtn").addEventListener("click",loadAdminPushStatus);
 $("resolveHelpBtn").addEventListener("click",async()=>{
   const button=$("resolveHelpBtn");
   button.disabled=true;
