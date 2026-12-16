@@ -1876,6 +1876,49 @@ document.getElementById("dailySaintVirtue").textContent="Para aprender: "+saint[
 document.getElementById("dailySaintFeast").textContent=saint[3];
 document.getElementById("dailySaintFeast").textContent=saint[3];
 
+// Ficha hagiográfica completa del santo del 16 de diciembre.
+if(dateObj.getMonth()===11 && dateObj.getDate()===16){
+ const saintCard=document.querySelector("#dailyDiscovery .saint-card");
+ const kicker=saintCard.querySelector(".daily-kicker");
+ kicker.textContent="Santo del 16 de diciembre · Conoce a nuestros santos";
+ document.getElementById("dailySaintTitle").textContent="San Beano de Hibernia";
+ document.getElementById("dailySaintLife").textContent="El Martirologio Romano recuerda el 16 de diciembre a san Beano, ermitaño en Hibernia (Irlanda). La tradición no conserva datos seguros sobre su época, lugar concreto de vida o acontecimientos biográficos.";
+ document.getElementById("dailySaintVirtue").textContent="Su memoria invita a descubrir el valor de una vida escondida en Dios: fidelidad, oración y entrega cotidiana, incluso cuando nadie ve sus frutos.";
+ document.getElementById("dailySaintFeast").textContent="16 de diciembre · San Beano, ermitaño. El Martirologio lo sitúa en Hibernia y no precisa su fecha histórica.";
+ const dossier=document.createElement("div");
+ dossier.className="saint-dossier";
+ const sections=[
+ ["1. Presentación e identidad","San Beano (también escrito Bean o Beán) es venerado como ermitaño y aparece en el Martirologio Romano el 16 de diciembre. El elogio litúrgico lo sitúa en Hibernia, nombre latino de Irlanda. No debe confundirse automáticamente con otro san Bean, obispo de Mortlach en Escocia, cuya memoria se celebra en calendarios escoceses el 26 de octubre."],
+ ["2. Biografía completa","La información histórica conservada sobre el san Beano ermitaño del 16 de diciembre es extremadamente escasa. Las fuentes martirológicas no indican su siglo, familia, monasterio, lugar exacto de retiro ni episodios de su vida. Por eso no es posible reconstruir una biografía cronológica fiable. Algunas publicaciones antiguas y modernas mezclan su identidad con la de un santo escocés llamado Bean; esa identificación no debe darse por segura. La ficha mantiene únicamente lo que afirma el Martirologio: fue un ermitaño venerado en Hibernia."],
+ ["3. Camino de santidad","La tradición lo recuerda por su condición de ermitaño. La vida eremítica cristiana busca a Dios mediante la oración, el silencio, la sobriedad y la conversión del corazón. No podemos atribuir a Beano prácticas concretas que las fuentes no documentan, pero su memoria permite contemplar esa vocación cristiana de búsqueda perseverante de Dios."],
+ ["4. Virtudes y enseñanzas","Fidelidad: permanecer orientado hacia Dios también en lo escondido. Sobriedad: aprender a distinguir lo esencial de lo accesorio. Silencio interior: reservar espacio para escuchar la Palabra y examinar la propia vida. Perseverancia: comprender que el crecimiento espiritual suele madurar sin resultados inmediatos ni reconocimiento público. Estas son aplicaciones espirituales de la tradición eremítica, no episodios biográficos atribuidos documentalmente a Beano."],
+ ["5. Escritos y pensamiento","No se conocen escritos auténticos conservados de san Beano ni enseñanzas que puedan citarse con seguridad. Tampoco se le puede atribuir una regla monástica o una obra espiritual concreta. Su memoria ha llegado principalmente a través de la breve conmemoración martirológica."],
+ ["6. Legado en la Iglesia","Su presencia en el Martirologio Romano conserva la memoria de un testigo cristiano antiguo cuya vida quedó casi enteramente fuera de los registros históricos. También recuerda la importancia de los ermitaños en la historia de la espiritualidad cristiana irlandesa. Conviene no convertir la falta de datos en relatos legendarios presentados como hechos."],
+ ["7. San Beano y nuestra vida","No todos estamos llamados a retirarnos del mundo, pero todos necesitamos momentos de silencio y oración. En medio del ruido, podemos reservar un tiempo para estar ante Dios, revisar nuestras decisiones y recuperar la libertad interior. La pregunta que deja esta memoria es sencilla: ¿estoy cuidando mi relación con Dios también cuando nadie me ve ni me reconoce?"],
+ ["8. Oraciones y devociones","Oración para este día: «Señor, enséñame a buscarte con un corazón sencillo. Que no dependa del aplauso ni del reconocimiento, y que sepa encontrarte en el silencio, en la oración y en el servicio escondido. Por la memoria de san Beano, fortalece mi fidelidad y haz que toda mi vida esté orientada hacia Ti. Amén». No se presenta como una oración histórica propia del santo, sino como una plegaria actual inspirada en la memoria de un ermitaño."],
+ ["9. Fuentes y documentación","La identificación y la fecha se apoyan en el Martirologio Romano, reproducido para el 16 de diciembre por el Secretariado Nacional de Liturgia de Portugal y por el Arzobispado de Barcelona. Catholic Online advierte de la confusión entre el Beano irlandés del 16 de diciembre y el Bean escocés vinculado a Mortlach, celebrado el 26 de octubre. La entrada del Dictionary of National Biography y el Oxford Dictionary of National Biography tratan principalmente del obispo escocés; no deben utilizarse para completar la biografía del ermitaño irlandés. La escasez de datos se declara expresamente para evitar presentar hipótesis como hechos."]
+ ];
+ sections.forEach(([heading,body])=>{
+  const details=document.createElement("details");
+  const summary=document.createElement("summary");summary.textContent=heading;
+  const paragraph=document.createElement("p");paragraph.textContent=body;
+  details.append(summary,paragraph);dossier.append(details);
+ });
+ const sources=document.createElement("p");sources.className="daily-more";
+ sources.textContent="Documentación consultada: ";
+ const links=[
+ ["Arzobispado de Barcelona · Santoral del 16 de diciembre","https://esglesia.barcelona/es/santoral/16-de-diciembre/?calendar=celebraciones"],
+ ["Secretariado Nacional de Liturgia · Martirologio Romano (16-12-2026)","https://mail.liturgia.pt/martirologio/elogio.php?data=2026-12-16"],
+ ["Catholic Online · St. Bean (distinción entre ambos santos)","https://www.catholic.org/saints/saint.php?saint_id=262"],
+ ["Oxford Dictionary of National Biography · Beoán, obispo escocés","https://doi.org/10.1093/ref:odnb/1812"]
+ ];
+ links.forEach((item,index)=>{
+  if(index)sources.append(document.createTextNode(" · "));
+  const a=document.createElement("a");a.href=item[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=item[0];sources.append(a);
+ });
+ dossier.append(sources);saintCard.append(dossier);
+}
+
 // Ficha hagiográfica completa del santo del 17 de diciembre.
 if(dateObj.getMonth()===11 && dateObj.getDate()===17){
  const saintCard=document.querySelector("#dailyDiscovery .saint-card");
