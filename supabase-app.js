@@ -332,6 +332,33 @@ async function submitMuralPost(event){
   }finally{button.disabled=false;}
 }
 
+
+let lastDailyContentDate=null;
+async function loadSpiritualContent(slot){
+  const {data,error}=await supabase.rpc("next_spiritual_content",{p_slot:slot});
+  if(error)throw error;
+  if(slot==="daily"){
+    lastDailyContentDate=data?.local_date||null;
+    window.ESPERA_APPLY_DAILY_CONTENT?.(data);
+  }else if(slot==="help"){
+    window.ESPERA_APPLY_HELP_CONTENT?.(data);
+  }else if(slot==="fall"){
+    window.ESPERA_APPLY_FALL_CONTENT?.(data);
+  }
+  return data;
+}
+window.ESPERA_NEXT_FALL_CONTENT=()=>loadSpiritualContent("fall");
+function refreshDailyContentIfNewDay(){
+  const localDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(user?.id&&profile?.status==="approved"&&lastDailyContentDate!==localDate){
+    loadSpiritualContent("daily").catch(error=>console.error("No se pudo actualizar la lectura diaria:",error));
+  }
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible")refreshDailyContentIfNewDay();
+});
+window.addEventListener("focus",refreshDailyContentIfNewDay);
+
 async function loadGroup(){
   const p=await supabase.from("profiles").select("id,display_name,status,role,created_at");
   if(p.error)throw p.error;
@@ -350,6 +377,7 @@ async function loadGroup(){
   refreshAdmin();
   refreshCalendar();
   refreshHelp();
+  loadSpiritualContent("daily").catch(error=>console.error("No se pudo cargar la lectura y el santo del día:",error));
 
   const [entriesResult,helpResult]=await Promise.all([
     supabase.from("calendar_entries").select("id,user_id,entry_date,had_fall,note,created_at"),
@@ -433,6 +461,9 @@ $("requestHelpBtn").addEventListener("click",async()=>{
   $("requestHelpBtn").disabled=true;$("helpStatus").textContent="Enviando aviso al grupo…";
   const {data:request,error}=await supabase.from("help_requests").insert({user_id:user.id}).select("id").single();
   if(error){$("helpStatus").textContent="No se pudo enviar la solicitud: "+error.message;$("requestHelpBtn").disabled=false;return;}
+  $("helpStatus").textContent="Solicitud enviada. Preparando una lectura para acompañarte…";
+  try{await loadSpiritualContent("help");}
+  catch(contentError){console.error("No se pudo cargar la lectura de acompañamiento:",contentError);}
   $("helpStatus").textContent="Solicitud enviada. Enviando notificaciones…";
   const {data:pushData,error:pushError}=await supabase.functions.invoke("send-help-push",{body:{helpRequestId:request.id}});
   if(pushError){$("helpStatus").textContent="Solicitud enviada, pero no se pudo enviar la notificación: "+pushError.message;}
@@ -477,7 +508,12 @@ window.ESPERA_REMOTE_SET_STATUS=async(day,state)=>{
     ? await supabase.from("calendar_entries").delete().eq("user_id",user.id).eq("entry_date",day)
     : await supabase.from("calendar_entries").upsert(payload,{onConflict:"user_id,entry_date"});
   if(result.error){window.ESPERA_REMOTE_ERROR?.("No se pudo guardar el registro: "+result.error.message);return false;}
-  await loadGroup();return true;
+  await loadGroup();
+  if(state==="fall"){
+    try{await loadSpiritualContent("fall");}
+    catch(contentError){window.ESPERA_REMOTE_ERROR?.("La caída quedó registrada, pero no se pudo cargar la nueva lectura: "+contentError.message);}
+  }
+  return true;
 };
 
 async function loadIntentions(){
