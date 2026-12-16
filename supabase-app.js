@@ -283,7 +283,7 @@ async function loadGroup(){
   entries=e.data||[];helpRequests=h.data||[];
   const reflectionsResult=await supabase.from("calendar_reflections").select("user_id,entry_date,content,updated_at").order("updated_at",{ascending:false});
   if(reflectionsResult.error)throw reflectionsResult.error;
-  window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members);
+  window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members,user.id,profile.display_name);
   showApp();
   refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
