@@ -31,14 +31,22 @@ function showApp() {
     const button=$("linkEmailSubmit");
     if(user?.is_anonymous){
       if(emailLabel)emailLabel.hidden=false;
-      if(emailInput)emailInput.hidden=false;
+      if(emailInput){
+        emailInput.hidden=false;
+        emailInput.required=true;
+        emailInput.disabled=false;
+      }
       if(passwordLabel)passwordLabel.textContent="Crea una contraseña (mínimo 8 caracteres)";
       if(title)title.textContent="Usa Espera en Dios en todos tus dispositivos";
       if(description)description.textContent="Añade un correo y crea una contraseña para conservar esta misma cuenta, con tu perfil, calendario e intenciones, al entrar desde otros dispositivos.";
       if(button)button.textContent="Guardar mi acceso";
     }else{
       if(emailLabel)emailLabel.hidden=true;
-      if(emailInput)emailInput.hidden=true;
+      if(emailInput){
+        emailInput.hidden=true;
+        emailInput.required=false;
+        emailInput.disabled=true;
+      }
       if(passwordLabel)passwordLabel.textContent="Crea una contraseña nueva (mínimo 8 caracteres)";
       if(title)title.textContent="Termina de configurar tu acceso";
       if(description)description.textContent="Tu correo ya está vinculado. Crea ahora una contraseña para poder entrar desde otros dispositivos. Tu cuenta y todos tus datos seguirán siendo los mismos.";
