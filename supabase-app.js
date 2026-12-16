@@ -281,9 +281,9 @@ async function loadGroup(){
   ]);
   if(e.error)throw e.error;if(h.error)throw h.error;
   entries=e.data||[];helpRequests=h.data||[];
-  const reflectionsResult=await supabase.from("calendar_reflections").select("entry_date,content").eq("user_id",user.id);
+  const reflectionsResult=await supabase.from("calendar_reflections").select("user_id,entry_date,content,updated_at").order("updated_at",{ascending:false});
   if(reflectionsResult.error)throw reflectionsResult.error;
-  window.ESPERA_APPLY_REFLECTIONS?.(Object.fromEntries((reflectionsResult.data||[]).map(item=>[item.entry_date,item.content])));
+  window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members);
   showApp();
   refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
@@ -292,6 +292,7 @@ async function startRealtime(){
   channel=supabase.channel("espera-en-dios-live")
     .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_entries"},()=>loadGroup().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"calendar_reflections"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))
