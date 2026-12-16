@@ -336,7 +336,8 @@ async function startRealtime(){
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_reflections"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
-    .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))\n    .on("postgres_changes",{event:"*",schema:"public",table:"push_subscriptions"},()=>{if(profile?.role==="admin")loadAdminPushStatus().catch(console.error);})
+    .on("postgres_changes",{event:"*",schema:"public",table:"mural_posts"},()=>loadMural().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"push_subscriptions"},()=>{if(profile?.role==="admin")loadAdminPushStatus().catch(console.error);})
     .subscribe();
 }
 async function boot(){
