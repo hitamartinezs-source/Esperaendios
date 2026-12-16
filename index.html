@@ -1464,6 +1464,27 @@ const $=id=>document.getElementById(id);
 const storageKey='espera_mvp_daily_status_v2';
 let statuses={};
 let reflections={};
+let fallVerses={};
+const temptationReadings=[
+{ref:"Mateo 26, 41",text:"Velad y orad, para que no entréis en tentación: el espíritu a la verdad está presto, mas la carne enferma. (RVR1909)"},
+{ref:"1 Corintios 10, 13",text:"No os ha tomado tentación, sino humana: mas fiel es Dios, que no os dejará ser tentados más de lo que podéis llevar; antes dará también juntamente con la tentación la salida, para que podáis soportar. (RVR1909)"},
+{ref:"Santiago 1, 12",text:"Bienaventurado el varón que sufre la tentación; porque cuando fuere probado, recibirá la corona de vida, que Dios ha prometido a los que le aman. (RVR1909)"},
+{ref:"Hebreos 4, 15-16",text:"No tenemos un Pontífice que no se pueda compadecer de nuestras flaquezas; mas tentado en todo según nuestra semejanza, pero sin pecado. Lleguémonos pues confiadamente al trono de la gracia, para alcanzar misericordia y hallar gracia para el oportuno socorro. (RVR1909)"},
+{ref:"1 Juan 1, 9",text:"Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad. (RVR1909)"},
+{ref:"Romanos 8, 1",text:"Ahora pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu. (RVR1909)"},
+{ref:"Salmo 51, 10",text:"Crea en mí, oh Dios, un corazón limpio; y renueva un espíritu recto dentro de mí. (RVR1909)"},
+{ref:"2 Corintios 12, 9",text:"Bástate mi gracia; porque mi potencia en la flaqueza se perfecciona. Por tanto, de buena gana me gloriaré más bien en mis flaquezas, porque habite en mí la potencia de Cristo. (RVR1909)"}
+];
+function showFallVerse(day,reshuffle=false){
+ if(reshuffle||!fallVerses[day]){
+  let index=Math.floor(Math.random()*temptationReadings.length);
+  if(temptationReadings.length>1&&fallVerses[day]?.index===index)index=(index+1)%temptationReadings.length;
+  fallVerses[day]={...temptationReadings[index],index};
+ }
+ const reading=fallVerses[day];
+ $('fallVerseReference').textContent=reading.ref;
+ $('fallPrayerText').textContent=reading.text;
+}
 try{
   const savedRaw=localStorage.getItem(storageKey);
   if(savedRaw!==null){
@@ -1477,6 +1498,7 @@ try{
 let shown=new Date();shown.setDate(1);
 let selectedDate=keyFromDate(new Date());
 let remoteMode=false,remoteSelectedId=null,remoteOwnId=null,remoteDisplayName='';
+let userIdForReflection='',currentDisplayName='';
 
 function keyFromDate(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
 function parseKey(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d)}
@@ -1518,9 +1540,11 @@ function renderSelectedDay(){
   const support=$('fallSupport');
   support.hidden=!(current==='fall'&&editable);
   if(!support.hidden){
-    $('calendarReflection').value=reflections[selectedDate]||'';
-    $('reflectionStatus').textContent=reflections[selectedDate]?'Reflexión guardada. Solo tú puedes leerla.':'Este espacio es privado. Puedes dejarlo en blanco.';
+    showFallVerse(selectedDate);
+    $('calendarReflection').value=reflections[selectedDate]?.content||'';
+    $('reflectionStatus').textContent=reflections[selectedDate]?'Reflexión compartida con la comunidad.':'Puedes compartir una reflexión con todos los hermanos.';
   }
+  renderFallCommunity();
   $('setFall').setAttribute('aria-pressed',String(current==='fall'));
   $('setClear').setAttribute('aria-pressed',String(current==='clear'));
   if(!editable)$('calendarStatus').textContent='Puedes consultar este calendario, pero solo modificar el tuyo.';
@@ -1578,6 +1602,7 @@ $('nextMonth').addEventListener('click',()=>changeMonth(1));
 $('setFall').addEventListener('click',()=>setStatus('fall'));
 $('setClear').addEventListener('click',()=>setStatus('clear'));
 $('removeStatus').addEventListener('click',()=>setStatus(null));
+$('newFallVerse').addEventListener('click',()=>showFallVerse(selectedDate,true));
 $('saveReflection').addEventListener('click',async()=>{
   const button=$('saveReflection'),status=$('reflectionStatus');
   button.disabled=true;status.textContent='Guardando tu reflexión…';
@@ -1585,10 +1610,29 @@ $('saveReflection').addEventListener('click',async()=>{
   if(ok!==true&&status.textContent==='Guardando tu reflexión…')status.textContent='No se pudo guardar. Inténtalo de nuevo.';
   button.disabled=false;
 });
-window.ESPERA_APPLY_REFLECTIONS=next=>{reflections=next||{};};
+window.ESPERA_APPLY_REFLECTIONS=(rows,members)=>{
+  reflections={};
+  const names=Object.fromEntries((members||[]).map(member=>[member.id,member.display_name]));
+  (rows||[]).forEach(row=>{reflections[row.user_id+'|'+row.entry_date]={...row,displayName:names[row.user_id]||'Hermano'};});
+  renderFallCommunity();renderSelectedDay();
+};
+function renderFallCommunity(){
+ const list=$('fallCommunityList');if(!list)return;list.replaceChildren();
+ const rows=Object.values(reflections).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+ if(!rows.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Todavía no hay reflexiones compartidas. Cuando un hermano quiera compartir la suya, aparecerá aquí.';list.append(empty);return;}
+ rows.forEach(row=>{
+  const card=document.createElement('article');card.className='fall-community-post';
+  const heading=document.createElement('strong');heading.textContent=row.displayName+' · '+new Intl.DateTimeFormat('es-ES',{dateStyle:'long'}).format(new Date(row.entry_date+'T12:00:00'));
+  const body=document.createElement('p');body.textContent=row.content;
+  card.append(heading,body);list.append(card);
+ });
+}
 window.ESPERA_REFLECTION_SAVED=(day,content)=>{
-  if(content)reflections[day]=content;else delete reflections[day];
-  $('reflectionStatus').textContent=content?'Reflexión guardada. Solo tú puedes leerla.':'Reflexión eliminada.';
+  const key=userIdForReflection+'|'+day;
+  if(content)reflections[key]={user_id:userIdForReflection,entry_date:day,content,displayName:currentDisplayName,updated_at:new Date().toISOString()};
+  else delete reflections[key];
+  $('reflectionStatus').textContent=content?'Reflexión compartida con la comunidad.':'Reflexión eliminada.';
+  renderFallCommunity();
 };
 window.ESPERA_REFLECTION_ERROR=message=>{$('reflectionStatus').textContent=message;};
 $('calendarMemberSelect').addEventListener('change',event=>window.ESPERA_SELECT_MEMBER?.(event.target.value));
