@@ -1180,6 +1180,20 @@ main.mural-mode>#appWorkspace{display:grid!important}
  .app-panels{height:auto!important;max-height:none!important;overflow:visible!important}
  .app-panel.active{height:auto!important;max-height:none!important;overflow:visible!important}
 }
+
+/* Acompañamiento personal al registrar una caída */
+.fall-support{margin-top:17px;padding:17px;border:1px solid #d8cbb1;border-radius:15px;background:linear-gradient(145deg,#f8f2e5,#fffaf1)}
+.fall-support-heading{font:20px Georgia,serif;color:#365542;margin-bottom:8px}
+.fall-support>p{margin:0 0 15px;line-height:1.7;color:#4e594f}
+.fall-support label{display:block;margin:10px 0 7px;color:var(--green)}
+.fall-support textarea{display:block;width:100%;min-height:110px;padding:12px;border:1px solid #d8d2c5;border-radius:10px;background:#fff;color:#303a32;font:inherit;line-height:1.55;resize:vertical;box-sizing:border-box}
+.fall-reflection-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fall-reflection-actions .muted{font-size:12px}
+html[data-theme=dark] .fall-support{background:#29372d;border-color:#53644f}
+html[data-theme=dark] .fall-support>p{color:#e5e9df}
+html[data-theme=dark] .fall-support textarea{background:#202a24;border-color:#53644f;color:#f1f2eb}
+@media(max-width:480px){.fall-support{padding:14px}.fall-reflection-actions{align-items:stretch}.fall-reflection-actions .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -1391,6 +1405,16 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
       <button class="btn soft" id="removeStatus" type="button">Quitar registro</button>
     </div>
     <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p>
+    <section class="fall-support" id="fallSupport" hidden aria-live="polite">
+      <div class="fall-support-heading">🌿 Un momento para volver a empezar</div>
+      <p id="fallPrayerText">Señor, aquí estoy de nuevo. Tú conoces mi debilidad y no te apartas de mí. Dame fuerza para levantarme, aprender y seguir caminando contigo. Amén.</p>
+      <label for="calendarReflection"><strong>Si lo necesitas, escribe aquí</strong></label>
+      <textarea id="calendarReflection" maxlength="4000" placeholder="Puedes escribir qué ha pasado, qué te ha llevado a caer, cómo te sientes o simplemente desahogarte. Este espacio es solo tuyo."></textarea>
+      <div class="fall-reflection-actions">
+        <span class="muted" id="reflectionStatus">Tu reflexión es privada.</span>
+        <button class="btn soft" id="saveReflection" type="button">Guardar reflexión</button>
+      </div>
+    </section>
   </div>
 </div>
 <aside class="card stats-card" id="statsSection">
