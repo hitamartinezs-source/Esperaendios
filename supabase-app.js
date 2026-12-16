@@ -20,6 +20,8 @@ function showApp() {
   document.body.classList.remove("auth-required");
   gate.hidden = true;
   $("storageNotice").hidden = false;
+  const accountPanel=$("accountAccessPanel");
+  if(accountPanel)accountPanel.hidden=!user?.is_anonymous;
 }
 function dateKey(value) {
   const d = new Date(value + "T00:00:00");
@@ -354,6 +356,43 @@ async function boot(){
   }
   showGate("Escribe tu nombre para solicitar acceso.");
 }
+$("linkEmailForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("linkEmailSubmit"),message=$("linkEmailStatus");
+  const email=$("linkEmail").value.trim().toLowerCase();
+  if(!user||!profile||profile.status!=="approved"){message.textContent="Debes entrar en tu cuenta aprobada para vincular el correo.";return;}
+  if(!user.is_anonymous){message.textContent="Esta cuenta ya tiene un método de acceso vinculado.";return;}
+  button.disabled=true;message.textContent="Enviando el correo de confirmación…";
+  try{
+    const {error}=await supabase.auth.updateUser(
+      {email},
+      {emailRedirectTo:window.location.origin+window.location.pathname}
+    );
+    if(error)throw error;
+    message.textContent="Solicitud enviada. Revisa tu correo y confirma el cambio. Después podrás usar ese mismo correo en el ordenador.";
+  }catch(error){
+    message.textContent="No se pudo vincular el correo: "+(error.message||"Error desconocido.");
+  }finally{button.disabled=false;}
+});
+$("emailLoginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("emailLoginSubmit"),message=$("emailLoginStatus");
+  const email=$("loginEmail").value.trim().toLowerCase();
+  button.disabled=true;message.textContent="Solicitando enlace de acceso…";
+  try{
+    const {error}=await supabase.auth.signInWithOtp({
+      email,
+      options:{
+        shouldCreateUser:false,
+        emailRedirectTo:window.location.origin+window.location.pathname
+      }
+    });
+    if(error)throw error;
+    message.textContent="Si ese correo está vinculado a una cuenta, recibirás un enlace de acceso. Ábrelo en este dispositivo.";
+  }catch(error){
+    message.textContent="No se pudo enviar el enlace: "+(error.message||"Error desconocido.");
+  }finally{button.disabled=false;}
+});
 $("muralForm").addEventListener("submit",submitMuralPost);
 form.addEventListener("submit",async event=>{
   event.preventDefault();
