@@ -314,24 +314,37 @@ async function loadGroup(){
   members=p.data||[];
   profile=members.find(m=>m.id===user.id)||null;
   if(!profile)throw new Error("No se encontró tu solicitud de acceso.");
-  refreshAdmin();
   if(profile.status!=="approved"){
+    refreshAdmin();
     showGate(profile.status==="rejected"?"Tu solicitud no ha sido aprobada. Contacta con el administrador.":"Solicitud enviada. Espera a que el administrador apruebe tu acceso. Identificador: "+user.id);
     return;
   }
-  const [e,h]=await Promise.all([
+
+  // La administración y el contenido principal no deben depender de que carguen
+  // primero todos los módulos secundarios (reflexiones, calendario o mural).
+  showApp();
+  refreshAdmin();
+  refreshCalendar();
+  refreshHelp();
+
+  const [entriesResult,helpResult]=await Promise.all([
     supabase.from("calendar_entries").select("id,user_id,entry_date,had_fall,note,created_at"),
     supabase.from("help_requests").select("id,user_id,status,created_at").eq("status","open")
   ]);
-  if(e.error)throw e.error;if(h.error)throw h.error;
-  entries=e.data||[];helpRequests=h.data||[];
+  if(!entriesResult.error){entries=entriesResult.data||[];refreshCalendar();}
+  else console.error("No se pudieron cargar las marcas del calendario:",entriesResult.error);
+
+  if(!helpResult.error){helpRequests=helpResult.data||[];refreshHelp();}
+  else console.error("No se pudieron cargar las peticiones de ayuda:",helpResult.error);
+
   const reflectionsResult=await supabase.from("calendar_reflections").select("user_id,entry_date,content,updated_at").order("updated_at",{ascending:false});
-  if(reflectionsResult.error)throw reflectionsResult.error;
-  window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members,user.id,profile.display_name);
-  showApp();
-  // Reaplica la visibilidad administrativa cuando la aplicación principal ya está visible.
+  if(!reflectionsResult.error)window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members,user.id,profile.display_name);
+  else console.error("No se pudieron cargar las reflexiones:",reflectionsResult.error);
+
+  await loadIntentions();
+  try{await loadMural();}catch(error){console.error("No se pudo cargar el mural:",error);}
+  await updatePushButton();
   refreshAdmin();
-  refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
 async function startRealtime(){
   if(channel)await supabase.removeChannel(channel);
