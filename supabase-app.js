@@ -140,46 +140,71 @@ async function updatePushButton() {
   if(!button||!label)return;
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
     button.disabled=true;button.textContent="Notificaciones no disponibles";
-    label.textContent="Este navegador no permite notificaciones push. Prueba con Chrome en Android o instala la PWA en iPhone.";
+    label.textContent="Este navegador no permite notificaciones push. Prueba con Chrome o instala la PWA en un navegador compatible.";
     return;
   }
+  button.disabled=false;
+  button.textContent="Activar / comprobar notificaciones";
   try{
     const registration=await navigator.serviceWorker.ready;
     const subscription=await registration.pushManager.getSubscription();
-    button.textContent=subscription?"Desactivar notificaciones en este dispositivo":"Activar notificaciones en este dispositivo";
-    label.textContent=subscription?"Este dispositivo está preparado para recibir avisos.":"Actívalas para recibir avisos aunque no tengas la aplicación abierta.";
-  }catch(error){label.textContent="No se pudo comprobar este dispositivo: "+error.message;}
-}
-async function togglePushNotifications(){
-  const button=$("togglePushBtn"), label=$("pushStatus");
-  button.disabled=true;label.textContent="Configurando notificaciones…";
-  try{
-    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Este navegador no admite notificaciones push.");
-    const registration=await navigator.serviceWorker.ready;
-    let subscription=await registration.pushManager.getSubscription();
+    if(Notification.permission==="denied"){
+      label.textContent="Chrome tiene bloqueadas las notificaciones. Permítelas en los ajustes del sitio y vuelve a pulsar aquí.";
+      return;
+    }
     if(subscription){
-      const endpoint=subscription.endpoint;
-      await subscription.unsubscribe();
-      const {error}=await supabase.from("push_subscriptions").delete().eq("endpoint",endpoint);
-      if(error)throw error;
-      label.textContent="Notificaciones desactivadas en este dispositivo.";
-    }else{
-      let permission=Notification.permission;
-      if(permission==="default")permission=await Notification.requestPermission();
-      if(permission!=="granted")throw new Error("No se ha concedido permiso. Puedes activarlo desde los ajustes del navegador.");
-      subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
       const json=subscription.toJSON();
       const {error}=await supabase.from("push_subscriptions").upsert({
         user_id:user.id,endpoint:subscription.endpoint,
         p256dh:json.keys?.p256dh,auth:json.keys?.auth
       },{onConflict:"endpoint"});
-      if(error){await subscription.unsubscribe();throw error;}
-      label.textContent="¡Notificaciones activadas en este dispositivo!";
+      if(error)throw error;
+      label.textContent="Notificaciones activadas y registradas para este dispositivo.";
+    }else{
+      label.textContent=Notification.permission==="granted"
+        ?"Permiso concedido. Pulsa el botón para activar las notificaciones."
+        :"Primero permite las notificaciones en Chrome y después pulsa aquí.";
     }
-  }catch(error){label.textContent=error.message||"No se pudo configurar las notificaciones.";}
-  finally{button.disabled=false;await updatePushButton();}
+  }catch(error){
+    label.textContent="No se pudo comprobar el registro: "+(error.message||"Error desconocido.");
+  }
 }
-
+async function togglePushNotifications(){
+  const button=$("togglePushBtn"), label=$("pushStatus");
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent="Activando…";
+  label.textContent="Comprobando permisos y registrando este dispositivo…";
+  try{
+    if(!user?.id)throw new Error("No se ha podido identificar tu sesión. Recarga la página e inténtalo de nuevo.");
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Este navegador no admite notificaciones push.");
+    const registration=await navigator.serviceWorker.ready;
+    let permission=Notification.permission;
+    if(permission==="default")permission=await Notification.requestPermission();
+    if(permission!=="granted")throw new Error("Chrome no ha concedido el permiso. Permite las notificaciones en los ajustes de este sitio y vuelve a intentarlo.");
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription){
+      subscription=await registration.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+    const json=subscription.toJSON();
+    if(!json.keys?.p256dh||!json.keys?.auth)throw new Error("El navegador creó una suscripción incompleta. Vuelve a pulsar para reintentar.");
+    const {error}=await supabase.from("push_subscriptions").upsert({
+      user_id:user.id,endpoint:subscription.endpoint,
+      p256dh:json.keys.p256dh,auth:json.keys.auth
+    },{onConflict:"endpoint"});
+    if(error)throw error;
+    label.textContent="¡Listo! Las notificaciones están activadas y registradas en este dispositivo.";
+    if(profile?.role==="admin")await loadAdminPushStatus();
+  }catch(error){
+    label.textContent=error.message||"No se pudieron activar las notificaciones. Vuelve a intentarlo.";
+  }finally{
+    button.disabled=false;
+    button.textContent="Activar / comprobar notificaciones";
+  }
+}
 
 async function loadMural(){
   const {data,error}=await supabase.from("mural_posts")
