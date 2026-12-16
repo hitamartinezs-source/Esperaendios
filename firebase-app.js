@@ -81,7 +81,7 @@ if (!firebaseConfigured) {
       if (!keepOwnAccess) ownAccessUnsub = null;
       if (helpRequestsUnsub) helpRequestsUnsub();
       helpRequestsUnsub = null;
-      window.ESPERA_APPLY_HELP_REQUESTS?.([], ownMemberId);
+      window.ESPERA_APPLY_HELP_REQUESTS?.([], ownMemberId, ownDisplayName);
       accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
       calendarUnsubs.clear();
@@ -157,13 +157,13 @@ if (!firebaseConfigured) {
       helpRequestsUnsub = dbSdk.onSnapshot(dbSdk.collection(db, "helpRequests"), snapshot => {
         const requests = snapshot.docs
           .map(item => ({ id: item.id, ...item.data() }))
-          .filter(item => item.status === "active" && item.memberId === item.id);
+          .filter(item => item.status === "active");
         requests.sort((a, b) => {
           const aTime = a.createdAt?.toMillis?.() || 0;
           const bTime = b.createdAt?.toMillis?.() || 0;
           return bTime - aTime;
         });
-        window.ESPERA_APPLY_HELP_REQUESTS?.(requests, ownMemberId);
+        window.ESPERA_APPLY_HELP_REQUESTS?.(requests, ownMemberId, ownDisplayName);
       }, () => window.ESPERA_HELP_ERROR?.("No se han podido actualizar las solicitudes de apoyo."));
     }
 
@@ -499,7 +499,9 @@ if (!firebaseConfigured) {
       button.disabled = true;
       $("helpStatus").textContent = "Actualizando…";
       try {
-        await dbSdk.deleteDoc(dbSdk.doc(db, "helpRequests", ownMemberId));
+        const requestId = window.ESPERA_OWN_HELP_REQUEST_ID || ownMemberId;
+        await dbSdk.deleteDoc(dbSdk.doc(db, "helpRequests", requestId));
+        window.ESPERA_OWN_HELP_REQUEST_ID = null;
         $("helpStatus").textContent = "Solicitud retirada. Seguimos caminando juntos.";
       } catch {
         $("helpStatus").textContent = "No se ha podido retirar la solicitud. Inténtalo de nuevo.";
