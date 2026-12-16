@@ -1900,6 +1900,7 @@ if(dateObj.getMonth()===11 && dateObj.getDate()===16){
  ];
  sections.forEach(([heading,body])=>{
   const details=document.createElement("details");
+  details.open=true;
   const summary=document.createElement("summary");summary.textContent=heading;
   const paragraph=document.createElement("p");paragraph.textContent=body;
   details.append(summary,paragraph);dossier.append(details);
