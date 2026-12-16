@@ -464,6 +464,11 @@ if (!firebaseConfigured) {
 
     $("requestHelpBtn").addEventListener("click", async () => {
       if (!ownMemberId) return;
+      const reading = $("helpReading");
+      if (reading) {
+        reading.hidden = false;
+        reading.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
       const button = $("requestHelpBtn");
       button.disabled = true;
       $("helpStatus").textContent = "Avisando al grupo…";
