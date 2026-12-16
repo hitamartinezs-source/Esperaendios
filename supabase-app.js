@@ -56,10 +56,11 @@ function refreshHelp() {
   window.ESPERA_APPLY_HELP_REQUESTS?.(active,user.id);
 }
 function refreshAdmin() {
-  const panel=$("adminInvitePanel"), list=$("pendingRequestsList");
+  const panel=$("adminInvitePanel"), list=$("pendingRequestsList"), pushPanel=$("adminPushPanel");
   const isAdmin=profile?.role==="admin" && profile?.status==="approved";
-  panel.hidden=!isAdmin;
-  $("adminPushPanel").hidden=!isAdmin;
+  if(panel){panel.hidden=!isAdmin;panel.style.display=isAdmin?"block":"none";}
+  if(pushPanel){pushPanel.hidden=!isAdmin;pushPanel.style.display=isAdmin?"block":"none";}
+  if(!panel||!list||!pushPanel){console.error("Faltan elementos del panel de administración en index.html.");return;}
   if(!isAdmin)return;
   loadAdminPushStatus();
   list.replaceChildren();
@@ -326,6 +327,8 @@ async function loadGroup(){
   if(reflectionsResult.error)throw reflectionsResult.error;
   window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members,user.id,profile.display_name);
   showApp();
+  // Reaplica la visibilidad administrativa cuando la aplicación principal ya está visible.
+  refreshAdmin();
   refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
 async function startRealtime(){
