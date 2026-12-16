@@ -21,7 +21,30 @@ function showApp() {
   gate.hidden = true;
   $("storageNotice").hidden = false;
   const accountPanel=$("accountAccessPanel");
-  if(accountPanel)accountPanel.hidden=!user?.is_anonymous;
+  if(accountPanel){
+    accountPanel.hidden=profile?.status!=="approved";
+    const emailLabel=document.querySelector('label[for="linkEmail"]');
+    const emailInput=$("linkEmail");
+    const passwordLabel=document.querySelector('label[for="linkPassword"]');
+    const title=$("accountAccessTitle");
+    const description=accountPanel.querySelector(".muted");
+    const button=$("linkEmailSubmit");
+    if(user?.is_anonymous){
+      if(emailLabel)emailLabel.hidden=false;
+      if(emailInput)emailInput.hidden=false;
+      if(passwordLabel)passwordLabel.textContent="Crea una contraseña (mínimo 8 caracteres)";
+      if(title)title.textContent="Usa Espera en Dios en todos tus dispositivos";
+      if(description)description.textContent="Añade un correo y crea una contraseña para conservar esta misma cuenta, con tu perfil, calendario e intenciones, al entrar desde otros dispositivos.";
+      if(button)button.textContent="Guardar mi acceso";
+    }else{
+      if(emailLabel)emailLabel.hidden=true;
+      if(emailInput)emailInput.hidden=true;
+      if(passwordLabel)passwordLabel.textContent="Crea una contraseña nueva (mínimo 8 caracteres)";
+      if(title)title.textContent="Termina de configurar tu acceso";
+      if(description)description.textContent="Tu correo ya está vinculado. Crea ahora una contraseña para poder entrar desde otros dispositivos. Tu cuenta y todos tus datos seguirán siendo los mismos.";
+      if(button)button.textContent="Crear mi contraseña";
+    }
+  }
 }
 function dateKey(value) {
   const d = new Date(value + "T00:00:00");
@@ -375,16 +398,16 @@ $("linkEmailForm").addEventListener("submit",async event=>{
   const email=$("linkEmail").value.trim().toLowerCase();
   const password=$("linkPassword").value;
   if(!user||!profile||profile.status!=="approved"){message.textContent="Debes entrar en tu cuenta aprobada para configurar el acceso.";return;}
-  if(!user.is_anonymous){message.textContent="Esta cuenta ya tiene un método de acceso vinculado.";return;}
   if(password.length<8){message.textContent="La contraseña debe tener al menos 8 caracteres.";return;}
-  button.disabled=true;message.textContent="Guardando tu acceso y enviando la confirmación…";
+  button.disabled=true;message.textContent=user.is_anonymous?"Guardando tu correo y contraseña…":"Creando tu contraseña…";
   try{
-    const {error}=await supabase.auth.updateUser(
-      {email,password},
-      {emailRedirectTo:window.location.origin+window.location.pathname}
-    );
-    if(error)throw error;
-    message.textContent="Solicitud enviada. Revisa ese correo y confirma la dirección. Después podrás entrar desde cualquier dispositivo con tu correo y contraseña. No cierres esta sesión hasta confirmar el correo.";
+    const update=user.is_anonymous
+      ? await supabase.auth.updateUser({email,password},{emailRedirectTo:window.location.origin+window.location.pathname})
+      : await supabase.auth.updateUser({password});
+    if(update.error)throw update.error;
+    message.textContent=user.is_anonymous
+      ? "Correo y contraseña guardados. Si se solicita confirmación, revisa tu correo. No cierres esta sesión todavía."
+      : "Contraseña creada correctamente. Ya podrás entrar desde otros dispositivos con tu correo y esta contraseña.";
     $("linkPassword").value="";
   }catch(error){
     message.textContent="No se pudo configurar el acceso: "+(error.message||"Error desconocido.");
