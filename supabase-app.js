@@ -281,6 +281,9 @@ async function loadGroup(){
   ]);
   if(e.error)throw e.error;if(h.error)throw h.error;
   entries=e.data||[];helpRequests=h.data||[];
+  const reflectionsResult=await supabase.from("calendar_reflections").select("entry_date,content").eq("user_id",user.id);
+  if(reflectionsResult.error)throw reflectionsResult.error;
+  window.ESPERA_APPLY_REFLECTIONS?.(Object.fromEntries((reflectionsResult.data||[]).map(item=>[item.entry_date,item.content])));
   showApp();
   refreshCalendar();refreshHelp();await loadIntentions();await loadMural();await updatePushButton();
 }
@@ -370,6 +373,17 @@ $("calendarMemberSelect").addEventListener("change",event=>{
   selectedMemberId=event.target.value;refreshCalendar();
 });
 window.ESPERA_SELECT_MEMBER=id=>{selectedMemberId=id;refreshCalendar();};
+window.ESPERA_SAVE_REFLECTION=async(day,content)=>{
+  if(!user?.id)return false;
+  const clean=String(content||"").trim();
+  if(clean.length>4000){window.ESPERA_REFLECTION_ERROR?.("El texto no puede superar los 4.000 caracteres.");return false;}
+  const result=clean
+    ? await supabase.from("calendar_reflections").upsert({user_id:user.id,entry_date:day,content:clean},{onConflict:"user_id,entry_date"})
+    : await supabase.from("calendar_reflections").delete().eq("user_id",user.id).eq("entry_date",day);
+  if(result.error){window.ESPERA_REFLECTION_ERROR?.("No se pudo guardar tu reflexión: "+result.error.message);return false;}
+  window.ESPERA_REFLECTION_SAVED?.(day,clean);
+  return true;
+};
 window.ESPERA_REMOTE_SET_STATUS=async(day,state)=>{
   if(selectedMemberId!==user.id)return false;
   const payload={user_id:user.id,entry_date:day,had_fall:state==="fall"};
