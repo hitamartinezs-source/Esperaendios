@@ -1224,6 +1224,16 @@ html[data-theme=dark] .saint-dossier details,html[data-theme=dark] .help-reading
 html[data-theme=dark] .saint-dossier summary,html[data-theme=dark] .help-reading-card h3{color:#d5c293}
 html[data-theme=dark] .saint-dossier details p,html[data-theme=dark] .help-reading-card p{color:#e5e9df}
 
+
+.rotating-bible-quote{margin:12px 0 16px;padding:13px 15px;border-left:3px solid #b89556;border-radius:8px;background:#f8f2e5}
+.rotating-bible-quote .eyebrow{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#78613c}
+.rotating-bible-quote p{margin:7px 0;color:#35463a;line-height:1.7;font-family:Georgia,serif}
+.rotating-bible-quote strong{display:block;color:#6e5730}
+.rotating-bible-quote small{display:block;margin-top:5px;color:#777}
+html[data-theme=dark] .rotating-bible-quote{background:#29372d}
+html[data-theme=dark] .rotating-bible-quote p{color:#e5e9df}
+html[data-theme=dark] .rotating-bible-quote strong{color:#d5c293}
+
 </style>
 </head>
 <body>
@@ -1276,6 +1286,7 @@ html[data-theme=dark] .saint-dossier details p,html[data-theme=dark] .help-readi
       <h3 id="dailyScriptureHeading">La Palabra de Dios</h3>
       <div id="dailyReadingVerses" aria-live="polite"><p class="daily-loading">Cargando el pasaje bíblico completo…</p></div>
     </section>
+    <div id="dailyExtraQuote"></div>
     <h3 class="daily-section-heading">Contexto del pasaje</h3>
     <p id="dailyReadingSummary"></p>
     <h3 class="daily-section-heading">Reflexión</h3>
@@ -1726,6 +1737,15 @@ window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
   if(ownActive)$('helpStatus').textContent='Tu solicitud está visible para los miembros activos del grupo.';
 };
 
+function appendRotatingQuote(parent,quote){
+ if(!quote?.text)return;
+ const box=document.createElement("aside");box.className="rotating-bible-quote";
+ const kicker=document.createElement("div");kicker.className="eyebrow";kicker.textContent="Una cita bíblica para guardar";
+ const text=document.createElement("p");text.textContent="«"+quote.text+"»";
+ const reference=document.createElement("strong");reference.textContent=quote.reference||"";
+ const edition=document.createElement("small");edition.textContent="Torres Amat · edición histórica 1883–1884 (CC0)";
+ box.append(kicker,text,reference,edition);parent.append(box);
+}
 function appendScriptureVerses(target,verses){
  target.replaceChildren();
  if(!Array.isArray(verses)||!verses.length){
@@ -1752,6 +1772,7 @@ window.ESPERA_APPLY_DAILY_CONTENT=data=>{
  $("dailyReadingTitle").textContent=reading.title||"Una lectura para tu camino";
  $("dailyReadingReference").textContent=reading.scripture_reference||"";
  appendScriptureVerses($("dailyReadingVerses"),data.verses||[]);
+ const dailyQuote=$("dailyExtraQuote");dailyQuote.replaceChildren();appendRotatingQuote(dailyQuote,data.quote);
  $("dailyReadingSummary").textContent=reading.summary||"";
  $("dailyReadingReflectionText").textContent=reading.reflection||"";
  $("dailyReadingReflection").textContent=reading.question||"";
@@ -1785,6 +1806,7 @@ function applySupportReading(data,containerId,kind){
   const p=document.createElement("p");p.className="reading-verse";
   p.textContent=String(verse.number)+". "+(verse.text||"");card.append(p);
  });
+ appendRotatingQuote(card,data.quote);
  appendReadingSection(card,"Para comprender el pasaje",reading.summary);
  appendReadingSection(card,"Reflexión",reading.reflection,"reading-reflection");
  appendReadingSection(card,"Para meditar",reading.question,"reading-reflection");
@@ -1797,6 +1819,7 @@ window.ESPERA_APPLY_FALL_CONTENT=data=>{
  $("fallVerseReference").textContent=data.reading.scripture_reference||"";
  $("fallPrayerText").textContent=(data.verses||[]).map(v=>String(v.number)+". "+v.text).join("\n\n");
  const box=$("fallDynamicReflection");box.replaceChildren();
+ appendRotatingQuote(box,data.quote);
  appendReadingSection(box,"Para comprender el pasaje",data.reading.summary);
  appendReadingSection(box,"Reflexión",data.reading.reflection);
  appendReadingSection(box,"Pregunta para meditar",data.reading.question);
