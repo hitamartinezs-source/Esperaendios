@@ -373,37 +373,36 @@ $("linkEmailForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=$("linkEmailSubmit"),message=$("linkEmailStatus");
   const email=$("linkEmail").value.trim().toLowerCase();
-  if(!user||!profile||profile.status!=="approved"){message.textContent="Debes entrar en tu cuenta aprobada para vincular el correo.";return;}
+  const password=$("linkPassword").value;
+  if(!user||!profile||profile.status!=="approved"){message.textContent="Debes entrar en tu cuenta aprobada para configurar el acceso.";return;}
   if(!user.is_anonymous){message.textContent="Esta cuenta ya tiene un método de acceso vinculado.";return;}
-  button.disabled=true;message.textContent="Enviando el correo de confirmación…";
+  if(password.length<8){message.textContent="La contraseña debe tener al menos 8 caracteres.";return;}
+  button.disabled=true;message.textContent="Guardando tu acceso y enviando la confirmación…";
   try{
     const {error}=await supabase.auth.updateUser(
-      {email},
+      {email,password},
       {emailRedirectTo:window.location.origin+window.location.pathname}
     );
     if(error)throw error;
-    message.textContent="Solicitud enviada. Revisa tu correo y confirma el cambio. Después podrás usar ese mismo correo en el ordenador.";
+    message.textContent="Solicitud enviada. Revisa ese correo y confirma la dirección. Después podrás entrar desde cualquier dispositivo con tu correo y contraseña. No cierres esta sesión hasta confirmar el correo.";
+    $("linkPassword").value="";
   }catch(error){
-    message.textContent="No se pudo vincular el correo: "+(error.message||"Error desconocido.");
+    message.textContent="No se pudo configurar el acceso: "+(error.message||"Error desconocido.");
   }finally{button.disabled=false;}
 });
 $("emailLoginForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=$("emailLoginSubmit"),message=$("emailLoginStatus");
   const email=$("loginEmail").value.trim().toLowerCase();
-  button.disabled=true;message.textContent="Solicitando enlace de acceso…";
+  const password=$("loginPassword").value;
+  button.disabled=true;message.textContent="Comprobando tus datos…";
   try{
-    const {error}=await supabase.auth.signInWithOtp({
-      email,
-      options:{
-        shouldCreateUser:false,
-        emailRedirectTo:window.location.origin+window.location.pathname
-      }
-    });
+    const {error}=await supabase.auth.signInWithPassword({email,password});
     if(error)throw error;
-    message.textContent="Si ese correo está vinculado a una cuenta, recibirás un enlace de acceso. Ábrelo en este dispositivo.";
+    message.textContent="Acceso correcto. Cargando tu cuenta…";
+    window.location.reload();
   }catch(error){
-    message.textContent="No se pudo enviar el enlace: "+(error.message||"Error desconocido.");
+    message.textContent="No se pudo iniciar sesión. Comprueba el correo y la contraseña. "+(error.message||"");
   }finally{button.disabled=false;}
 });
 $("muralForm").addEventListener("submit",submitMuralPost);
