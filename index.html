@@ -295,12 +295,15 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
     card.append(title,streak,count,last,button);list.append(card);
   }
 };
-window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
+window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId,ownName)=>{
   const wrap=$('helpPanel'),list=$('helpRequestsList');
   if(!Array.isArray(requests))requests=[];
   wrap.hidden=false;
   list.replaceChildren();
-  const ownActive=requests.some(item=>item.id===ownId);
+  const ownRequest=requests.find(item=>item.id===ownId||item.memberId===ownId||
+    (ownName&&item.displayName&&item.displayName.trim().toLocaleLowerCase('es')===ownName.trim().toLocaleLowerCase('es')));
+  const ownActive=!!ownRequest;
+  window.ESPERA_OWN_HELP_REQUEST_ID=ownRequest?.id||null;
   $('requestHelpBtn').disabled=ownActive;
   $('requestHelpBtn').textContent=ownActive?'Solicitud enviada':'Necesito ayuda';
   $('resolveHelpBtn').hidden=!ownActive;
