@@ -63,7 +63,9 @@ function refreshAdmin() {
   if(pushPanel){pushPanel.hidden=!isAdmin;pushPanel.style.display=isAdmin?"block":"none";}
   if(!panel||!list||!pushPanel){console.error("Faltan elementos del panel de administración en index.html.");return;}
   if(!isAdmin)return;
+  renderAdminNotificationRecipients();
   loadAdminPushStatus();
+  loadNotificationHistory();
   list.replaceChildren();
   const pending=members.filter(m=>m.status==="pending");
   if(!pending.length){list.textContent="No hay solicitudes pendientes.";return;}
@@ -120,6 +122,87 @@ async function loadAdminPushStatus(){
     status.textContent="Comprueba los permisos de administración e inténtalo de nuevo.";
   }
 }
+function renderAdminNotificationRecipients(){
+  const select=$("adminPushTarget");
+  if(!select)return;
+  const previous=select.value||"all";
+  select.replaceChildren();
+  const everyone=document.createElement("option");
+  everyone.value="all";everyone.textContent="Todos los hermanos";
+  select.append(everyone);
+  members.filter(member=>member.status==="approved"&&member.id!==user?.id).forEach(member=>{
+    const option=document.createElement("option");
+    option.value=member.id;option.textContent=member.display_name;
+    select.append(option);
+  });
+  select.value=members.some(member=>member.id===previous&&member.status==="approved")?previous:"all";
+}
+
+async function loadNotificationHistory(){
+  const list=$("notificationHistoryList");
+  if(!list||profile?.role!=="admin"||profile?.status!=="approved")return;
+  try{
+    const {data,error}=await supabase.from("notification_history")
+      .select("id,kind,title,body,recipient_user_id,status,sent_count,failed_count,created_at")
+      .order("created_at",{ascending:false}).limit(8);
+    if(error)throw error;
+    list.replaceChildren();
+    if(!data?.length){
+      const empty=document.createElement("p");empty.className="muted";
+      empty.textContent="Todavía no se ha enviado ninguna notificación desde este panel.";
+      list.append(empty);return;
+    }
+    for(const notice of data){
+      const item=document.createElement("article");item.className="notification-history-item";
+      const title=document.createElement("strong");title.textContent=notice.title||"Notificación";
+      const message=document.createElement("p");message.textContent=notice.body||"";
+      const recipient=notice.recipient_user_id
+        ? (members.find(member=>member.id===notice.recipient_user_id)?.display_name||"Un hermano")
+        : "Todos los hermanos";
+      const state=notice.status==="sent"?"Enviado"
+        :notice.status==="partial"?"Envío parcial"
+        :notice.status==="no_subscribers"?"Sin dispositivos activados"
+        :notice.status==="failed"?"No enviado"
+        :notice.status==="sending"?"Enviando":"Pendiente";
+      const date=notice.created_at?new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeStyle:"short"}).format(new Date(notice.created_at)):"";
+      const detail=document.createElement("p");
+      detail.textContent=recipient+" · "+state+" · "+(notice.sent_count||0)+" recibido(s) · "+(notice.failed_count||0)+" fallido(s)"+(date?" · "+date:"");
+      item.append(title,message,detail);list.append(item);
+    }
+  }catch(error){
+    list.textContent="No se ha podido cargar el historial: "+(error.message||"Error desconocido.");
+  }
+}
+
+async function sendAdminPush(){
+  const button=$("sendAdminPushBtn"),status=$("adminPushSendStatus");
+  const title=$("adminPushTitle").value.trim();
+  const body=$("adminPushBody").value.trim();
+  const targetUserId=$("adminPushTarget").value||"all";
+  if(!title||title.length>80||!body||body.length>180){
+    status.textContent="Escribe un título y un mensaje. El máximo es 80 caracteres para el título y 180 para el mensaje.";
+    return;
+  }
+  button.disabled=true;status.textContent="Enviando la notificación…";
+  try{
+    const {data,error}=await supabase.functions.invoke("manage-community-notifications",{
+      body:{action:"custom",title,body,targetUserId}
+    });
+    if(error)throw error;
+    $("adminPushTitle").value="";
+    $("adminPushBody").value="";
+    $("adminPushTarget").value="all";
+    if(data?.sent>0){
+      status.textContent="Notificación enviada a "+data.sent+" dispositivo(s)."+(data.failed?" "+data.failed+" no se pudieron alcanzar.":"");
+    }else{
+      status.textContent="El mensaje se ha procesado, pero no hay dispositivos activados para ese destinatario.";
+    }
+    await Promise.all([loadNotificationHistory(),loadAdminPushStatus()]);
+  }catch(error){
+    status.textContent="No se pudo enviar la notificación: "+(error.message||"Comprueba la conexión e inténtalo de nuevo.");
+  }finally{button.disabled=false;}
+}
+
 async function reviewRequest(id,nextState,button){
   button.disabled=true;
   try{
@@ -482,6 +565,7 @@ $("requestHelpBtn").addEventListener("click",async()=>{
 });
 $("togglePushBtn").addEventListener("click",togglePushNotifications);
 $("refreshPushAdminBtn").addEventListener("click",loadAdminPushStatus);
+$("sendAdminPushBtn").addEventListener("click",sendAdminPush);
 $("resolveHelpBtn").addEventListener("click",async()=>{
   const button=$("resolveHelpBtn");
   button.disabled=true;
