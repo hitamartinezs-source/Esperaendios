@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
-const [html, app, config, rules, hosting, sw, serverSource, packageSource] = await Promise.all([
+const [html, app, config, rules, hosting, sw, serverSource, packageSource, notificationsSource, notificationsWorkflow] = await Promise.all([
   read("index.html"),
   read("firebase-app.js"),
   read("firebase-config.js"),
@@ -11,7 +11,9 @@ const [html, app, config, rules, hosting, sw, serverSource, packageSource] = awa
   read("firebase.json"),
   read("sw.js"),
   read("scripts/serve.mjs"),
-  read("package.json")
+  read("package.json"),
+  read("scripts/send-notifications.mjs"),
+  read(".github/workflows/notifications.yml")
 ]);
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
@@ -55,6 +57,16 @@ assert.ok(app.includes('$("sharingConsent").checked'), "El alta debe exigir el c
 assert.ok(app.includes("sharingConsentAt"), "El alta debe guardar la fecha de aceptación");
 assert.ok(rules.includes("request.resource.data.sharingConsent == true"), "Las reglas deben exigir consentimiento explícito al crear el perfil");
 
+assert.ok(html.includes('id="pushNotificationPanel"') && html.includes('id="enablePushBtn"'), "Debe existir la activación de notificaciones por dispositivo");
+assert.ok(html.includes('id="adminNotificationsPanel"') && html.includes('id="sendCustomNotificationBtn"'), "Debe existir el panel de mensajes personalizados del administrador");
+assert.ok(html.includes('id="notificationTarget"') && html.includes('id="notificationHistory"'), "El administrador debe poder elegir destinatario y consultar el historial");
+assert.ok(app.includes("getToken") && app.includes("pushSubscriptions"), "Los dispositivos deben poder registrar una suscripción push");
+assert.ok(app.includes("notificationQueue") && app.includes("targetMemberId"), "El administrador debe poder enviar a todos o a un miembro");
+assert.ok(config.includes("export const firebaseVapidKey"), "Debe existir una clave pública VAPID configurable");
+assert.ok(sw.includes("payload.notification") && sw.includes("notificationclick"), "El service worker debe mostrar y abrir las notificaciones FCM");
+assert.ok(rules.includes("match /pushSubscriptions/{uid}") && rules.includes("match /notificationQueue/{notificationId}"), "Deben existir reglas para las suscripciones y la cola");
+assert.ok(notificationsSource.includes("Europe/Madrid") && notificationsSource.includes("sendEachForMulticast"), "El proceso debe enviar con FCM y calcular la fecha local");
+assert.ok(notificationsWorkflow.includes('cron: "20 14 * * 1-5"') && notificationsWorkflow.includes('cron: "30 18 * * 0,6"'), "El workflow debe programar días laborables y fin de semana");
 assert.ok(html.includes('id="helpPanel"') && html.includes('id="requestHelpBtn"'), "Debe existir el botón de solicitud de apoyo");
 assert.ok(html.includes('id="resolveHelpBtn"') && html.includes('id="helpRequestsList"'), "Debe poder retirarse la solicitud y verse el apoyo del grupo");
 assert.ok(app.includes('"helpRequests"') && app.includes("ESPERA_APPLY_HELP_REQUESTS"), "Las solicitudes de apoyo deben sincronizarse con Firestore");
