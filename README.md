@@ -2,67 +2,68 @@
 
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
-Primera versión centrada en un **calendario diario compartido** para el grupo inicial de diez personas.
+Aplicación web privada para el grupo de Espera en Dios. Está pensada para acompañar la vida espiritual diaria, ayudarnos a perseverar y permitir que los hermanos se apoyen entre sí.
 
-## Qué hace el MVP
+## Qué ofrece la web
 
-- Cada miembro puede registrar cada día como **«He caído»**, **«No he caído»** o dejarlo **sin registrar**.
-- Todos los miembros activos pueden consultar todos los calendarios del grupo.
-- Cada persona solo puede crear, cambiar o borrar los registros de su propio calendario.
-- Las estadísticas son individuales y de grupo, sin rankings ni competición.
-- El botón **«Necesito ayuda»** publica una solicitud breve para que el grupo pueda acompañar al miembro; se puede retirar con **«Ya estoy mejor»**.
-- Las solicitudes se muestran en directo mientras los miembros tienen la aplicación abierta. Esta versión no envía notificaciones push cuando la web está cerrada.
-- No se guardan explicaciones ni motivos de los registros ni de las solicitudes de apoyo.
-- El acceso se realiza con una invitación QR o número personal de 18 cifras, de un solo uso, sin correo ni contraseña.
-- La sesión anónima queda vinculada al dispositivo. Para añadir otro dispositivo se genera un código temporal de un solo uso.
-- La web tiene diseño adaptable e instalación PWA básica.
+- Calendario personal y compartido para registrar los días.
+- Solicitudes de ayuda y acompañamiento entre hermanos.
+- Lectura espiritual y santo del día, con contenidos rotatorios.
+- Biblia y citas bíblicas.
+- Intenciones comunitarias.
+- Reflexiones vinculadas al calendario.
+- Mural de publicaciones con revisión del administrador.
+- Notificaciones push en el móvil.
+- Instalación como PWA desde un navegador compatible.
+
+## Notificaciones push
+
+Los avisos automáticos llegan con el mismo contenido a todos los dispositivos que hayan activado las notificaciones:
+
+- **Lunes a viernes:** 15:20, 17:30 y 20:30, hora peninsular de invierno.
+- **Sábados y domingos:** 09:30, 11:30, 16:30 y 19:30, hora peninsular de invierno.
+
+La programación se ejecuta en UTC; en horario de verano peninsular los avisos se adelantan una hora. Los horarios de Cron pueden sufrir pequeños retrasos.
+
+Cada hermano debe pulsar **Activar / comprobar notificaciones** en el apartado de acompañamiento y aceptar el permiso del navegador en cada móvil o navegador que quiera utilizar.
+
+El administrador dispone de un apartado para enviar mensajes personalizados a toda la comunidad o a un miembro concreto. También puede consultar el historial y el resultado de los envíos.
+
+Consulta [la guía de notificaciones push](docs/NOTIFICACIONES_PUSH.md) para conocer su funcionamiento y sus condiciones.
 
 ## Web publicada
 
-La versión web está publicada en GitHub Pages:
-
 **https://hitamartinezs-source.github.io/Esperaendios/**
 
-El código fuente del repositorio es público. La aplicación no debe tratarse como una web pública de registro: los datos de Firestore deben quedar protegidos por autenticación y reglas de seguridad. Compartir la URL no concede acceso; cada persona necesita su invitación individual.
+La aplicación está publicada desde la rama `gh-pages`. El repositorio es público, pero el acceso a la comunidad se controla mediante autenticación y aprobación de miembros. Compartir la URL no concede acceso a los datos del grupo.
 
-## Estado de configuración
+## Infraestructura y coste
 
-- Proyecto Firebase: `espera-en-dios`.
-- Aplicación web Firebase: configuración pública añadida a `firebase-config.js`.
-- Authentication anónima: habilitada en el proyecto.
-- Cloud Firestore: base de datos creada en `europe-southwest1`.
-- GitHub Pages: publicado desde la rama `gh-pages`.
-- Las comprobaciones estáticas y las pruebas de reglas en Firebase Emulator Suite se ejecutan mediante GitHub Actions.
+La versión publicada utiliza:
 
-**Pendiente antes de invitar al grupo:** confirmar que las reglas actuales de `firestore.rules` se han publicado en el proyecto Firebase y completar el arranque del primer administrador. Las pruebas del emulador no publican reglas en Firebase ni verifican por sí solas la configuración externa de la consola. No distribuir invitaciones hasta completar esas comprobaciones y probar el acceso desde dos dispositivos.
+- **GitHub Pages** para servir la web.
+- **Supabase** para autenticación, base de datos, funciones y notificaciones push.
+- **Supabase Cron y pg_net** para programar los avisos automáticos.
+- **Web Push** para enviar notificaciones a los navegadores suscritos.
 
-## Privacidad y consentimiento
+El proyecto Supabase existente está en el plan gratuito. El objetivo sigue siendo **0 €**: no activar facturación, no contratar servicios adicionales ni añadir datos de facturación. Si se alcanza un límite gratuito, debe pausarse o reducirse el uso, nunca ampliarse mediante un plan de pago sin una decisión expresa.
 
-Los registros diarios y las solicitudes de apoyo pueden revelar información personal delicada. La pantalla de acceso exige aceptar que los miembros activos del grupo podrán ver los estados y estadísticas; esa aceptación se guarda con fecha. Las solicitudes solo muestran el nombre visible y la fecha, sin campo para contar motivos o detalles. Los días sin registrar no se interpretan como días sin caída.
+Las claves privadas y los secretos de envío permanecen en el entorno seguro del proyecto Supabase. No se deben incluir en los archivos públicos del repositorio ni compartir por chat.
 
-Cada miembro puede consultar todos los calendarios, pero solo editar el suyo. El administrador puede generar invitaciones y gestionar el acceso de los dispositivos. No se piden datos de correo ni contraseñas.
+## Privacidad y permisos
 
-## Coste
-
-**Objetivo: 0 €.** Mantener Firebase en el plan Spark. No vincular facturación, no introducir tarjeta, no activar Blaze ni contratar servicios. Si una cuota gratuita se agota, se detendrá la función hasta el siguiente ciclo; no se ampliará pagando.
-
-## Comprobar el proyecto
-
-Con Node.js 20 o superior:
-
-```bash
-npm run check
-```
-
-Las reglas se prueban automáticamente en Firebase Emulator Suite mediante el flujo **Firestore rules tests** de GitHub Actions. Las pruebas no sustituyen la comprobación de que las reglas estén publicadas en el proyecto real.
+- Los miembros aprobados pueden acceder a los contenidos comunitarios según las políticas RLS de Supabase.
+- El administrador puede aprobar accesos y moderar las publicaciones del mural.
+- Cada miembro gestiona su propia suscripción push desde el dispositivo.
+- El historial de notificaciones y el envío personalizado están reservados al administrador.
+- Los días sin registrar no se interpretan como días sin caída.
 
 ## Archivos principales
 
-- `index.html`: interfaz del calendario y estadísticas.
-- `firebase-app.js`: autenticación, invitaciones y sincronización.
-- `firebase-config.js`: configuración web pública de Firebase; no contiene credenciales privadas.
-- `firestore.rules`: permisos de Firestore.
-- `firebase.json`: configuración de Firebase Hosting y reglas.
-- `scripts/test-firestore-rules.mjs`: pruebas de permisos con Emulator Suite.
-- `docs/CONFIGURACION_FIREBASE_MVP.md`: procedimiento de configuración y arranque.
-- `docs/PRUEBAS_MVP.md`: pruebas de aceptación antes del lanzamiento.
+- `index.html`: interfaz principal y paneles de administración.
+- `supabase-app.js`: autenticación, sincronización, contenidos y funciones de la interfaz.
+- `supabase-config.js`: URL y clave publicable de Supabase; no contiene credenciales privadas.
+- `sw.js`: service worker, caché PWA y recepción de notificaciones push.
+- `docs/NOTIFICACIONES_PUSH.md`: funcionamiento y horarios de las notificaciones.
+- `docs/AUTENTICACION_E_INVITACIONES.md`: acceso y gestión de miembros.
+- `docs/MODELO_DATOS_Y_PERMISOS.md`: modelo de datos y permisos.
