@@ -9,7 +9,7 @@ Los avisos automáticos son comunes: todos los dispositivos que hayan activado l
 - **Lunes a viernes:** 15:20, 17:30 y 20:30 (hora peninsular de invierno).
 - **Sábados y domingos:** 09:30, 11:30, 16:30 y 19:30 (hora peninsular de invierno).
 
-El calendario de Supabase Cron está configurado en UTC. Por tanto, en horario de verano peninsular los avisos se adelantan una hora respecto a esas horas locales. Cron puede sufrir pequeños retrasos y no es un sistema de alarmas de precisión.
+El calendario de Supabase Cron está configurado en UTC. Por tanto, en horario de verano peninsular, al mantenerse el cron en UTC, los avisos aparecen una hora más tarde en el reloj local (por ejemplo, a las 16:20 en vez de las 15:20). Cron puede sufrir pequeños retrasos y no es un sistema de alarmas de precisión.
 
 Los contenidos incluyen el santo del día, la lectura o la oración, mensajes para perseverar y recordatorios para terminar el día con Dios.
 
