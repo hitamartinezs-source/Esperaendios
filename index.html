@@ -1234,6 +1234,18 @@ html[data-theme=dark] .rotating-bible-quote{background:#29372d}
 html[data-theme=dark] .rotating-bible-quote p{color:#e5e9df}
 html[data-theme=dark] .rotating-bible-quote strong{color:#d5c293}
 
+.admin-push-composer{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.admin-push-composer h3{margin:0 0 7px;font:21px Georgia,serif}
+.admin-push-composer label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}
+.admin-push-composer input,.admin-push-composer textarea,.admin-push-composer select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--paper);color:var(--ink);font:inherit}
+.admin-push-composer textarea{min-height:88px;resize:vertical}
+.admin-push-composer .btnrow{margin-top:12px}
+.notification-history{display:grid;gap:8px;margin-top:12px}
+.notification-history-item{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.notification-history-item strong{display:block;font-size:13px}
+.notification-history-item p{margin:3px 0;font-size:12px;color:var(--muted)}
+html[data-theme=dark] .admin-push-composer{background:#222c26;border-color:var(--line)}
+
 </style>
 </head>
 <body>
@@ -1497,6 +1509,22 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   <div class="stats-grid">
     <div class="stat-box"><strong id="pushMembersActive">0</strong><span>Miembros con notificaciones</span></div>
     <div class="stat-box"><strong id="pushDevicesActive">0</strong><span>Dispositivos registrados</span></div>
+  </div>
+  <div class="admin-push-composer" aria-labelledby="adminCustomPushTitle">
+    <h3 id="adminCustomPushTitle">Enviar un mensaje a los hermanos</h3>
+    <p class="muted">Escribe una notificación especial. Puedes enviarla a toda la comunidad o dirigirla a un hermano concreto. El mensaje llegará a todos los dispositivos que tengan las notificaciones activadas.</p>
+    <label for="adminPushTitle">Título</label>
+    <input id="adminPushTitle" maxlength="80" placeholder="Por ejemplo: Un mensaje para esta tarde">
+    <label for="adminPushBody">Mensaje</label>
+    <textarea id="adminPushBody" maxlength="180" placeholder="Escribe unas palabras de ánimo, una invitación a rezar o un mensaje para un hermano…"></textarea>
+    <label for="adminPushTarget">Destinatario</label>
+    <select id="adminPushTarget"><option value="all">Todos los hermanos</option></select>
+    <div class="btnrow"><button class="btn" id="sendAdminPushBtn" type="button">Enviar notificación ahora</button></div>
+    <p class="muted" id="adminPushSendStatus" role="status" aria-live="polite">Los avisos automáticos seguirán llegando a todos: tres de lunes a viernes y cuatro los fines de semana.</p>
+  </div>
+  <div class="admin-push-composer" aria-labelledby="notificationHistoryTitle">
+    <h3 id="notificationHistoryTitle">Últimas notificaciones</h3>
+    <div id="notificationHistoryList" class="notification-history" aria-live="polite"><p class="muted">Cargando historial…</p></div>
   </div>
   <div id="adminPushList" aria-live="polite"><p class="muted">Cargando estado…</p></div>
   <p class="muted" id="adminPushStatus" role="status">Solo se muestran datos de registro; no garantizan la entrega de cada aviso.</p>
