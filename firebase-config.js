@@ -10,6 +10,10 @@ export const firebaseConfig = {
   measurementId: "G-HM7HH6KZ3H"
 };
 
+// Clave pública VAPID de Firebase Cloud Messaging (no es un secreto).
+// Se obtiene en Firebase Console > Configuración del proyecto > Cloud Messaging > Certificados Web Push.
+export const firebaseVapidKey = "";
+
 export const firebaseConfigured = Object.values(firebaseConfig).every(
   value => typeof value === "string" && value.length > 0 && !value.startsWith("REEMPLAZAR_")
 );
