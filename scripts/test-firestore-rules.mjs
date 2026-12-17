@@ -239,6 +239,47 @@ try {
   await assertFails(redeemDeviceCode(aliceThirdDevice, "alice-third-device", deviceCode));
   await assertFails(getDocs(collection(alice, "deviceCodes")));
 
+  // Notificaciones push: cada dispositivo solo puede registrar su propia suscripción.
+  const alicePush = doc(alice, "pushSubscriptions", "alice-uid");
+  await assertSucceeds(setDoc(alicePush, {
+    memberId: "member-alice",
+    token: "fcm-token-" + "a".repeat(80),
+    enabled: true,
+    updatedAt: serverTimestamp()
+  }));
+  await assertSucceeds(getDoc(alicePush));
+  await assertFails(getDoc(doc(bob, "pushSubscriptions", "alice-uid")));
+  await assertFails(getDocs(collection(alice, "pushSubscriptions")));
+  await assertFails(setDoc(doc(bob, "pushSubscriptions", "bob-uid"), {
+    memberId: "member-alice",
+    token: "fcm-token-" + "b".repeat(80),
+    enabled: true,
+    updatedAt: serverTimestamp()
+  }));
+  await assertSucceeds(deleteDoc(alicePush));
+
+  // La cola de mensajes solo puede ser creada y consultada por el administrador.
+  const adminNotice = doc(admin, "notificationQueue", "notice-test");
+  await assertSucceeds(setDoc(adminNotice, {
+    title: "Un mensaje para hoy",
+    body: "No estás solo: sigue caminando con esperanza.",
+    targetMemberId: "",
+    status: "pending",
+    createdAt: serverTimestamp(),
+    createdBy: "admin-uid"
+  }));
+  await assertSucceeds(getDocs(collection(admin, "notificationQueue")));
+  await assertFails(getDocs(collection(alice, "notificationQueue")));
+  await assertFails(setDoc(doc(alice, "notificationQueue", "notice-forbidden"), {
+    title: "Mensaje ajeno",
+    body: "Este mensaje no debe poder publicarlo un miembro.",
+    targetMemberId: "member-alice",
+    status: "pending",
+    createdAt: serverTimestamp(),
+    createdBy: "alice-uid"
+  }));
+  await assertFails(updateDoc(adminNotice, { status: "sent" }));
+
   // Revocar un dispositivo bloquea inmediatamente su acceso a datos del grupo.
   await assertFails(updateDoc(memberAccess(alice, "alice-uid"), { active: false }));
   await assertSucceeds(updateDoc(memberAccess(admin, "alice-uid"), { active: false }));
