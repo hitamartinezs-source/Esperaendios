@@ -92,6 +92,8 @@ if (!firebaseConfigured) {
       if (!keepOwnAccess) ownAccessUnsub = null;
       if (helpRequestsUnsub) helpRequestsUnsub();
       helpRequestsUnsub = null;
+      if (notificationHistoryUnsub) notificationHistoryUnsub();
+      notificationHistoryUnsub = null;
       window.ESPERA_APPLY_HELP_REQUESTS?.([], ownMemberId, ownDisplayName);
       accessRecords = [];
       for (const unsubscribe of calendarUnsubs.values()) unsubscribe();
