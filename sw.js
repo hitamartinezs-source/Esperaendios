@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v9";
+const CACHE_NAME = "espera-en-dios-static-v10";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -84,14 +84,19 @@ self.addEventListener("push", (event) => {
     payload = { body: event.data?.text() || "Un hermano necesita acompañamiento." };
   }
 
-  const title = payload.title || "Espera en Dios";
+  // Firebase Cloud Messaging entrega título y cuerpo dentro de notification.
+  // Se conservan también los campos propios del sistema anterior de ayuda.
+  const notification = payload.notification || {};
+  const data = payload.data || {};
+  const webNotification = payload.webpush?.notification || {};
+  const title = notification.title || payload.title || "Espera en Dios";
   const options = {
-    body: payload.body || "Un hermano necesita acompañamiento. Dedícale una oración.",
-    tag: payload.tag || "espera-en-dios-help",
-    icon: "./icons/icon.svg",
-    badge: "./icons/icon.svg",
-    data: { url: payload.url || "./" },
-    renotify: true
+    body: notification.body || payload.body || "Un pequeño recordatorio para caminar hoy con Dios.",
+    tag: data.tag || webNotification.tag || payload.tag || "espera-en-dios",
+    icon: notification.icon || webNotification.icon || "./icons/icon.svg",
+    badge: webNotification.badge || "./icons/icon.svg",
+    data: { url: data.url || payload.url || payload.fcmOptions?.link || "./" },
+    renotify: false
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
