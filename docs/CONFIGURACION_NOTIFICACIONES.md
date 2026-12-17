@@ -26,13 +26,26 @@ Comprueba también que la API de registro de FCM y Firebase Cloud Messaging est�
 
 No hace falta activar Cloud Functions, Firebase Hosting de pago ni el plan Blaze. Firebase Cloud Messaging es un producto sin coste. El repositorio es público y las ejecuciones estándar de GitHub Actions en repositorios públicos son gratuitas.
 
-## 3. Activar las notificaciones en cada móvil
+## 3. Publicar las reglas de Firestore
+
+Las reglas nuevas para `pushSubscriptions` y `notificationQueue` están en el archivo `firestore.rules`, pero un commit en GitHub no las publica automáticamente en el proyecto Firebase.
+
+En Firebase Console:
+
+1. Abre **Firestore Database > Reglas**.
+2. Sustituye el contenido por el del archivo `firestore.rules` de la rama `main`.
+3. Revisa que se mantienen las reglas de calendarios, miembros, invitaciones y solicitudes de ayuda.
+4. Pulsa **Publicar**.
+
+También puedes usar Firebase CLI desde un equipo que tenga el proyecto autorizado: `firebase deploy --only firestore:rules`. No es necesario activar facturación ni pasar al plan Blaze para publicar estas reglas.
+
+## 4. Activar las notificaciones en cada móvil
 
 Cada hermano debe abrir la web publicada o su PWA instalada, entrar en su cuenta y pulsar **Activar notificaciones en este móvil**. El navegador pedirá permiso. Es necesario aceptarlo. Si se usa más de un móvil o navegador, se activa por separado en cada dispositivo.
 
 En Android, Chrome y otros navegadores compatibles con Push API pueden mostrar avisos incluso con la web cerrada. La compatibilidad y las restricciones de ahorro de batería dependen del navegador y del sistema operativo.
 
-## 4. Horario automático
+## 5. Horario automático
 
 El workflow de GitHub Actions se ejecuta en franjas UTC y las convierte de manera aproximada al horario peninsular:
 
@@ -43,7 +56,7 @@ El cambio de hora de verano/invierno puede desplazar las franjas una hora. GitHu
 
 Los avisos rutinarios son iguales para todos los dispositivos que hayan activado las notificaciones. El panel del administrador permite escribir un mensaje distinto para todos o para un hermano concreto. Los mensajes personalizados se procesan en la siguiente ejecución del workflow. También se puede ejecutar manualmente el workflow **Notificaciones espirituales** desde la pestaña **Actions** de GitHub para procesar la cola en ese momento.
 
-## 5. Comprobación
+## 6. Comprobación
 
 1. Confirma que el workflow **Notificaciones espirituales** aparece en la pestaña **Actions**.
 2. Activa las notificaciones desde un móvil.
