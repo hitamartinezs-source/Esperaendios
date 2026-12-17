@@ -1,4 +1,4 @@
-import { firebaseConfig, firebaseConfigured } from "./firebase-config.js";
+import { firebaseConfig, firebaseConfigured, firebaseVapidKey } from "./firebase-config.js";
 
 function createNumericInviteCode() {
   let code = "";
@@ -44,6 +44,16 @@ if (!firebaseConfigured) {
     // Keep anonymous authentication across page refreshes and browser restarts.
     await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
     const db = dbSdk.getFirestore(app);
+
+    // FCM es opcional: si el navegador no lo admite, el resto de la web sigue funcionando.
+    let messagingSdk = null;
+    let messaging = null;
+    try {
+      messagingSdk = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-messaging.js`);
+      if (await messagingSdk.isSupported()) messaging = messagingSdk.getMessaging(app);
+    } catch (error) {
+      console.info("Las notificaciones push no están disponibles en este navegador.", error);
+    }
     let ownMemberId = null;
     let selectedMemberId = null;
     let profiles = new Map();
@@ -53,6 +63,7 @@ if (!firebaseConfigured) {
     let accessUnsub = null;
     let ownAccessUnsub = null;
     let helpRequestsUnsub = null;
+    let notificationHistoryUnsub = null;
     let ownDisplayName = "";
     let accessRecords = [];
     let inviteCodeToCopy = "";
@@ -127,6 +138,25 @@ if (!firebaseConfigured) {
       applySelectedCalendar();
       publishGroupOverview();
       renderDeviceAdminList();
+      renderNotificationRecipients();
+    }
+
+    function renderNotificationRecipients() {
+      const select = $("notificationTarget");
+      if (!select) return;
+      const previous = select.value || "all";
+      select.replaceChildren();
+      const everyone = document.createElement("option");
+      everyone.value = "all";
+      everyone.textContent = "Todos los hermanos";
+      select.append(everyone);
+      for (const [id, profile] of profiles) {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = profile.displayName || "Hermano";
+        select.append(option);
+      }
+      select.value = profiles.has(previous) ? previous : "all";
     }
 
     function watchMemberCalendar(memberId) {
@@ -242,6 +272,52 @@ if (!firebaseConfigured) {
       });
     }
 
+    function startNotificationHistoryWatch() {
+      if (notificationHistoryUnsub) notificationHistoryUnsub();
+      const historyQuery = dbSdk.query(
+        dbSdk.collection(db, "notificationQueue"),
+        dbSdk.orderBy("createdAt", "desc"),
+        dbSdk.limit(8)
+      );
+      notificationHistoryUnsub = dbSdk.onSnapshot(historyQuery, snapshot => {
+        const list = $("notificationHistory");
+        if (!list) return;
+        list.replaceChildren();
+        if (snapshot.empty) {
+          const empty = document.createElement("p");
+          empty.className = "muted";
+          empty.textContent = "Todavía no has preparado ningún mensaje.";
+          list.append(empty);
+          return;
+        }
+        snapshot.forEach(documentSnapshot => {
+          const data = documentSnapshot.data();
+          const item = document.createElement("article");
+          const title = document.createElement("strong");
+          title.textContent = data.title || "Notificación";
+          const body = document.createElement("p");
+          body.textContent = data.body || "";
+          const targetName = data.targetMemberId
+            ? (profiles.get(data.targetMemberId)?.displayName || "Un hermano")
+            : "Todos los hermanos";
+          const stateName = data.status === "sent" ? "Enviado"
+            : data.status === "partial" ? "Envío parcial"
+            : data.status === "failed" ? "No enviado"
+            : data.status === "sending" ? "Enviando"
+            : "Pendiente de envío";
+          const date = data.sentAt?.toDate?.() || data.createdAt?.toDate?.();
+          const details = document.createElement("p");
+          details.textContent = targetName + " · " + stateName
+            + (date ? " · " + date.toLocaleString("es-ES") : "");
+          item.append(title, body, details);
+          list.append(item);
+        });
+      }, () => {
+        const list = $("notificationHistory");
+        if (list) list.textContent = "No se ha podido cargar el historial.";
+      });
+    }
+
     function watchOwnAccess(userId) {
       if (ownAccessUnsub) ownAccessUnsub();
       ownAccessUnsub = dbSdk.onSnapshot(dbSdk.doc(db, "memberAccess", userId), snapshot => {
@@ -259,7 +335,9 @@ if (!firebaseConfigured) {
           currentRole = updatedRole;
           $("adminInvitePanel").hidden = updatedRole !== "admin";
           $("deviceAdminPanel").hidden = updatedRole !== "admin";
-          if (updatedRole === "admin") startDeviceAdminWatch();
+          $("adminNotificationsPanel").hidden = updatedRole !== "admin";
+          if (updatedRole === "admin") { startDeviceAdminWatch(); startNotificationHistoryWatch(); }
+          else if (notificationHistoryUnsub) { notificationHistoryUnsub(); notificationHistoryUnsub = null; }
           else if (accessUnsub) { accessUnsub(); accessUnsub = null; }
         }
       }, () => window.ESPERA_REMOTE_ERROR?.("No se ha podido comprobar el estado de este dispositivo."));
@@ -301,8 +379,17 @@ if (!firebaseConfigured) {
       $("adminInvitePanel").hidden = access.role !== "admin";
       $("deviceCodePanel").hidden = false;
       $("deviceAdminPanel").hidden = access.role !== "admin";
+      $("adminNotificationsPanel").hidden = access.role !== "admin";
+      $("pushNotificationPanel").hidden = false;
       startCalendarSync();
-      if (access.role === "admin") startDeviceAdminWatch();
+      if (access.role === "admin") {
+        startDeviceAdminWatch();
+        startNotificationHistoryWatch();
+      } else if (notificationHistoryUnsub) {
+        notificationHistoryUnsub();
+        notificationHistoryUnsub = null;
+      }
+      refreshPushStatus();
       watchOwnAccess(user.uid);
       status.textContent = "";
     }
@@ -505,6 +592,129 @@ if (!firebaseConfigured) {
         $("helpStatus").textContent = "Solicitud retirada. Seguimos caminando juntos.";
       } catch {
         $("helpStatus").textContent = "No se ha podido retirar la solicitud. Inténtalo de nuevo.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    async function refreshPushStatus() {
+      const enableButton = $("enablePushBtn");
+      const disableButton = $("disablePushBtn");
+      const pushStatus = $("pushNotificationStatus");
+      if (!enableButton || !disableButton || !pushStatus) return;
+
+      if (!messaging || !("Notification" in window) || !("serviceWorker" in navigator)) {
+        pushStatus.textContent = "Este navegador o dispositivo no admite notificaciones push. Puedes seguir utilizando la web con normalidad.";
+        enableButton.disabled = true;
+        disableButton.hidden = true;
+        return;
+      }
+      if (!firebaseVapidKey || firebaseVapidKey.length < 20) {
+        pushStatus.textContent = "Falta terminar la configuración de notificaciones del proyecto. El administrador debe añadir la clave pública VAPID.";
+        enableButton.disabled = true;
+        disableButton.hidden = true;
+        return;
+      }
+      enableButton.disabled = Notification.permission === "denied";
+      if (Notification.permission === "denied") {
+        pushStatus.textContent = "Las notificaciones están bloqueadas en el navegador. Puedes habilitarlas desde los ajustes del sitio.";
+        disableButton.hidden = true;
+        return;
+      }
+      try {
+        const subscription = await dbSdk.getDoc(dbSdk.doc(db, "pushSubscriptions", auth.currentUser.uid));
+        const active = subscription.exists() && subscription.data().enabled === true;
+        enableButton.hidden = active;
+        disableButton.hidden = !active;
+        pushStatus.textContent = active
+          ? "Este dispositivo está preparado para recibir los avisos de Espera en Dios."
+          : "Las notificaciones están desactivadas en este dispositivo.";
+      } catch {
+        pushStatus.textContent = "No se ha podido comprobar el estado de las notificaciones.";
+      }
+    }
+
+    $("enablePushBtn").addEventListener("click", async () => {
+      const button = $("enablePushBtn");
+      button.disabled = true;
+      $("pushNotificationStatus").textContent = "Preparando las notificaciones…";
+      try {
+        if (!messaging || !firebaseVapidKey) throw new Error("La configuración de notificaciones todavía no está completa.");
+        if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+          throw new Error("Este navegador no admite notificaciones push.");
+        }
+        let permission = Notification.permission;
+        if (permission !== "granted") permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          throw new Error(permission === "denied"
+            ? "Has bloqueado las notificaciones. Puedes permitirlas desde los ajustes del navegador."
+            : "No se ha concedido permiso para enviar notificaciones.");
+        }
+        const registration = await navigator.serviceWorker.ready;
+        const token = await messagingSdk.getToken(messaging, {
+          vapidKey: firebaseVapidKey,
+          serviceWorkerRegistration: registration
+        });
+        if (!token) throw new Error("No se ha podido registrar este dispositivo para recibir avisos.");
+        await dbSdk.setDoc(dbSdk.doc(db, "pushSubscriptions", auth.currentUser.uid), {
+          memberId: ownMemberId,
+          token,
+          enabled: true,
+          updatedAt: dbSdk.serverTimestamp()
+        }, { merge: true });
+        $("pushNotificationStatus").textContent = "¡Listo! Este móvil recibirá los recordatorios y mensajes de la comunidad.";
+        $("enablePushBtn").hidden = true;
+        $("disablePushBtn").hidden = false;
+      } catch (error) {
+        $("pushNotificationStatus").textContent = error?.message || "No se han podido activar las notificaciones. Inténtalo de nuevo.";
+        button.disabled = false;
+      }
+    });
+
+    $("disablePushBtn").addEventListener("click", async () => {
+      const button = $("disablePushBtn");
+      button.disabled = true;
+      $("pushNotificationStatus").textContent = "Desactivando las notificaciones…";
+      try {
+        if (messaging) await messagingSdk.deleteToken(messaging);
+        await dbSdk.deleteDoc(dbSdk.doc(db, "pushSubscriptions", auth.currentUser.uid));
+        $("pushNotificationStatus").textContent = "Las notificaciones se han desactivado en este dispositivo.";
+        $("enablePushBtn").hidden = false;
+        $("enablePushBtn").disabled = Notification.permission === "denied";
+        button.hidden = true;
+      } catch {
+        $("pushNotificationStatus").textContent = "No se han podido desactivar las notificaciones. Inténtalo de nuevo.";
+        button.disabled = false;
+      }
+    });
+
+    $("sendCustomNotificationBtn").addEventListener("click", async () => {
+      if (currentRole !== "admin" || !auth.currentUser) return;
+      const title = $("notificationTitle").value.trim();
+      const body = $("notificationBody").value.trim();
+      const selectedTarget = $("notificationTarget").value || "all";
+      if (!title || title.length > 60 || !body || body.length > 180) {
+        $("notificationAdminStatus").textContent = "Escribe un título y un mensaje (máximo 60 y 180 caracteres).";
+        return;
+      }
+      const button = $("sendCustomNotificationBtn");
+      button.disabled = true;
+      $("notificationAdminStatus").textContent = "Guardando el mensaje…";
+      try {
+        await dbSdk.addDoc(dbSdk.collection(db, "notificationQueue"), {
+          title,
+          body,
+          targetMemberId: selectedTarget === "all" ? "" : selectedTarget,
+          status: "pending",
+          createdAt: dbSdk.serverTimestamp(),
+          createdBy: auth.currentUser.uid
+        });
+        $("notificationTitle").value = "";
+        $("notificationBody").value = "";
+        $("notificationTarget").value = "all";
+        $("notificationAdminStatus").textContent = "Mensaje preparado. Se enviará en la siguiente ejecución del servicio automático de notificaciones.";
+      } catch {
+        $("notificationAdminStatus").textContent = "No se ha podido preparar el mensaje. Comprueba que sigues teniendo permisos de administrador.";
       } finally {
         button.disabled = false;
       }
