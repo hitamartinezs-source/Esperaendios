@@ -1,5 +1,8 @@
 # Espera en Dios
 
+> **Versión publicada:** la web que usa el grupo se sirve desde la rama `gh-pages` y utiliza Supabase. La rama `main` conserva un prototipo Firebase anterior y sus cambios no se publican en la web activa. Para trabajar en la aplicación que ven los hermanos, utiliza `gh-pages`.
+
+
 > «Velad y orad para no caer en la tentación» — Mateo 26, 41
 
 Primera versión centrada en un **calendario diario compartido** para el grupo inicial de diez personas.
