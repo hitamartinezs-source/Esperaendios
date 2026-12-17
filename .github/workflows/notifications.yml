@@ -1,0 +1,40 @@
+name: Notificaciones espirituales
+
+on:
+  schedule:
+    # Entre semana: 15:20, 17:30 y 20:30 en invierno (una hora más en verano).
+    - cron: "20 14 * * 1-5"
+    - cron: "30 16 * * 1-5"
+    - cron: "30 19 * * 1-5"
+    # Sábados y domingos: dos avisos por la mañana y dos por la tarde/noche.
+    - cron: "30 8 * * 0,6"
+    - cron: "30 10 * * 0,6"
+    - cron: "30 15 * * 0,6"
+    - cron: "30 18 * * 0,6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: espera-en-dios-notifications
+  cancel-in-progress: false
+
+jobs:
+  send-notifications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+      NOTIFICATION_SCHEDULE: ${{ github.event.schedule || 'manual' }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Firebase Admin SDK
+        run: npm install --no-save firebase-admin@^13.0.0
+      - name: Enviar avisos y procesar mensajes personalizados
+        run: node scripts/send-notifications.mjs
