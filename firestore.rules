@@ -216,6 +216,64 @@ service cloud.firestore {
       allow delete: if ownsMember(memberId);
     }
 
+    // Suscripciones push: cada dispositivo solo registra y elimina su propio token.
+    // El servidor programado usa Firebase Admin SDK y no depende de permisos del cliente.
+    match /pushSubscriptions/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+
+      allow list: if false;
+
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && activeMember()
+        && request.resource.data.keys().hasOnly([
+          'memberId', 'token', 'enabled', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'memberId', 'token', 'enabled', 'updatedAt'
+        ])
+        && request.resource.data.memberId == get(accessPath(uid)).data.memberId
+        && request.resource.data.token is string
+        && request.resource.data.token.size() >= 20
+        && request.resource.data.token.size() <= 4096
+        && request.resource.data.enabled == true
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Cola de avisos redactados desde el panel del administrador.
+    // Solo el administrador puede crearlos y consultar el historial.
+    // El proceso de GitHub Actions actualiza el estado usando Admin SDK.
+    match /notificationQueue/{notificationId} {
+      allow get, list: if admin();
+
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly([
+          'title', 'body', 'targetMemberId', 'status', 'createdAt', 'createdBy'
+        ])
+        && request.resource.data.keys().hasAll([
+          'title', 'body', 'targetMemberId', 'status', 'createdAt', 'createdBy'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 1
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 1
+        && request.resource.data.body.size() <= 180
+        && request.resource.data.targetMemberId is string
+        && request.resource.data.targetMemberId.size() <= 128
+        && (
+          request.resource.data.targetMemberId == ''
+          || exists(/databases/$(database)/documents/members/$(request.resource.data.targetMemberId))
+        )
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.createdBy == request.auth.uid;
+
+      allow update, delete: if false;
+    }
+
     // Todo lo que no se declara expresamente queda denegado.
     match /{document=**} {
       allow read, write: if false;
