@@ -23,7 +23,7 @@ Los avisos automáticos llegan con el mismo contenido a todos los dispositivos q
 - **Lunes a viernes:** 15:20, 17:30 y 20:30, hora peninsular de invierno.
 - **Sábados y domingos:** 09:30, 11:30, 16:30 y 19:30, hora peninsular de invierno.
 
-La programación se ejecuta en UTC; en horario de verano peninsular los avisos se adelantan una hora. Los horarios de Cron pueden sufrir pequeños retrasos.
+La programación se ejecuta en UTC; en horario de verano peninsular los avisos aparecen una hora más tarde en el reloj local. Los horarios de Cron pueden sufrir pequeños retrasos.
 
 Cada hermano debe pulsar **Activar / comprobar notificaciones** en el apartado de acompañamiento y aceptar el permiso del navegador en cada móvil o navegador que quiera utilizar.
 
