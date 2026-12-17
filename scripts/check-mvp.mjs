@@ -33,7 +33,7 @@ assert.equal(packageJson.scripts.dev, "node scripts/serve.mjs", "Debe existir el
 assert.equal(packageJson.scripts.check, "node scripts/check-mvp.mjs", "Debe existir el comando de comprobación");
 new vm.Script(serverSource.replace(/^import .*;\s*$/gm, ""));
 const notificationWorkerWithoutImports = notificationsSource.replace(/^import .*;\s*$/gm, "");
-new vm.Script("(async function(){\\n" + notificationWorkerWithoutImports + "\\n})", { filename: "scripts/send-notifications.mjs" });
+new vm.Script("(async function(){\n" + notificationWorkerWithoutImports + "\n})", { filename: "scripts/send-notifications.mjs" });
 
 const firebase = JSON.parse(hosting);
 assert.equal(firebase.hosting.public, ".", "Firebase Hosting debe servir la raíz");
