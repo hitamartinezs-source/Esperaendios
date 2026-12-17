@@ -8,7 +8,7 @@ Aplicación web privada para el grupo de Espera en Dios. Está pensada para acom
 
 - Calendario personal y compartido para registrar los días.
 - Solicitudes de ayuda y acompañamiento entre hermanos.
-- Lectura espiritual y santo del día, con contenidos rotatorios.
+- Lectura espiritual diaria y dos santos cada día. Cada santo se presenta en un único párrafo de un máximo aproximado de quince líneas, integrando identidad, biografía, camino de santidad, virtudes, escritos, legado, aplicación a la vida, oración y fuentes. Se conservan las nueve secciones completas en la base de datos, pero no se muestran como apartados separados.
 - Biblia y citas bíblicas.
 - Intenciones comunitarias.
 - Reflexiones vinculadas al calendario.
