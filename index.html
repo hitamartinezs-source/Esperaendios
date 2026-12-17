@@ -346,6 +346,13 @@ footer{background:#1b2e49;color:#d9d0c0;border:0;letter-spacing:.7px;padding:25p
 .saint-card p{color:#e6e9ed}
 .daily-reference{font:italic 18px Georgia,serif;color:#304967;margin:12px 0 5px}
 .daily-reflection{padding-top:10px;border-top:1px solid #e6dccb;margin-top:12px!important}
+.daily-saints-list{display:grid;gap:15px;margin-top:12px}
+.daily-saint-entry{padding:0 0 14px;border-bottom:1px solid #e4d8c6}
+.daily-saint-entry:last-child{padding-bottom:0;border-bottom:0}
+.daily-saint-entry h3{font:21px/1.2 Georgia,serif;color:#304b3e;margin:0 0 7px}
+.daily-saint-entry p{font-size:13px;line-height:1.55;color:#51463d;margin:0}
+.daily-saint-entry .daily-saint-feast{display:block;margin-top:6px;color:#86613f;font-size:11px;font-weight:650}
+
 .saint-card .daily-reflection{border-color:#ffffff30}
 .daily-season{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:7px 11px;border:1px solid #d9c8a9;border-radius:99px;background:#fffaf0;color:#715b3b;font-size:11px;font-weight:700}
 .daily-date{font-size:11px;color:#89847c;letter-spacing:.7px;text-transform:capitalize}
@@ -1307,13 +1314,12 @@ html[data-theme=dark] .admin-push-composer{background:#222c26;border-color:var(-
     <p class="daily-reflection" id="dailyReadingReflection"></p>
     <p class="daily-more">Lectura temática sobre la tentación y la libertad interior; no pertenece al leccionario diario. Texto: Biblia Torres Amat (1883–1884), transcripción CC0 de Emendatio.</p>
   </article>
-  <article class="daily-card saint-card" aria-labelledby="dailySaintTitle">
+  <article class="daily-card saint-card" aria-labelledby="dailySaintHeading">
     <div class="daily-kicker">Conoce a nuestros santos</div>
-    <h2 id="dailySaintTitle">Un testimonio para descubrir</h2>
-    <p id="dailySaintLife"></p>
-    <p class="daily-reflection" id="dailySaintVirtue"></p>
-    <p class="daily-more" id="dailySaintFeast"></p>
-    <div id="dailySaintDossier" class="saint-dossier" aria-label="Ficha completa del santo"></div>
+    <h2 id="dailySaintHeading">Dos testimonios para descubrir</h2>
+    <div id="dailySaintsList" class="daily-saints-list" aria-live="polite">
+      <p class="daily-loading">Cargando los santos de hoy…</p>
+    </div>
   </article>
 </section>
 <div class="daily-season" id="dailyLiturgicalSeason" aria-live="polite">✦ Tiempo litúrgico</div>
@@ -1806,20 +1812,27 @@ window.ESPERA_APPLY_DAILY_CONTENT=data=>{
  $("dailyReadingReflection").textContent=reading.question||"";
  const edition=document.querySelector("#dailyDiscovery .daily-more");
  if(edition)edition.textContent="Texto bíblico: Félix Torres Amat, edición histórica de 1883–1884 (CC0), con numeración de la tradición Vulgata. La reflexión es original para Espera en Dios.";
- const saint=data.saint;
- if(!saint)return;
- $("dailySaintTitle").textContent=saint.name||"Conoce a nuestros santos";
- $("dailySaintLife").textContent=saint.summary||"";
- $("dailySaintVirtue").textContent=saint.virtues||"";
- $("dailySaintFeast").textContent=saint.feast_label||"";
- const dossier=$("dailySaintDossier");dossier.replaceChildren();
- (Array.isArray(saint.dossier)?saint.dossier:[]).forEach(section=>{
-  const details=document.createElement("details");
-  const heading=document.createElement("summary");heading.textContent=(section.number?section.number+". ":"")+(section.title||"");
-  const body=document.createElement("p");body.textContent=section.content||"";
-  details.append(heading,body);
-  dossier.append(details);
+ const saints=Array.isArray(data.saints)&&data.saints.length
+  ? data.saints.slice(0,2)
+  : (data.saint?[data.saint]:[]);
+ const list=$("dailySaintsList");
+ list.replaceChildren();
+ saints.forEach((saint,index)=>{
+  const entry=document.createElement("article");
+  entry.className="daily-saint-entry";
+  const heading=document.createElement("h3");
+  heading.textContent=saint.name||("Santo "+(index+1));
+  const paragraph=document.createElement("p");
+  paragraph.textContent=saint.short_text||[saint.summary,saint.virtues,saint.feast_label].filter(Boolean).join(" ");
+  entry.append(heading,paragraph);
+  list.append(entry);
  });
+ if(!saints.length){
+  const empty=document.createElement("p");
+  empty.className="daily-loading";
+  empty.textContent="Hoy no hay santos disponibles.";
+  list.append(empty);
+ }
 };
 function applySupportReading(data,containerId,kind){
  if(!data?.reading)return;
@@ -2033,89 +2046,17 @@ document.getElementById("dailyReadingReference").textContent=reading[0];
 showBibleVerses(reading[0]);
 document.getElementById("dailyReadingSummary").textContent=reading[2];
 document.getElementById("dailyReadingReflection").textContent="Para meditar: "+reading[3];
-document.getElementById("dailySaintTitle").textContent=saint[0];
-document.getElementById("dailySaintLife").textContent=saint[1];
-document.getElementById("dailySaintVirtue").textContent="Para aprender: "+saint[2];
-document.getElementById("dailySaintFeast").textContent=saint[3];
-document.getElementById("dailySaintFeast").textContent=saint[3];
-
-// Ficha hagiográfica completa del santo del 16 de diciembre según Vatican News.
-if(dateObj.getMonth()===11 && dateObj.getDate()===16){
- const saintCard=document.querySelector("#dailyDiscovery .saint-card");
- const kicker=saintCard.querySelector(".daily-kicker");
- kicker.textContent="Santo del 16 de diciembre · Según Vatican News";
- document.getElementById("dailySaintTitle").textContent="San David, rey y profeta";
- document.getElementById("dailySaintLife").textContent="Vatican News recuerda hoy a David, rey de Israel y figura central de la historia bíblica. La Biblia lo presenta como pastor, elegido por Dios, guerrero, rey y poeta. Su historia muestra tanto su fe como sus graves pecados y su arrepentimiento. La tradición cristiana reconoce en su descendencia la línea de la que nace Jesús.";
- document.getElementById("dailySaintVirtue").textContent="Para aprender: confiar en Dios, reconocer el pecado sin excusas y volver a Él con un corazón arrepentido.";
- document.getElementById("dailySaintFeast").textContent="16 de diciembre · Vatican News recuerda también a santa Adelaida, emperatriz. La elección de David como protagonista de esta ficha sigue el orden de presentación de Vatican News.";
- const dossier=document.createElement("div");
- dossier.className="saint-dossier";
- const sections=[
- ["1. Presentación e identidad","David es una de las grandes figuras del Antiguo Testamento. Fue rey de Israel y es venerado en la tradición cristiana como profeta y antepasado de Jesucristo. Su historia se narra principalmente en los libros de Samuel, y su memoria atraviesa también los libros de los Reyes, las Crónicas y los Salmos. La Biblia no ofrece una biografía moderna: reúne relatos históricos y teológicos que presentan su elección, reinado, fidelidad, pecados y relación con Dios."],
- ["2. Biografía completa","David era el hijo menor de Jesé y cuidaba los rebaños familiares en Belén. Según 1 Samuel 16, Dios lo eligió y Samuel lo ungió para ser rey, aunque todavía no ocupó inmediatamente el trono. El relato bíblico cuenta que ganó notoriedad al enfrentarse a Goliat (1 Samuel 17) y que entró al servicio del rey Saúl. La relación con Saúl se deterioró y David tuvo que huir, aunque en los relatos se niega a matar al rey cuando tuvo ocasión. Tras la muerte de Saúl, fue reconocido primero como rey de Judá y después como rey de todas las tribus de Israel. Estableció Jerusalén como capital y llevó allí el Arca de la Alianza. Su reinado quedó marcado también por conflictos familiares y políticos. El episodio con Betsabé y la muerte de Urías (2 Samuel 11) constituye uno de los momentos más graves de su vida. El profeta Natán lo confrontó y David reconoció su culpa (2 Samuel 12). La sucesión al trono estuvo marcada por tensiones entre sus hijos; finalmente Salomón fue proclamado rey. Las fechas exactas de su reinado se reconstruyen históricamente con aproximación y no deben confundirse con una cronología bíblica explícita."],
- ["3. Camino de santidad","La Escritura no presenta a David como un hombre sin pecado. Su camino ante Dios incluye la elección, la confianza, la oración, la caída y el arrepentimiento. El encuentro con el profeta Natán muestra que ni siquiera el rey está por encima de la justicia de Dios. David reconoce su responsabilidad y no puede borrar las consecuencias de sus actos, pero vuelve a ponerse ante el Señor. La tradición espiritual cristiana ha visto en esta historia una llamada a la conversión sincera."],
- ["4. Virtudes y enseñanzas","Confianza: David aprende a poner su seguridad en Dios y no únicamente en su fuerza. Valentía: afronta peligros sin atribuirse el lugar de Dios. Humildad: acepta la corrección del profeta Natán. Arrepentimiento: reconoce el mal cometido y pide misericordia. Oración: expresa ante Dios alegría, miedo, gratitud y dolor. Su vida también advierte de los peligros del poder cuando se usa para satisfacer deseos propios y perjudicar a otros."],
- ["5. Escritos y pensamiento","La tradición atribuye a David numerosos salmos y lo recuerda como poeta y músico. Sin embargo, la investigación bíblica reconoce que el Salterio es una colección formada a lo largo del tiempo y que no puede afirmarse que David escribiera personalmente todos los salmos que llevan su nombre en algunos títulos. Los salmos asociados a David expresan alabanza, súplica, confianza, arrepentimiento y esperanza. El Salmo 51, tradicionalmente vinculado a su arrepentimiento, es una oración especialmente importante para la tradición penitencial."],
- ["6. Legado en la Iglesia","David ocupa un lugar central en la historia de la salvación tal como la presenta la Biblia. Los Evangelios llaman a Jesús hijo de David y relacionan su misión con las promesas hechas a la casa de David. La liturgia y la oración cristianas han conservado los salmos como una de las principales formas de oración de la Iglesia. Su figura recuerda que Dios puede actuar en la historia humana sin ocultar la fragilidad y responsabilidad de quienes reciben una misión."],
- ["7. San David y nuestra vida","La vida de David nos invita a preguntarnos qué hacemos cuando alguien nos señala un error. ¿Nos justificamos o somos capaces de reconocerlo? También nos enseña que el poder, la popularidad o el éxito no autorizan a utilizar a los demás. Cuando caemos, el camino cristiano no consiste en fingir que nada ha ocurrido, sino en asumir el daño, pedir perdón, reparar en lo posible y volver a Dios. Su oración puede ayudarnos a pedir un corazón limpio."],
- ["8. Oraciones y devociones","Podemos rezar con el Salmo 51 (50): «Crea en mí, oh Dios, un corazón puro, renuévame por dentro con espíritu firme» (Sal 51,12, según la numeración habitual de muchas Biblias). Oración: «Señor, Dios de David, dame un corazón humilde para reconocer mis pecados, valentía para reparar el daño que haya causado y confianza para volver a Ti. Líbrame de usar a los demás y enséñame a vivir según tu voluntad. Amén». Esta oración es una composición para la ficha, no una oración histórica atribuida a David."],
- ["9. Fuentes y documentación","Fuente de selección del día: Vatican News, «El Santo del día – 16 de diciembre», que presenta a san David, rey y profeta, y a santa Adelaida, emperatriz: https://www.vaticannews.va/es/santos/12/16.html. Fuente bíblica principal: 1 Samuel 16–17; 2 Samuel 5–7, 11–12 y 1 Reyes 1–2. Para la oración penitencial: Salmo 51 (50). La presentación de David como autor de todos los salmos no se da por cierta; se distingue la atribución tradicional de lo que puede afirmarse desde los estudios bíblicos."]
- ];
- sections.forEach(([heading,body])=>{
-  const details=document.createElement("details");
-  details.open=true;
-  const summary=document.createElement("summary");summary.textContent=heading;
-  const paragraph=document.createElement("p");paragraph.textContent=body;
-  details.append(summary,paragraph);dossier.append(details);
- });
- const sources=document.createElement("p");sources.className="daily-more";
- sources.textContent="Fuente principal: ";
- const link=document.createElement("a");link.href="https://www.vaticannews.va/es/santos/12/16.html";link.target="_blank";link.rel="noopener noreferrer";link.textContent="Vatican News · Santo del día, 16 de diciembre";
- sources.append(link);dossier.append(sources);saintCard.append(dossier);
-}
-
-// Ficha hagiográfica completa del santo del 17 de diciembre.
-if(dateObj.getMonth()===11 && dateObj.getDate()===17){
- const saintCard=document.querySelector("#dailyDiscovery .saint-card");
- const kicker=saintCard.querySelector(".daily-kicker");
- kicker.textContent="Santo del 17 de diciembre · Conoce a nuestros santos";
- document.getElementById("dailySaintTitle").textContent="San Juan de Mata";
- document.getElementById("dailySaintLife").textContent="Sacerdote provenzal del siglo XII y fundador de la Orden de la Santísima Trinidad, nacida para atender y liberar a personas cautivas. Su vida unió la oración, la formación teológica y una caridad que buscaba devolver la libertad y la dignidad a quienes sufrían.";
- document.getElementById("dailySaintVirtue").textContent="Su testimonio nos invita a convertir la fe en misericordia concreta: no permanecer indiferentes ante quien vive encadenado por la pobreza, la violencia, la soledad o la injusticia.";
- document.getElementById("dailySaintFeast").textContent="17 de diciembre · En el calendario propio trinitario es solemnidad; en el calendario común de España, este día es feria privilegiada de Adviento.";
- const dossier=document.createElement("div");
- dossier.className="saint-dossier";
- const sections=[
- ["1. Presentación e identidad","San Juan de Mata (Jean de Matha) fue un sacerdote francés de Provenza y fundador de la Orden de la Santísima Trinidad y de los Cautivos, conocida como Orden Trinitaria. Vivió entre los siglos XII y XIII. La tradición sitúa su nacimiento en Faucon, en Provenza, hacia 1154; las fuentes antiguas y modernas ofrecen fechas distintas, por lo que no puede afirmarse con total seguridad el año exacto. Murió en Roma el 17 de diciembre de 1213. Su fiesta se celebra el 17 de diciembre en la tradición trinitaria."],
- ["2. Biografía completa","Recibió su primera formación en Provenza y continuó sus estudios en París, donde alcanzó una sólida preparación teológica y enseñó. Fue ordenado sacerdote. La tradición de la Orden cuenta que, durante su primera misa, una experiencia espiritual le hizo comprender que debía dedicar su vida a la redención de cautivos. Buscó compañeros y encontró apoyo en una comunidad reunida en torno a Cerfroid. Allí organizó la primera comunidad trinitaria, hacia 1194. Viajó a Roma para presentar al papa Inocencio III la Regla de la nueva Orden; fue aprobada el 17 de diciembre de 1198. Los trinitarios organizaron obras de redención y asistencia a cautivos, además de hospitales y casas de acogida. Juan desarrolló esta misión en distintos lugares de Europa y del Mediterráneo. En Roma recibió la casa de Santo Tomás in Formis, vinculada a la atención de los necesitados. Allí murió en 1213."],
- ["3. Camino de santidad","Su camino espiritual no consistió en apartarse del sufrimiento ajeno, sino en dejar que la oración y la contemplación lo condujeran al servicio. La Eucaristía, la confianza en la Trinidad y la atención a las personas cautivas aparecen como ejes de su vocación. La aprobación pontificia de la Regla dio forma estable a una comunidad dedicada a esa misión. Su culto fue confirmado por la Iglesia en el siglo XVII."],
- ["4. Virtudes y enseñanzas","Caridad activa: responder al sufrimiento con obras concretas. Compasión: reconocer la dignidad de cada persona, también de quien está preso o es rechazado. Audacia evangélica: transformar una intuición de fe en una misión organizada. Vida de oración: alimentar la acción en la relación con Dios. Fraternidad: trabajar en comunidad y no atribuirse en solitario una obra que requiere entrega compartida."],
- ["5. Escritos y pensamiento","No se conserva un conjunto amplio de escritos personales de Juan de Mata que permita reconstruir sistemáticamente su pensamiento. El texto fundamental asociado a él es la Regla de la Orden Trinitaria, presentada a Inocencio III y aprobada en 1198. Su espiritualidad se expresa sobre todo en el proyecto de la Orden: honrar a la Santísima Trinidad mediante la redención de cautivos y las obras de misericordia. Conviene distinguir este núcleo histórico de los relatos devocionales posteriores sobre su vida."],
- ["6. Legado en la Iglesia","La Orden de la Santísima Trinidad prolongó el carisma de Juan de Mata mediante la atención a cautivos, pobres, enfermos y personas vulnerables. Su legado recuerda que la libertad humana y la dignidad de cada persona son responsabilidades concretas para la comunidad cristiana. La familia trinitaria mantiene viva su memoria y su espiritualidad."],
- ["7. San Juan de Mata y nuestra vida","Hoy también existen cautiverios: adicciones, miedo, explotación, violencia, aislamiento, desesperanza o situaciones que roban la libertad. Su ejemplo nos pregunta si sabemos mirar a quien sufre y si nuestra fe se traduce en gestos reales. No siempre podremos resolver grandes problemas, pero sí acompañar, escuchar, defender la dignidad de alguien y ayudarle a encontrar caminos de libertad."],
- ["8. Oraciones y devociones","Oración inspirada en su carisma: «Dios Trinidad, fuente de amor y libertad, enséñanos a mirar con misericordia a quienes viven cautivos de cualquier sufrimiento. Danos una fe que ore y que actúe, un corazón valiente para servir y manos dispuestas a aliviar. Por intercesión de san Juan de Mata, haznos instrumentos de tu libertad y de tu paz. Amén». También puede rezarse el Padrenuestro por las personas privadas de libertad y por quienes trabajan en su acompañamiento."],
- ["9. Fuentes y documentación","La ficha se ha elaborado contrastando la Liturgia de las Horas propia de la Orden Trinitaria, la información histórica del Instituto Teológico de Vida Religiosa y el Calendario Litúrgico de la Conferencia Episcopal Española. Las fechas de nacimiento varían según las fuentes; por eso se ofrece una datación aproximada. La visión de la primera misa se presenta como tradición hagiográfica de la Orden, no como un dato verificable con los mismos criterios que la aprobación de la Regla o la fecha de su muerte."]
- ];
- sections.forEach(([heading,body])=>{
-  const details=document.createElement("details");
-  const summary=document.createElement("summary");summary.textContent=heading;
-  const paragraph=document.createElement("p");paragraph.textContent=body;
-  details.append(summary,paragraph);dossier.append(details);
- });
- const sources=document.createElement("p");sources.className="daily-more";
- sources.textContent="Documentación consultada: ";
- const links=[
- ["Orden Trinitaria · Liturgia propia (17 de diciembre)","https://www.trinitari.org/wp-content/uploads/2023/04/LITURGIA-DE-LAS-HORAS-PROPIO-DE-LA-ORDEN_ES.pdf"],
- ["Instituto Teológico de Vida Religiosa · San Juan de Mata","https://www.itvr.org/fundadores/san-juan-de-mata"],
- ["Conferencia Episcopal Española · Calendario Litúrgico 2026-2027","https://www.conferenciaepiscopal.es/wp-content/uploads/2026/11/Calendario%20Liturgico%202026-2027.pdf"]
- ];
- links.forEach((item,index)=>{
-  if(index)sources.append(document.createTextNode(" · "));
-  const a=document.createElement("a");a.href=item[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=item[0];sources.append(a);
- });
- dossier.append(sources);
- saintCard.append(dossier);
-}
+const fallbackFirst=saint;
+const fallbackSecond=saints[(pickIndex(saints.length,13,11)+1)%saints.length];
+const fallbackList=document.getElementById("dailySaintsList");
+fallbackList.replaceChildren();
+[fallbackFirst,fallbackSecond].forEach((item,index)=>{
+ const entry=document.createElement("article");entry.className="daily-saint-entry";
+ const heading=document.createElement("h3");heading.textContent=item[0];
+ const paragraph=document.createElement("p");
+ paragraph.textContent=[item[1],item[2],item[3]].filter(Boolean).join(" ");
+ entry.append(heading,paragraph);fallbackList.append(entry);
+});
 
 function easterSunday(year){
  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h= (19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
