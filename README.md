@@ -11,7 +11,7 @@ Primera versión centrada en un **calendario diario compartido** para el grupo i
 - Cada persona solo puede crear, cambiar o borrar los registros de su propio calendario.
 - Las estadísticas son individuales y de grupo, sin rankings ni competición.
 - El botón **«Necesito ayuda»** publica una solicitud breve para que el grupo pueda acompañar al miembro; se puede retirar con **«Ya estoy mejor»**.
-- Las solicitudes se muestran en directo mientras los miembros tienen la aplicación abierta. Esta versión no envía notificaciones push cuando la web está cerrada.
+- Cada dispositivo puede activar notificaciones push para recibir avisos aunque la web esté cerrada. Los avisos automáticos se envían a todos y el administrador puede redactar mensajes para todos o para un hermano concreto.
 - No se guardan explicaciones ni motivos de los registros ni de las solicitudes de apoyo.
 - El acceso se realiza con una invitación QR o número personal de 18 cifras, de un solo uso, sin correo ni contraseña.
 - La sesión anónima queda vinculada al dispositivo. Para añadir otro dispositivo se genera un código temporal de un solo uso.
@@ -66,3 +66,15 @@ Las reglas se prueban automáticamente en Firebase Emulator Suite mediante el fl
 - `scripts/test-firestore-rules.mjs`: pruebas de permisos con Emulator Suite.
 - `docs/CONFIGURACION_FIREBASE_MVP.md`: procedimiento de configuración y arranque.
 - `docs/PRUEBAS_MVP.md`: pruebas de aceptación antes del lanzamiento.
+
+
+## Notificaciones push
+
+La aplicación incluye un sistema de notificaciones push con dos modalidades:
+
+- **Avisos automáticos comunes:** tres franjas de lunes a viernes y cuatro los sábados y domingos. Los mensajes son iguales para todos los dispositivos activados e incluyen santos, perseverancia, oración y ánimo.
+- **Mensajes del administrador:** el administrador puede redactar un título y un texto y elegir si lo reciben todos los hermanos o una persona concreta. Se procesan en la siguiente ejecución del workflow.
+
+Para activarlas hay que completar los pasos de [CONFIGURACION_NOTIFICACIONES.md](docs/CONFIGURACION_NOTIFICACIONES.md). En particular, falta añadir la clave pública VAPID a `firebase-config.js` y guardar el JSON de Firebase Admin SDK como secreto de GitHub `FIREBASE_SERVICE_ACCOUNT_JSON`. Después, cada hermano debe conceder permiso desde el botón de activación en cada móvil.
+
+El envío usa Firebase Cloud Messaging (sin coste) y un workflow de GitHub Actions en este repositorio público (runner estándar gratuito). No se emplean Cloud Functions ni se activa el plan Blaze. Los horarios de GitHub Actions se definen en UTC, por lo que el cambio de hora de España puede desplazar las franjas una hora. La programación no es un servicio de alarmas garantizado al minuto.
