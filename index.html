@@ -1249,10 +1249,102 @@ html[data-theme=dark] .rotating-bible-quote strong{color:#d5c293}
 .notification-history-item p{margin:3px 0;font-size:12px;color:var(--muted)}
 html[data-theme=dark] .admin-push-composer{background:#222c26;border-color:var(--line)}
 
+
+/* IDENTIDAD MONÁSTICA · piedra clara, pergamino y manuscrito */
+:root{
+ --bg:#e9e3d8;--paper:#f8f2e6;--ink:#39352e;--muted:#777064;
+ --green:#4c5944;--green2:#68745a;--gold:#a88950;--line:#d8cbb5;
+ --shadow:0 12px 30px rgba(67,56,39,.09)
+}
+html,body{background:#e9e3d8!important;color:var(--ink)!important}
+body{background:radial-gradient(ellipse at 50% 0%,#f7f3eb 0,#e9e3d8 72%)!important;font-family:Georgia,"Times New Roman",serif!important}
+header.manuscript-header{
+ position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;
+ padding:19px 20px 17px!important;text-align:center;
+ color:#40392f!important;background:linear-gradient(180deg,#f8f2e6,#eee5d5)!important;
+ border-bottom:1px solid #b99d6d;box-shadow:0 4px 16px rgba(67,56,39,.08)!important
+}
+header.manuscript-header:before,header.manuscript-header:after{
+ content:"✦";position:absolute;top:50%;transform:translateY(-50%);
+ color:#a88950;font-size:19px;opacity:.8
+}
+header.manuscript-header:before{left:max(20px,calc((100% - 1040px)/2))}
+header.manuscript-header:after{right:max(20px,calc((100% - 1040px)/2))}
+.manuscript-header .brand{display:flex;flex-direction:column;align-items:center;gap:3px;
+ color:#40392f;font:small-caps 27px/1.1 Georgia,"Times New Roman",serif;letter-spacing:3px}
+.manuscript-header .brand-cross{font:34px/1 Georgia,serif;color:#987746;margin-bottom:3px}
+.manuscript-header .brand small{display:block;color:#86734f;font:10px/1.5 Georgia,serif;letter-spacing:1.7px}
+.manuscript-header nav{justify-content:center;flex-wrap:wrap}
+.manuscript-header nav a{color:#5d644d!important;font-family:Georgia,serif}
+.manuscript-header .header-note{color:#827965!important;font:italic 12px Georgia,serif}
+main{max-width:1120px!important;margin:26px auto!important}
+.hero{
+ min-height:420px!important;border-radius:4px 22px 4px 22px!important;
+ border:1px solid #c9b58e!important;
+ background:linear-gradient(110deg,#f5eddd,#e7dcc7)!important;
+ box-shadow:0 14px 34px rgba(67,56,39,.12)!important
+}
+.hero:before{background:linear-gradient(90deg,#f4eddf 0%,#f4eddfed 36%,#f4eddf70 64%,#f4eddf10 100%)!important}
+.hero-copy{max-width:49%!important;text-shadow:none!important}
+.hero h1{font-family:Georgia,"Times New Roman",serif!important;color:#40392f!important;letter-spacing:0!important}
+.hero p{color:#625b4f!important;font-family:Georgia,serif!important}
+.hero .verse{color:#66543a!important}
+.hero .ref,.eyebrow{color:#947544!important}
+.hero-art{filter:sepia(.38) saturate(.72) brightness(1.05)!important;opacity:.82!important}
+.hero-caption{color:#f5ebd7!important;text-shadow:0 1px 5px #433725!important}
+.card,.access-card,.member-summary,.admin-push-composer{
+ background:linear-gradient(145deg,#fbf6eb,#f4ecdc)!important;
+ border:1px solid #d8c9ae!important;border-radius:4px 17px 4px 17px!important;
+ box-shadow:0 8px 22px rgba(67,56,39,.07)!important
+}
+h2,h3,.monthbar strong,.selected-day>div:first-child strong{
+ color:#494333!important;font-family:Georgia,"Times New Roman",serif!important
+}
+.muted,.header-note{color:#777064!important}
+.pill{background:#ece8dc!important;color:#5d634b!important;border-color:#d8cbb5!important}
+.iconbtn{background:#f5efdf!important;color:#596047!important;border-color:#d8cbb5!important}
+.day{background:#fbf7ed!important;border-color:#e1d5c1!important;color:#4b473d!important;border-radius:4px 10px 4px 10px!important}
+.day:hover:not(:disabled){background:#eee5d3!important;border-color:#b99d6d!important}
+.day.today{outline-color:#a88950!important}
+.btn{background:#586349!important;color:#fffaf0!important;border-radius:4px 12px 4px 12px!important;box-shadow:0 3px 9px #544c3718!important}
+.btn.gold{background:#a88950!important;color:#fffaf0!important}
+.btn.soft{background:#e9e8dc!important;color:#515b45!important}
+.btn.success{background:#627456!important}.btn.danger{background:#98574d!important}
+.notice,.selected-day,.stat-box,.prayer,.fall-support,.fall-reading,.help-reading-card,.rotating-bible-quote{
+ background:#f3ead8!important;border-color:#d8c7a8!important;color:#5e5545!important
+}
+.stat-box strong,.stat{color:#586349!important}
+.daily-verse,.daily-reading,.daily-saint-entry{font-family:Georgia,"Times New Roman",serif!important}
+.daily-card,.saint-card{background:linear-gradient(145deg,#fbf6e9,#f2e8d5)!important;border-color:#d6c5a5!important}
+.daily-card:before,.saint-card:before{color:#a88950!important}
+footer{color:#817866!important;border-color:#d8cbb5!important}
+@media(max-width:720px){
+ header.manuscript-header{padding:14px 12px!important}
+ .manuscript-header .brand{font-size:22px;letter-spacing:2px}
+ .manuscript-header .brand-cross{font-size:29px}
+ .manuscript-header .brand small{font-size:8px;letter-spacing:1px}
+ header.manuscript-header:before{left:10px;font-size:13px}
+ header.manuscript-header:after{right:10px;font-size:13px}
+ .manuscript-header .header-note{display:none!important}
+ .hero{min-height:530px!important}
+ .hero:before{background:linear-gradient(180deg,#f4eddf 0%,#f4eddfed 39%,#f4eddf50 76%,#f4eddf10 100%)!important}
+ .hero-copy{max-width:100%!important}
+ .hero-art{filter:sepia(.42) saturate(.7) brightness(1.1)!important}
+}
+html[data-theme=dark] body{background:#201f1b!important;color:#e8e0d1!important}
+html[data-theme=dark] header.manuscript-header{background:#29271f!important;color:#eee5d3!important;border-color:#756344}
+html[data-theme=dark] .manuscript-header .brand,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#eee5d3!important}
+html[data-theme=dark] .manuscript-header .brand small,html[data-theme=dark] .manuscript-header nav a{color:#c6ae7e!important}
+html[data-theme=dark] .card,html[data-theme=dark] .access-card,html[data-theme=dark] .member-summary,html[data-theme=dark] .admin-push-composer{background:#2b2922!important;border-color:#554b39!important}
+html[data-theme=dark] .hero{background:#302c23!important;border-color:#756344!important}
+html[data-theme=dark] .hero:before{background:linear-gradient(90deg,#302c23 0%,#302c23ed 36%,#302c2370 64%,#302c2310 100%)!important}
+html[data-theme=dark] .hero h1,html[data-theme=dark] .hero p,html[data-theme=dark] .hero .verse{color:#eee5d3!important}
+html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!important;color:#eee5d3!important;border-color:#554b39!important}
+
 </style>
 </head>
 <body>
-<header><div class="brand">ESPERA EN DIOS<small>VELAD Y ORAD · MT 26,41</small></div><nav style="display:flex;align-items:center;gap:14px"><a href="#dailyDiscovery" style="color:#f4ead5;text-decoration:none;font-size:13px;font-weight:700">Conoce a nuestros santos ↓</a><div class="header-note">Un camino de esperanza, paso a paso</div></nav></header>
+<header class="manuscript-header"><div class="brand"><span class="brand-cross" aria-hidden="true">✝</span><span>ESPERA EN DIOS</span><small>VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN</small></div><nav style="display:flex;align-items:center;gap:14px"><a href="#dailyDiscovery" style="text-decoration:none;font-size:13px;font-weight:700">Conoce a nuestros santos ↓</a><div class="header-note">Un camino de esperanza, paso a paso</div></nav></header>
 <section id="accessGate" class="access-gate" hidden aria-labelledby="accessTitle">
 <div class="access-card">
 <div class="eyebrow">Comunidad privada</div>
