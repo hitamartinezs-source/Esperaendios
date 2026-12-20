@@ -1378,7 +1378,7 @@ body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-ser
 #view-inicio #helpPanel{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin:16px 0 0!important;padding:13px 17px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:15px!important;box-shadow:none!important}
 #view-inicio #helpPanel .help-heading{display:flex!important;align-items:center!important;gap:12px!important}#view-inicio #helpPanel .help-heading>div:first-child{display:flex!important;align-items:center!important;gap:10px!important}
 #view-inicio #helpPanel .help-heading .eyebrow{display:none!important}#view-inicio #helpTitle{font:19px Georgia,serif!important;color:var(--navy)!important;margin:0!important}#view-inicio #helpPanel .help-heading p{display:none!important}
-#view-inicio #helpPanel #helpStatus,#view-inicio #helpPanel .help-list,#view-inicio #helpPanel .push-settings{display:none!important}#view-inicio #helpPanel .help-primary{background:#8d4b46!important;padding:10px 16px!important}
+#view-inicio #helpPanel .help-list,#view-inicio #helpPanel .push-settings{display:none!important} #view-inicio #helpPanel #helpStatus{display:block!important;margin:4px 0 0!important;font-size:11px!important;color:#7b8188!important}#view-inicio #helpPanel .help-primary{background:#8d4b46!important;padding:10px 16px!important}
 #view-camino>.layout{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)!important;gap:16px!important;margin:0!important;align-items:start!important}
 #view-camino #calendarSection,#view-camino #statsSection{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important;padding:clamp(16px,2vw,25px)!important}
 #view-camino #calendarSection h2,#view-camino #statsSection h2{font:27px Georgia,serif!important;color:var(--navy)!important}#view-camino #groupOverview{margin-top:16px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:22px!important}
@@ -1389,7 +1389,7 @@ body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-ser
 #view-oracion #prayerSection .intention-form{background:#edf0f1!important;border-radius:14px!important;padding:17px!important}
 #view-comunidad #muralSection{display:grid!important;grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:14px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
 #view-comunidad #muralSection .mural-intro{grid-column:1/-1!important;background:var(--navy)!important;color:#fff!important;border-radius:5px 20px 5px 20px!important;padding:24px!important}#view-comunidad #muralSection .mural-intro h2,#view-comunidad #muralSection .mural-intro p{color:#fff!important}
-#view-comunidad #muralSection .mural-form{grid-column:1!important;align-self:start!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important}
+#view-comunidad #muralSection .community-support{grid-column:1!important;grid-row:2!important;background:#e8edf0!important;border:1px solid #d9e0e5!important;border-radius:16px!important;padding:17px!important} #view-comunidad .community-support h2{font:22px Georgia,serif;color:var(--navy);margin:5px 0} #view-comunidad .community-support p{font-size:12px;margin:4px 0 10px} #view-comunidad .community-support .help-list{display:grid!important;gap:8px!important;margin:0!important} #view-comunidad .community-support .help-request{background:#fff!important;border-color:#dbe1e5!important} #view-comunidad #muralSection .mural-form{grid-column:1!important;grid-row:3!important;align-self:start!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important}
 #view-comunidad #muralSection .mural-list{grid-column:2!important;grid-row:2/4!important;display:grid!important;gap:12px!important;align-content:start!important}#view-comunidad #muralSection .mural-admin-queue{grid-column:1!important}
 #view-perfil .push-settings{display:block!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important;margin:0 0 15px!important}
 #view-perfil #storageNotice,#view-perfil #adminInvitePanel{margin:0 0 14px!important}#view-perfil #adminPushPanel{margin:0!important}
@@ -1482,7 +1482,7 @@ html[data-theme=dark] .app-nav-item{color:#c6ced8!important}html[data-theme=dark
   </div>
   <p class="muted" id="helpStatus" role="status" aria-live="polite">Cuando necesites apoyo, avisa al grupo.</p>
   <div id="helpDynamicReading" class="help-dynamic-reading" aria-live="polite"></div>
-  <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
+  
   
 </section>
 
@@ -1616,7 +1616,9 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 </section>
 <section class="app-panel" id="view-comunidad" role="tabpanel" aria-labelledby="tab-comunidad" hidden><div class="section-heading"><span class="section-kicker">CAMINAMOS JUNTOS</span><h1>Comunidad</h1><p>Lo que compartimos, nos sostiene.</p></div><section class="mural-section" id="muralSection" aria-labelledby="muralTitle" tabindex="-1">
   <div class="mural-intro">
-    <div class="eyebrow">Nuestra comunidad</div><h2 id="muralTitle">Un lugar para encontrarnos</h2><p>Palabras que animan, momentos que compartir y oraciones que nos unen. Este espacio es de todos; las publicaciones aparecerán después de su aprobación.</p>
+    <div class="eyebrow">Nuestra comunidad</div>
+<section class="community-support"><div><span class="section-kicker">ACOMPAÑAMIENTO</span><h2>Hermanos que necesitan apoyo</h2><p class="muted">Cuando alguien pide ayuda, aparece aquí para que podamos acompañarlo y rezar por él.</p></div><div class="help-list" id="helpRequestsList" aria-live="polite"></div></section>
+<h2 id="muralTitle">Un lugar para encontrarnos</h2><p>Palabras que animan, momentos que compartir y oraciones que nos unen. Este espacio es de todos; las publicaciones aparecerán después de su aprobación.</p>
   </div>
   <form class="mural-form" id="muralForm">
     <label for="muralContent"><strong>¿Qué quieres compartir?</strong></label>
@@ -2225,7 +2227,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
    panels.forEach(panel=>{const active=panel===target;panel.hidden=!active;panel.classList.toggle("active",active);});
    tabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));item.tabIndex=active?0:-1;});
    if(focus)tab.focus();
-   window.scrollTo({top:0,behavior:"instant"});
+   window.scrollTo({top:0,behavior:"auto"});
  }
  tabs.forEach((tab,index)=>{
    tab.addEventListener("click",()=>activate(tab.dataset.view));
