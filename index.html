@@ -1468,6 +1468,25 @@ details.notification-history-disclosure[open] > #notificationHistoryList{
   display:grid!important;
 }
 
+
+/* Compañero: identidad visual y panel propio */
+#view-mascota .mascot-heading{margin-bottom:16px}
+#view-mascota .mascot-showcase{overflow:hidden;padding:clamp(16px,3vw,30px);background:linear-gradient(135deg,#f5f8fb 0%,#fffdf8 58%,#f5ead5 100%);border-color:#d9e3eb}
+#view-mascota .mascot-copy{max-width:760px;margin:0 auto 12px;text-align:center}
+#view-mascota .mascot-kicker{font-size:10px;font-weight:900;letter-spacing:3px;color:#98733a}
+#view-mascota .mascot-copy h2{color:#315b7b;font-size:clamp(25px,4vw,36px);margin:7px 0}
+#view-mascota .mascot-copy p{max-width:650px;margin:0 auto;color:#52687a}
+#view-mascota .mascot-traits{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+#view-mascota .mascot-traits span{border:1px solid #d8e2eb;background:#fff;border-radius:999px;padding:7px 12px;color:#45637d;font-size:12px;font-weight:750}
+#view-mascota .mascot-art{display:block;width:min(100%,920px);height:auto;margin:0 auto;border-radius:18px}
+#view-mascota .mascot-note{max-width:900px;margin:17px auto 0;padding:16px 18px;border:1px solid #e4d7bf;border-radius:14px;background:#fffaf0;color:#46566a;font-size:14px}
+#view-mascota .mascot-note p{margin:6px 0 0}
+html[data-theme=dark] #view-mascota .mascot-showcase{background:linear-gradient(135deg,#202d40,#26364a 60%,#3b352b);border-color:#42556a}
+html[data-theme=dark] #view-mascota .mascot-copy h2,html[data-theme=dark] #view-mascota .mascot-copy p{color:#e4edf5}
+html[data-theme=dark] #view-mascota .mascot-traits span{background:#26384d;border-color:#53677d;color:#e5edf5}
+html[data-theme=dark] #view-mascota .mascot-note{background:#2c3542;border-color:#5a5a4d;color:#e8e4da}
+@media(max-width:720px){#view-mascota .mascot-art{border-radius:12px}#view-mascota .mascot-note{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -1487,7 +1506,7 @@ details.notification-history-disclosure[open] > #notificationHistoryList{
 <p class="muted">El administrador revisará tu solicitud. Hasta que te apruebe, no podrás ver el contenido del grupo.</p>
 </div></section>
 
-<main id="appMain"><div class="app-workspace" id="appWorkspace"><nav class="app-nav" role="tablist" aria-label="Secciones principales"><button class="app-nav-item active" type="button" role="tab" id="tab-inicio" data-view="inicio" aria-controls="view-inicio" aria-selected="true"><span class="app-nav-icon" aria-hidden="true">⌂</span><span>Inicio</span></button><button class="app-nav-item" type="button" role="tab" id="tab-camino" data-view="camino" aria-controls="view-camino" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">◷</span><span>Camino</span></button><button class="app-nav-item" type="button" role="tab" id="tab-oracion" data-view="oracion" aria-controls="view-oracion" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">✧</span><span>Oración</span></button><button class="app-nav-item" type="button" role="tab" id="tab-comunidad" data-view="comunidad" aria-controls="view-comunidad" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">♧</span><span>Comunidad</span></button><button class="app-nav-item" type="button" role="tab" id="tab-perfil" data-view="perfil" aria-controls="view-perfil" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">○</span><span>Perfil</span></button></nav><div class="app-panels">
+<main id="appMain"><div class="app-workspace" id="appWorkspace"><nav class="app-nav" role="tablist" aria-label="Secciones principales"><button class="app-nav-item active" type="button" role="tab" id="tab-inicio" data-view="inicio" aria-controls="view-inicio" aria-selected="true"><span class="app-nav-icon" aria-hidden="true">⌂</span><span>Inicio</span></button><button class="app-nav-item" type="button" role="tab" id="tab-camino" data-view="camino" aria-controls="view-camino" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">◷</span><span>Camino</span></button><button class="app-nav-item" type="button" role="tab" id="tab-oracion" data-view="oracion" aria-controls="view-oracion" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">✧</span><span>Oración</span></button><button class="app-nav-item" type="button" role="tab" id="tab-comunidad" data-view="comunidad" aria-controls="view-comunidad" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">♧</span><span>Comunidad</span></button><button class="app-nav-item" type="button" role="tab" id="tab-mascota" data-view="mascota" aria-controls="view-mascota" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">✦</span><span>Compañero</span></button><button class="app-nav-item" type="button" role="tab" id="tab-perfil" data-view="perfil" aria-controls="view-perfil" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">○</span><span>Perfil</span></button></nav><div class="app-panels">
 <section class="app-panel active" id="view-inicio" role="tabpanel" aria-labelledby="tab-inicio"><section class="daily-discovery" id="dailyDiscovery" aria-label="Descubrimiento espiritual de hoy">
   <article class="daily-card" aria-labelledby="dailyReadingTitle">
     <div class="daily-kicker">La Palabra · descubre algo nuevo</div>
@@ -1689,6 +1708,17 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   <div class="mural-list" id="muralPosts" aria-live="polite"><p class="muted">Cargando el mural…</p></div>
 </section>
 
+</section>
+<section class="app-panel" id="view-mascota" role="tabpanel" aria-labelledby="tab-mascota" hidden>
+ <div class="section-heading mascot-heading"><span class="section-kicker">UN COMPAÑERO EN EL CAMINO</span><h1>Nuestro compañero</h1><p>Un pequeño amigo que nos recuerda que nunca caminamos solos.</p></div>
+ <section class="mascot-showcase card" aria-labelledby="mascotTitle">
+  <div class="mascot-copy"><span class="mascot-kicker">ESPERA EN DIOS</span><h2 id="mascotTitle">Crecer en la esperanza</h2>
+   <p>Comienza siendo pequeño, alegre y cercano. Con el paso del tiempo irá adquiriendo una presencia más majestuosa, sin perder nunca su ternura.</p>
+   <div class="mascot-traits"><span>✦ Azul celeste</span><span>✦ Blanco</span><span>✦ Luz dorada</span><span>✝ Cruz luminosa</span></div>
+  </div>
+  <img class="mascot-art" src="./assets/mascota-espera.svg" alt="Ilustración de nuestro compañero fantástico en cuatro etapas de evolución, con alas azules y una cruz dorada luminosa en el pecho" loading="lazy">
+  <div class="mascot-note"><strong>Su crecimiento tendrá un significado especial.</strong><p>La evolución física dependerá exclusivamente de las rachas consecutivas sin caer registradas en el calendario. Las recompensas de participación en la aplicación serán independientes y no sustituirán esas rachas.</p><p class="muted">Las etapas y sus días de desbloqueo se concretarán más adelante. Esta ilustración presenta el concepto visual; todavía no modifica las rachas ni concede recompensas automáticamente.</p></div>
+ </section>
 </section>
 <section class="app-panel" id="view-perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden><div class="section-heading"><span class="section-kicker">TU ESPACIO</span><h1>Perfil y ajustes</h1><p>Notificaciones, preferencias y administración de la comunidad.</p></div><div class="push-settings">
     <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
