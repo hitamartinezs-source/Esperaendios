@@ -1459,6 +1459,15 @@ html[data-theme=dark] .app-nav-item{color:#c6ced8!important}html[data-theme=dark
 .notification-history-disclosure .notification-history{margin-top:12px}
 html[data-theme=dark] .notification-history-disclosure>summary{color:#f0e8d8}
 
+
+/* El grid de la lista no debe anular el cierre nativo del desplegable. */
+details.notification-history-disclosure:not([open]) > #notificationHistoryList{
+  display:none!important;
+}
+details.notification-history-disclosure[open] > #notificationHistoryList{
+  display:grid!important;
+}
+
 </style>
 </head>
 <body>
