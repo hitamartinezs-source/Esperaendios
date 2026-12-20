@@ -1341,10 +1341,85 @@ html[data-theme=dark] .hero:before{background:linear-gradient(90deg,#302c23 0%,#
 html[data-theme=dark] .hero h1,html[data-theme=dark] .hero p,html[data-theme=dark] .hero .verse{color:#eee5d3!important}
 html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!important;color:#eee5d3!important;border-color:#554b39!important}
 
+
+/* NUEVA EXPERIENCIA EDITORIAL · ESPERA EN DIOS */
+:root{color-scheme:light;--navy:#17263f;--navy2:#263d5b;--ivory:#f4f0e7;--paper:#fffdf8;--gold:#b8955b;--gold-soft:#e7d8b8;--ink:#29364a;--muted:#777d83;--line:#e6dfd2;--green:#466456;--red:#9f554d;--shadow:0 12px 34px rgba(23,38,63,.07)}
+html,body{min-height:100%;background:var(--ivory)!important;color:var(--ink)!important}
+body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background-image:none!important;padding-bottom:0}
+.site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px clamp(18px,4vw,54px);background:var(--navy)!important;color:#fff;border-bottom:1px solid rgba(184,149,91,.55);box-shadow:0 8px 25px rgba(13,25,43,.12)}
+.site-brand{display:grid;grid-template-columns:30px auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;color:#fff;text-decoration:none}
+.brand-mark{grid-row:1/3;color:#d4b77f;font:28px/1 Georgia,serif;text-align:center}.brand-name{font:small-caps 21px/1.1 Georgia,"Times New Roman",serif;letter-spacing:2.4px}.brand-motto{font:9px/1.5 system-ui,sans-serif;letter-spacing:1.55px;color:#d7c7a6}
+.header-right{display:flex;align-items:center;gap:18px}.header-note{color:#d5dbe3;font:italic 13px Georgia,serif}.header-profile{border:1px solid #68778b;background:transparent;color:#f5f0e7;border-radius:999px;padding:8px 13px;font-size:12px}
+#appMain{max-width:1500px!important;margin:0 auto!important;padding:24px clamp(14px,2.6vw,38px) 48px!important}
+.app-workspace{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;gap:25px!important;align-items:start!important;min-height:calc(100dvh - 120px)!important}
+.app-nav{position:sticky!important;top:92px!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:12px!important;background:#fffdf8!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important}
+.app-nav-item{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;border:0!important;border-radius:12px!important;padding:12px 13px!important;background:transparent!important;color:#596579!important;text-align:left!important;font:600 13px/1.2 system-ui,sans-serif!important;cursor:pointer!important;transition:background .18s,color .18s!important}
+.app-nav-item:hover{background:#f1eee7!important}.app-nav-item.active{background:var(--navy)!important;color:#fff!important;box-shadow:0 5px 13px rgba(23,38,63,.15)!important}
+.app-nav-icon{display:grid!important;place-items:center!important;width:26px!important;height:26px!important;color:var(--gold)!important;font:23px/1 Georgia,serif!important}.app-nav-item.active .app-nav-icon{color:#e4c990!important}
+.app-panels{min-width:0!important}.app-panel{display:none!important;min-width:0!important;padding:0!important;animation:panel-in .22s ease both}.app-panel.active{display:block!important}.app-panel[hidden]{display:none!important}
+@keyframes panel-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-heading{display:flex;align-items:baseline;gap:13px;margin:0 0 17px;padding:0 2px 12px;border-bottom:1px solid var(--line)}.section-heading h1{margin:0;color:var(--navy);font:clamp(28px,3vw,39px)/1.1 Georgia,serif;letter-spacing:-.7px}.section-heading p{margin:0;color:var(--muted);font-size:12px}.section-kicker{color:#987b4d;font-size:9px;font-weight:800;letter-spacing:1.7px}
+#view-inicio>.daily-discovery{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(270px,.75fr)!important;grid-template-areas:"reading art" "reading saint"!important;grid-template-rows:auto auto!important;gap:16px!important;margin:0!important;align-items:stretch!important}
+#view-inicio>.daily-discovery>.daily-card:first-child{grid-area:reading!important;align-self:stretch!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:5px 20px 5px 20px!important;padding:clamp(20px,2.3vw,32px)!important;box-shadow:var(--shadow)!important}
+#view-inicio>.daily-discovery>.editorial-art{grid-area:art!important;position:relative!important;display:flex!important;flex-direction:column!important;min-height:250px!important;margin:0!important;overflow:hidden!important;border-radius:5px 20px 5px 20px!important;background:var(--navy)!important;box-shadow:var(--shadow)!important}
+.editorial-art img{display:block!important;width:100%!important;height:100%!important;min-height:250px!important;max-height:330px!important;object-fit:cover!important;object-position:center 34%!important}
+.editorial-art:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,transparent,rgba(13,25,43,.9));pointer-events:none}
+.editorial-art figcaption{position:absolute;z-index:1;left:18px;right:18px;bottom:15px;display:grid;gap:4px;color:#fff}.editorial-art figcaption span{color:#e5c98e;font:9px system-ui,sans-serif;letter-spacing:1.5px}.editorial-art figcaption strong{font:22px/1.1 Georgia,serif}.editorial-art figcaption a{color:#e6e0d4;font-size:10px;text-decoration:none}
+#view-inicio>.daily-discovery>.saint-card{grid-area:saint!important;background:#e8edf0!important;border:1px solid #d9e0e5!important;border-radius:5px 20px 5px 20px!important;padding:20px!important;box-shadow:none!important}
+#view-inicio .daily-kicker{color:#987b4d!important;font:800 9px system-ui,sans-serif!important;letter-spacing:1.65px!important;text-transform:uppercase!important}
+#view-inicio #dailyReadingTitle{font:clamp(27px,3vw,39px)/1.1 Georgia,serif!important;letter-spacing:-.7px!important;color:var(--navy)!important;margin:9px 0 7px!important}
+#view-inicio #dailyDate{font-size:11px!important;color:#8b8b85!important}#view-inicio #dailyReadingReference{color:#987b4d!important;font-size:12px!important;font-weight:700!important}
+#view-inicio .daily-scripture{background:#edf0f1!important;border:0!important;border-left:3px solid var(--gold)!important;border-radius:0 12px 12px 0!important;padding:17px 19px!important;margin:14px 0!important}
+#view-inicio .daily-scripture h3{font:800 10px system-ui,sans-serif!important;letter-spacing:1.4px!important;color:#66798b!important;text-transform:uppercase!important}#view-inicio .daily-verse{font:italic 19px/1.65 Georgia,serif!important;color:#273d5a!important}
+#view-inicio .reading-expand{border-top:1px solid var(--line)!important;padding-top:13px!important;margin-top:12px!important}#view-inicio .reading-expand summary,#view-inicio .saint-expand summary{color:#5d7185!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important}
+#view-inicio .reading-expand summary:after,#view-inicio .saint-expand summary:after{content:"＋";float:right;color:var(--gold)}#view-inicio .reading-expand[open] summary:after,#view-inicio .saint-expand[open] summary:after{content:"−"}
+#view-inicio .saint-card h2{color:var(--navy)!important;font:25px/1.15 Georgia,serif!important}#view-inicio .saint-card p{color:#465568!important;font-size:13px!important;line-height:1.7!important}
+#view-inicio .daily-season{display:inline-flex!important;margin:13px 0 0!important;padding:6px 11px!important;border:1px solid #d8dfe2!important;border-radius:999px!important;background:#fff!important;color:#657586!important;font-size:10px!important}
+#view-inicio #helpPanel{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;margin:16px 0 0!important;padding:13px 17px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:15px!important;box-shadow:none!important}
+#view-inicio #helpPanel .help-heading{display:flex!important;align-items:center!important;gap:12px!important}#view-inicio #helpPanel .help-heading>div:first-child{display:flex!important;align-items:center!important;gap:10px!important}
+#view-inicio #helpPanel .help-heading .eyebrow{display:none!important}#view-inicio #helpTitle{font:19px Georgia,serif!important;color:var(--navy)!important;margin:0!important}#view-inicio #helpPanel .help-heading p{display:none!important}
+#view-inicio #helpPanel #helpStatus,#view-inicio #helpPanel .help-list,#view-inicio #helpPanel .push-settings{display:none!important}#view-inicio #helpPanel .help-primary{background:#8d4b46!important;padding:10px 16px!important}
+#view-camino>.layout{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr)!important;gap:16px!important;margin:0!important;align-items:start!important}
+#view-camino #calendarSection,#view-camino #statsSection{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important;padding:clamp(16px,2vw,25px)!important}
+#view-camino #calendarSection h2,#view-camino #statsSection h2{font:27px Georgia,serif!important;color:var(--navy)!important}#view-camino #groupOverview{margin-top:16px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:22px!important}
+#view-oracion #prayerSection{display:block!important;margin:0!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:clamp(18px,2.5vw,30px)!important;box-shadow:var(--shadow)!important}
+#view-oracion #prayerSection .prayer-intro{display:block!important;margin:0 0 18px!important}#view-oracion #prayerSection .prayer-intro h2{font:32px Georgia,serif!important;color:var(--navy)!important}
+#view-oracion #prayerSection .prayer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}#view-oracion #prayerSection .prayer-tile{background:#edf0f1!important;border:1px solid #dce2e5!important;border-radius:13px!important;padding:15px!important}
+#view-oracion #prayerSection .prayer-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}#view-oracion #prayerSection .prayer-library details{background:#f7f5ef!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:11px 13px!important;margin:6px 0!important}
+#view-oracion #prayerSection .intention-form{background:#edf0f1!important;border-radius:14px!important;padding:17px!important}
+#view-comunidad #muralSection{display:grid!important;grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:14px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+#view-comunidad #muralSection .mural-intro{grid-column:1/-1!important;background:var(--navy)!important;color:#fff!important;border-radius:5px 20px 5px 20px!important;padding:24px!important}#view-comunidad #muralSection .mural-intro h2,#view-comunidad #muralSection .mural-intro p{color:#fff!important}
+#view-comunidad #muralSection .mural-form{grid-column:1!important;align-self:start!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important}
+#view-comunidad #muralSection .mural-list{grid-column:2!important;grid-row:2/4!important;display:grid!important;gap:12px!important;align-content:start!important}#view-comunidad #muralSection .mural-admin-queue{grid-column:1!important}
+#view-perfil .push-settings{display:block!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important;margin:0 0 15px!important}
+#view-perfil #storageNotice,#view-perfil #adminInvitePanel{margin:0 0 14px!important}#view-perfil #adminPushPanel{margin:0!important}
+#view-perfil .admin-push-panel,#view-perfil .admin-push-composer{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important}#view-perfil .device-admin-row{border-color:var(--line)!important}#view-perfil h2,#view-perfil h3{color:var(--navy)!important}
+footer{max-width:1500px;margin:0 auto;padding:24px 20px 30px!important;text-align:center;color:#8a8b86!important;border-top:1px solid var(--line)!important;font-size:11px!important}
+html[data-theme=dark] body{background:#111b2b!important;color:#e8e4da!important}html[data-theme=dark] .app-nav,html[data-theme=dark] .app-panel .card,html[data-theme=dark] #view-inicio .daily-card,html[data-theme=dark] #view-perfil .push-settings{background:#202d40!important;border-color:#3a4b60!important}
+html[data-theme=dark] .app-nav-item{color:#c6ced8!important}html[data-theme=dark] .app-nav-item.active{background:#526a86!important}html[data-theme=dark] .section-heading h1,html[data-theme=dark] #view-inicio #dailyReadingTitle,html[data-theme=dark] #view-camino h2,html[data-theme=dark] #view-oracion h2{color:#f0e8d8!important}
+@media(max-width:900px){
+ #appMain{padding:18px 14px 105px!important}.app-workspace{display:block!important;min-height:0!important}
+ .app-nav{position:fixed!important;z-index:60!important;left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:7px!important;border-radius:18px!important;background:rgba(255,253,248,.96)!important;backdrop-filter:blur(16px)!important;box-shadow:0 9px 32px rgba(23,38,63,.18)!important}
+ .app-nav-item{min-width:0!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;padding:6px 2px!important;font-size:10px!important;text-align:center!important}.app-nav-icon{font-size:20px!important;width:auto!important;height:21px!important}
+ .app-panels{width:100%!important}#view-inicio>.daily-discovery{grid-template-columns:1fr!important;grid-template-areas:"reading" "art" "saint"!important}
+ #view-inicio>.daily-discovery>.editorial-art{min-height:220px!important;max-height:280px!important}#view-inicio>.daily-discovery>.editorial-art img{min-height:220px!important;height:250px!important}
+ #view-camino>.layout{grid-template-columns:1fr!important}#view-camino #statsSection{margin-top:12px!important}
+ #view-oracion #prayerSection .prayer-columns,#view-oracion #prayerSection .prayer-grid{grid-template-columns:1fr!important}
+ #view-comunidad #muralSection{grid-template-columns:1fr!important;grid-template-rows:auto auto auto auto!important}
+ #view-comunidad #muralSection .mural-intro,#view-comunidad #muralSection .mural-form,#view-comunidad #muralSection .mural-list,#view-comunidad #muralSection .mural-admin-queue{grid-column:1!important;grid-row:auto!important}
+}
+@media(min-width:901px){.app-nav{max-height:calc(100dvh - 110px)}#view-inicio>.daily-discovery{grid-template-rows:minmax(250px,auto) minmax(190px,auto)!important}#view-inicio>.daily-discovery>.daily-card:first-child{grid-row:1/3!important}}
+@media(max-width:520px){
+ .site-header{padding:11px 14px}.brand-name{font-size:18px;letter-spacing:1.6px}.brand-motto{font-size:7px;letter-spacing:.8px}.header-note{display:none}
+ #appMain{padding:13px 10px 100px!important}.section-heading{display:block}.section-heading h1{margin:3px 0}.section-heading p{margin-top:4px}
+ #view-inicio>.daily-discovery>.daily-card:first-child{padding:19px!important}#view-inicio #dailyReadingTitle{font-size:29px!important}#view-inicio .daily-verse{font-size:17px!important}
+ #view-inicio #helpPanel{align-items:flex-start!important}#view-inicio #helpPanel .help-heading{gap:7px!important}#view-inicio #helpTitle{font-size:16px!important}#view-inicio #helpPanel .help-primary{white-space:nowrap!important;font-size:12px!important}
+ #view-camino #calendarSection,#view-camino #statsSection{padding:15px!important}#view-comunidad #muralSection .mural-intro{padding:18px!important}
+}
 </style>
 </head>
 <body>
-<header class="manuscript-header"><div class="brand"><span class="brand-cross" aria-hidden="true">✝</span><span>ESPERA EN DIOS</span><small>VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN</small></div><nav style="display:flex;align-items:center;gap:14px"><a href="#dailyDiscovery" style="text-decoration:none;font-size:13px;font-weight:700">Conoce a nuestros santos ↓</a><div class="header-note">Un camino de esperanza, paso a paso</div></nav></header>
+<header class="site-header"><a class="site-brand" href="./" aria-label="Espera en Dios, inicio"><span class="brand-mark">✝</span><span class="brand-name">ESPERA EN DIOS</span><span class="brand-motto">VELAD Y ORAD PARA NO CAER EN LA TENTACIÓN</span></a><div class="header-right"><span class="header-note">Un camino de esperanza, paso a paso</span><button class="header-profile" type="button" data-view="perfil" aria-label="Abrir perfil">Mi espacio <span aria-hidden="true">↗</span></button></div></header>
 <section id="accessGate" class="access-gate" hidden aria-labelledby="accessTitle">
 <div class="access-card">
 <div class="eyebrow">Comunidad privada</div>
@@ -1360,30 +1435,8 @@ html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!imp
 <p class="muted">El administrador revisará tu solicitud. Hasta que te apruebe, no podrás ver el contenido del grupo.</p>
 </div></section>
 
-<main>
-
-
-<section class="hero" aria-labelledby="welcomeTitle">
-  <div class="hero-copy">
-    <div class="eyebrow">Un día a la vez · Juntos en el camino</div>
-    <h1 id="welcomeTitle">No caminas solo.</h1>
-    <p>Un espacio para volver a empezar, cuidar el corazón y caminar con Dios sin perder la esperanza.</p>
-    <div class="verse">«Velad y orad para no caer en la tentación»</div>
-    <div class="ref">MATEO 26, 41</div>
-  </div>
-  <svg class="hero-art" viewBox="0 0 760 520" role="img" aria-label="Ilustración original de un camino dorado hacia la cruz, acompañado por tres caminantes">
-<defs><linearGradient id="pSky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14213c"/><stop offset=".52" stop-color="#293e62"/><stop offset="1" stop-color="#526276"/></linearGradient><radialGradient id="pLight"><stop stop-color="#f8dfae" stop-opacity=".85"/><stop offset=".35" stop-color="#d8b77d" stop-opacity=".28"/><stop offset="1" stop-color="#d8b77d" stop-opacity="0"/></radialGradient><linearGradient id="pPath" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f4dfb1"/><stop offset=".48" stop-color="#c5a16b"/><stop offset="1" stop-color="#785b4d"/></linearGradient><linearGradient id="pHill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52665f"/><stop offset="1" stop-color="#182c36"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="18"/></filter><pattern id="grain" width="70" height="70" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="1" fill="#fff" opacity=".16"/><circle cx="49" cy="42" r=".8" fill="#f3d9a8" opacity=".18"/><path d="M22 60l8-2" stroke="#fff" opacity=".08"/></pattern></defs>
-<rect width="760" height="520" fill="url(#pSky)"/><circle cx="470" cy="170" r="190" fill="url(#pLight)"/><circle cx="470" cy="170" r="82" fill="#f0d7a8" opacity=".08" filter="url(#soft)"/>
-<path d="M0 315 Q120 230 242 290 T480 272 Q630 230 760 288V520H0Z" fill="#263e43"/><path d="M0 360 Q115 285 230 330 Q340 270 465 326 Q610 264 760 330V520H0Z" fill="url(#pHill)"/><path d="M0 421 Q125 350 255 394 Q380 345 500 390 Q635 335 760 390V520H0Z" fill="#1c3438"/>
-<path d="M260 520 Q300 438 355 372 Q405 310 445 257 Q468 222 478 191 Q506 236 505 279 Q497 341 470 390 Q447 452 496 520Z" fill="url(#pPath)" opacity=".96"/><path d="M352 520 Q382 433 424 370 Q461 310 482 251" fill="none" stroke="#f8e8c5" stroke-width="3" opacity=".38"/>
-<path d="M478 208V77 M448 118H508" stroke="#e9d2a3" stroke-width="11" stroke-linecap="square"/><path d="M478 208V77 M448 118H508" stroke="#fff4d8" stroke-width="2" opacity=".55"/>
-<path d="M44 145q95-60 190-4 M560 112q65-38 140 6 M35 185q75-35 142 0" fill="none" stroke="#c9aa75" opacity=".5"/>
-<g opacity=".95"><path d="M260 346q-16 8-20 33l-7 54h52l-7-55q-3-24-18-32Z" fill="#b68b65"/><circle cx="258" cy="329" r="13" fill="#d5b18a"/><path d="M236 426l-7 42h13l17-38 10 38h13l-9-43Z" fill="#17283a"/><path d="M326 319q-16 7-20 31l-6 49h49l-6-50q-4-24-17-30Z" fill="#d7c6a5"/><circle cx="326" cy="302" r="12" fill="#e1c49d"/><path d="M302 397l-6 42h13l17-38 12 38h12l-8-43Z" fill="#273b4d"/><path d="M385 340q-15 7-18 29l-6 43h43l-5-44q-3-22-14-28Z" fill="#8f6b58"/><circle cx="384" cy="324" r="11" fill="#d0aa83"/><path d="M365 412l-5 38h12l13-35 10 35h12l-7-39Z" fill="#1c2b3d"/></g>
-<g fill="#e9d3a6" opacity=".7"><circle cx="112" cy="93" r="2"/><circle cx="178" cy="62" r="1.5"/><circle cx="618" cy="74" r="2"/><circle cx="686" cy="175" r="1.5"/><circle cx="570" cy="238" r="1.2"/></g><rect width="760" height="520" fill="url(#grain)" opacity=".6"/></svg>
-  <div class="hero-caption">UN CAMINO · UNA COMUNIDAD · UNA ESPERANZA</div>
-</section>
-
-<section class="daily-discovery" id="dailyDiscovery" aria-label="Descubrimiento espiritual de hoy">
+<main id="appMain"><div class="app-workspace" id="appWorkspace"><nav class="app-nav" role="tablist" aria-label="Secciones principales"><button class="app-nav-item active" type="button" role="tab" id="tab-inicio" data-view="inicio" aria-controls="view-inicio" aria-selected="true"><span class="app-nav-icon" aria-hidden="true">⌂</span><span>Inicio</span></button><button class="app-nav-item" type="button" role="tab" id="tab-camino" data-view="camino" aria-controls="view-camino" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">◷</span><span>Camino</span></button><button class="app-nav-item" type="button" role="tab" id="tab-oracion" data-view="oracion" aria-controls="view-oracion" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">✧</span><span>Oración</span></button><button class="app-nav-item" type="button" role="tab" id="tab-comunidad" data-view="comunidad" aria-controls="view-comunidad" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">♧</span><span>Comunidad</span></button><button class="app-nav-item" type="button" role="tab" id="tab-perfil" data-view="perfil" aria-controls="view-perfil" aria-selected="false"><span class="app-nav-icon" aria-hidden="true">○</span><span>Perfil</span></button></nav><div class="app-panels">
+<section class="app-panel active" id="view-inicio" role="tabpanel" aria-labelledby="tab-inicio"><section class="daily-discovery" id="dailyDiscovery" aria-label="Descubrimiento espiritual de hoy">
   <article class="daily-card" aria-labelledby="dailyReadingTitle">
     <div class="daily-kicker">La Palabra · descubre algo nuevo</div>
     <div class="daily-date" id="dailyDate"></div>
@@ -1402,6 +1455,10 @@ html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!imp
     <p class="daily-reflection" id="dailyReadingReflection"></p>
     <p class="daily-more">Lectura temática sobre la tentación y la libertad interior; no pertenece al leccionario diario. Texto: Biblia Torres Amat (1883–1884), transcripción CC0 de Emendatio.</p>
   </article>
+  <figure class="editorial-art">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Triumphant_Christ.jpg?width=1400" alt="Cristo glorioso rodeado de santos, pintura de Mattia Preti" loading="eager" decoding="async">
+    <figcaption><span>ARTE SACRO · SIGLO XVII</span><strong>La esperanza tiene un rostro.</strong><a href="https://commons.wikimedia.org/wiki/File:The_Triumphant_Christ.jpg" target="_blank" rel="noopener">Cristo en la gloria, Mattia Preti · Dominio público</a></figcaption>
+  </figure>
   <article class="daily-card saint-card" aria-labelledby="dailySaintHeading">
     <div class="daily-kicker">Conoce a nuestros santos</div>
     <h2 id="dailySaintHeading">Dos testimonios para descubrir</h2>
@@ -1411,24 +1468,6 @@ html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!imp
   </article>
 </section>
 <div class="daily-season" id="dailyLiturgicalSeason" aria-live="polite">✦ Tiempo litúrgico</div>
-<section class="home-shortcuts" aria-label="Apartados principales">
-  <a class="shortcut-card" href="#calendarSection">
-    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2"/></svg></span>
-    <span><strong>Mi calendario</strong><small>Un día a la vez</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a class="shortcut-card" href="#groupOverview">
-    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.2A4.8 4.8 0 0 1 8.3 14h1.4a4.8 4.8 0 0 1 4.8 4.8V20M16 5.3a3 3 0 0 1 0 5.8m1.2 3h.5a3.8 3.8 0 0 1 3.8 3.8V20"/></svg></span>
-    <span><strong>La comunidad</strong><small>Caminamos juntos</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a class="shortcut-card" href="#statsSection">
-    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V4.5M4 19.5h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span>
-    <span><strong>Mi seguimiento</strong><small>Reconoce tu camino</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </a>
-  <button class="shortcut-card prayer-toggle" id="prayerToggle" type="button" aria-expanded="false" aria-controls="prayerSection">
-    <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M12 5v10m-3-5h6"/></svg></span>
-    <span><strong>Oración</strong><small>Rezar y ponerlo todo en manos de Dios</small></span><span class="shortcut-arrow" aria-hidden="true">↗</span>
-  </button>
-</section>
 <section class="card help-center" id="helpPanel" aria-labelledby="helpTitle">
   <div class="help-heading">
     <div>
@@ -1444,43 +1483,78 @@ html[data-theme=dark] .day,html[data-theme=dark] .iconbtn{background:#302e26!imp
   <p class="muted" id="helpStatus" role="status" aria-live="polite">Cuando necesites apoyo, avisa al grupo.</p>
   <div id="helpDynamicReading" class="help-dynamic-reading" aria-live="polite"></div>
   <div class="help-list" id="helpRequestsList" aria-live="polite"></div>
-  <div class="push-settings">
-    <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
-    <p class="muted" id="pushStatus" role="status" aria-live="polite">Actívalas para recibir avisos aunque no tengas la aplicación abierta.</p>
-  </div>
+  
 </section>
 
 
-<section class="mural-section" id="muralSection" aria-labelledby="muralTitle" tabindex="-1">
-  <div class="mural-intro">
-    <div class="eyebrow">Nuestra comunidad</div><h2 id="muralTitle">Un lugar para encontrarnos</h2><p>Palabras que animan, momentos que compartir y oraciones que nos unen. Este espacio es de todos; las publicaciones aparecerán después de su aprobación.</p>
-  </div>
-  <form class="mural-form" id="muralForm">
-    <label for="muralContent"><strong>¿Qué quieres compartir?</strong></label>
-    <textarea id="muralContent" maxlength="2000" placeholder="Escribe una reflexión, una palabra de ánimo o algo que quieras compartir…"></textarea>
-    <label for="muralImage"><strong>Añadir una fotografía (opcional)</strong></label>
-    <input id="muralImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-    <p class="muted">Puedes publicar texto, una fotografía o ambas cosas. Máximo 5 MB por imagen.</p>
-    <button class="btn" id="muralSubmit" type="submit">Enviar para aprobación</button>
-    <p class="mural-status" id="muralFormStatus" role="status" aria-live="polite"></p>
-  </form>
-  <div class="mural-admin-queue" id="muralAdminQueue" hidden>
-    <h3>Publicaciones pendientes de revisar</h3>
-    <div id="muralPendingList"></div>
-  </div>
-  <h3 class="daily-section-heading">Lo que compartimos</h3>
-  <div class="mural-list" id="muralPosts" aria-live="polite"><p class="muted">Cargando el mural…</p></div>
 </section>
-
-<section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle">
+<section class="app-panel" id="view-camino" role="tabpanel" aria-labelledby="tab-camino" hidden><div class="section-heading"><span class="section-kicker">TU RECORRIDO</span><h1>Camino</h1><p>Un día a la vez. Cada paso cuenta.</p></div><div class="layout">
+<div class="card calendar-card" id="calendarSection">
+  <div class="row-between"><div><h2>Calendario compartido</h2><p class="muted">Cada hermano registra su día. Todos los miembros pueden consultar los calendarios del grupo.</p></div><span class="pill" id="calendarMode">Calendario personal</span></div>
+  <div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Mes anterior">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="Mes siguiente">›</button></div>
+  <div class="calendar-member" id="calendarMemberWrap" hidden><label for="calendarMemberSelect">Ver el calendario de</label><select id="calendarMemberSelect" aria-label="Elegir calendario de un miembro"></select></div>
+  <div class="calendar" id="calendarGrid" aria-label="Calendario mensual"></div>
+  <div class="legend">
+    <span><i class="legend-dot fall"></i> He caído</span>
+    <span><i class="legend-dot clear"></i> No he caído</span>
+    <span><i class="legend-dot empty"></i> Sin registrar</span>
+  </div>
+  <p class="muted month-summary" id="monthSummary"></p>
+  <div class="selected-day" id="selectedDayPanel">
+    <div><strong id="selectedDateLabel">Hoy</strong><p class="muted" id="selectedStatusLabel">Todavía no has registrado este día.</p></div>
+    <div class="btnrow">
+      <button class="btn success" id="setClear" type="button">No he caído</button>
+      <button class="btn danger" id="setFall" type="button">He caído</button>
+      <button class="btn soft" id="removeStatus" type="button">Quitar registro</button>
+    </div>
+    <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p>
+    <section class="fall-support" id="fallSupport" hidden aria-live="polite">
+      <div class="fall-support-heading">🌿 Una palabra de Dios para levantarte</div>
+      <div class="fall-reading">
+        <strong id="fallVerseReference"></strong>
+        <p id="fallPrayerText"></p>
+        <div id="fallDynamicReflection"></div>
+        <button class="btn soft" id="newFallVerse" type="button">Otra lectura</button>
+      </div>
+      <label for="calendarReflection"><strong>¿Qué crees que te ha llevado a caer? ¿Qué reflexión quieres compartir?</strong></label>
+      <textarea id="calendarReflection" maxlength="4000" placeholder="Escribe con sinceridad qué ha pasado, qué has sentido o qué te gustaría compartir con los hermanos."></textarea>
+      <div class="fall-reflection-actions">
+        <span class="muted" id="reflectionStatus">Esta reflexión la podrá leer toda la comunidad.</span>
+        <button class="btn soft" id="saveReflection" type="button">Compartir reflexión</button>
+      </div>
+    </section>
+    <section class="fall-community" id="fallCommunity">
+      <div class="fall-support-heading">🤝 Nos acompañamos en el camino</div>
+      <p class="muted">Las reflexiones que compartimos al registrar una caída están aquí para que podamos acompañarnos y rezar unos por otros.</p>
+      <div id="fallCommunityList" class="fall-community-list"><p class="muted">Cargando las reflexiones de los hermanos…</p></div>
+    </section>
+  </div>
+</div>
+<aside class="card stats-card" id="statsSection">
+  <div class="eyebrow">Seguimiento</div><h2 id="statsTitle">Tu resumen</h2><p class="muted" id="statsSubtitle">Registros guardados</p>
+  <div class="stats-grid">
+    <div class="stat-box"><strong id="fallCount">0</strong><span>Caídas anotadas</span></div>
+    <div class="stat-box"><strong id="clearCount">0</strong><span>Días sin caída anotados</span></div>
+    <div class="stat-box wide"><strong id="streakCount">0 días</strong><span>Racha consecutiva registrada sin caída</span></div>
+  </div>
+  <div class="stats-extra"><p><span>Última caída anotada</span><strong id="lastFall">Ninguna registrada</strong></p><p><span>Último día registrado</span><strong id="lastRecord">Ninguno</strong></p></div>
+  <div class="notice">Solo cuentan los días marcados expresamente como «No he caído». Los días sin registro no se suman a la racha ni se interpretan como días sin caída.</div>
+</aside>
+</div>
+<section class="card group-overview" id="groupOverview" hidden>
+  <div class="row-between"><div><h2>Resumen de los hermanos</h2><p class="muted">Cada persona puede consultar el calendario y las estadísticas de los demás. No hay puntuaciones ni clasificaciones.</p></div><span class="pill">Grupo privado</span></div>
+  <div class="member-grid" id="groupStatsList"></div>
+</section>
+</section>
+<section class="app-panel" id="view-oracion" role="tabpanel" aria-labelledby="tab-oracion" hidden><section class="card prayer-section" id="prayerSection" aria-labelledby="prayerTitle">
   <div class="prayer-intro">
     <div><div class="eyebrow">Un momento con Dios</div><h2 id="prayerTitle">Oración</h2><p class="muted">Haz silencio, encuentra una oración y presenta al Señor aquello que llevas en el corazón.</p></div>
-    <button class="btn soft" id="prayerClose" type="button">Cerrar oración</button>
+    
   </div>
   <div class="prayer-grid">
     <article class="prayer-tile"><h3>Oraciones tradicionales</h3><p>Textos en español y latín para rezar y aprender.</p></article>
     <article class="prayer-tile"><h3>Rosario guiado</h3><p>Los misterios y las oraciones, paso a paso.</p></article>
-    <article class="prayer-tile"><h3>Mis intenciones</h3><p>Privadas o compartidas con la comunidad.</p></article>
+    <article class="prayer-tile"><h3>Mis intenciones</h3><p>Intenciones para compartir con los hermanos.</p></article>
   </div>
   <div class="prayer-columns">
     <div>
@@ -1539,63 +1613,33 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   </div>
 </section>
 
-<div class="layout">
-<div class="card calendar-card" id="calendarSection">
-  <div class="row-between"><div><h2>Calendario compartido</h2><p class="muted">Cada hermano registra su día. Todos los miembros pueden consultar los calendarios del grupo.</p></div><span class="pill" id="calendarMode">Calendario personal</span></div>
-  <div class="monthbar"><button class="iconbtn" id="prevMonth" aria-label="Mes anterior">‹</button><strong id="monthLabel"></strong><button class="iconbtn" id="nextMonth" aria-label="Mes siguiente">›</button></div>
-  <div class="calendar-member" id="calendarMemberWrap" hidden><label for="calendarMemberSelect">Ver el calendario de</label><select id="calendarMemberSelect" aria-label="Elegir calendario de un miembro"></select></div>
-  <div class="calendar" id="calendarGrid" aria-label="Calendario mensual"></div>
-  <div class="legend">
-    <span><i class="legend-dot fall"></i> He caído</span>
-    <span><i class="legend-dot clear"></i> No he caído</span>
-    <span><i class="legend-dot empty"></i> Sin registrar</span>
-  </div>
-  <p class="muted month-summary" id="monthSummary"></p>
-  <div class="selected-day" id="selectedDayPanel">
-    <div><strong id="selectedDateLabel">Hoy</strong><p class="muted" id="selectedStatusLabel">Todavía no has registrado este día.</p></div>
-    <div class="btnrow">
-      <button class="btn success" id="setClear" type="button">No he caído</button>
-      <button class="btn danger" id="setFall" type="button">He caído</button>
-      <button class="btn soft" id="removeStatus" type="button">Quitar registro</button>
-    </div>
-    <p class="muted" id="calendarStatus" role="status" aria-live="polite"></p>
-    <section class="fall-support" id="fallSupport" hidden aria-live="polite">
-      <div class="fall-support-heading">🌿 Una palabra de Dios para levantarte</div>
-      <div class="fall-reading">
-        <strong id="fallVerseReference"></strong>
-        <p id="fallPrayerText"></p>
-        <div id="fallDynamicReflection"></div>
-        <button class="btn soft" id="newFallVerse" type="button">Otra lectura</button>
-      </div>
-      <label for="calendarReflection"><strong>¿Qué crees que te ha llevado a caer? ¿Qué reflexión quieres compartir?</strong></label>
-      <textarea id="calendarReflection" maxlength="4000" placeholder="Escribe con sinceridad qué ha pasado, qué has sentido o qué te gustaría compartir con los hermanos."></textarea>
-      <div class="fall-reflection-actions">
-        <span class="muted" id="reflectionStatus">Esta reflexión la podrá leer toda la comunidad.</span>
-        <button class="btn soft" id="saveReflection" type="button">Compartir reflexión</button>
-      </div>
-    </section>
-    <section class="fall-community" id="fallCommunity">
-      <div class="fall-support-heading">🤝 Nos acompañamos en el camino</div>
-      <p class="muted">Las reflexiones que compartimos al registrar una caída están aquí para que podamos acompañarnos y rezar unos por otros.</p>
-      <div id="fallCommunityList" class="fall-community-list"><p class="muted">Cargando las reflexiones de los hermanos…</p></div>
-    </section>
-  </div>
-</div>
-<aside class="card stats-card" id="statsSection">
-  <div class="eyebrow">Seguimiento</div><h2 id="statsTitle">Tu resumen</h2><p class="muted" id="statsSubtitle">Registros guardados</p>
-  <div class="stats-grid">
-    <div class="stat-box"><strong id="fallCount">0</strong><span>Caídas anotadas</span></div>
-    <div class="stat-box"><strong id="clearCount">0</strong><span>Días sin caída anotados</span></div>
-    <div class="stat-box wide"><strong id="streakCount">0 días</strong><span>Racha consecutiva registrada sin caída</span></div>
-  </div>
-  <div class="stats-extra"><p><span>Última caída anotada</span><strong id="lastFall">Ninguna registrada</strong></p><p><span>Último día registrado</span><strong id="lastRecord">Ninguno</strong></p></div>
-  <div class="notice">Solo cuentan los días marcados expresamente como «No he caído». Los días sin registro no se suman a la racha ni se interpretan como días sin caída.</div>
-</aside>
-</div>
-<section class="card group-overview" id="groupOverview" hidden>
-  <div class="row-between"><div><h2>Resumen de los hermanos</h2><p class="muted">Cada persona puede consultar el calendario y las estadísticas de los demás. No hay puntuaciones ni clasificaciones.</p></div><span class="pill">Grupo privado</span></div>
-  <div class="member-grid" id="groupStatsList"></div>
 </section>
+<section class="app-panel" id="view-comunidad" role="tabpanel" aria-labelledby="tab-comunidad" hidden><div class="section-heading"><span class="section-kicker">CAMINAMOS JUNTOS</span><h1>Comunidad</h1><p>Lo que compartimos, nos sostiene.</p></div><section class="mural-section" id="muralSection" aria-labelledby="muralTitle" tabindex="-1">
+  <div class="mural-intro">
+    <div class="eyebrow">Nuestra comunidad</div><h2 id="muralTitle">Un lugar para encontrarnos</h2><p>Palabras que animan, momentos que compartir y oraciones que nos unen. Este espacio es de todos; las publicaciones aparecerán después de su aprobación.</p>
+  </div>
+  <form class="mural-form" id="muralForm">
+    <label for="muralContent"><strong>¿Qué quieres compartir?</strong></label>
+    <textarea id="muralContent" maxlength="2000" placeholder="Escribe una reflexión, una palabra de ánimo o algo que quieras compartir…"></textarea>
+    <label for="muralImage"><strong>Añadir una fotografía (opcional)</strong></label>
+    <input id="muralImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+    <p class="muted">Puedes publicar texto, una fotografía o ambas cosas. Máximo 5 MB por imagen.</p>
+    <button class="btn" id="muralSubmit" type="submit">Enviar para aprobación</button>
+    <p class="mural-status" id="muralFormStatus" role="status" aria-live="polite"></p>
+  </form>
+  <div class="mural-admin-queue" id="muralAdminQueue" hidden>
+    <h3>Publicaciones pendientes de revisar</h3>
+    <div id="muralPendingList"></div>
+  </div>
+  <h3 class="daily-section-heading">Lo que compartimos</h3>
+  <div class="mural-list" id="muralPosts" aria-live="polite"><p class="muted">Cargando el mural…</p></div>
+</section>
+
+</section>
+<section class="app-panel" id="view-perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden><div class="section-heading"><span class="section-kicker">TU ESPACIO</span><h1>Perfil y ajustes</h1><p>Notificaciones, preferencias y administración de la comunidad.</p></div><div class="push-settings">
+    <button class="btn soft" id="togglePushBtn" type="button">Activar notificaciones en este dispositivo</button>
+    <p class="muted" id="pushStatus" role="status" aria-live="polite">Actívalas para recibir avisos aunque no tengas la aplicación abierta.</p>
+  </div>
 <div class="notice" id="storageNotice"><strong>Comunidad privada:</strong> los calendarios y solicitudes solo están disponibles para miembros aprobados.</div>
 <div class="notice" id="adminInvitePanel" hidden><strong>Administración · solicitudes de acceso</strong><p class="muted">Aprueba únicamente a personas de tu grupo.</p><div id="pendingRequestsList"></div><p class="muted" id="inviteAdminStatus" role="status"></p></div>
 <section class="card admin-push-panel" id="adminPushPanel" hidden aria-labelledby="adminPushPanelTitle">
@@ -1622,8 +1666,8 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   </div>
   <div id="adminPushList" aria-live="polite"><p class="muted">Cargando estado…</p></div>
   <p class="muted" id="adminPushStatus" role="status">Solo se muestran datos de registro; no garantizan la entrega de cada aviso.</p>
-</section><p class="muted" id="deviceAdminStatus" role="status"></p></div>
-</main>
+</section><p class="muted" id="deviceAdminStatus" role="status"></p></div></section>
+</div></div></main>
 <footer>ESPERA EN DIOS · «Velad y orad» (Mt 26, 41)<br><span id="footerStorageNote">Calendario de Espera en Dios.</span></footer>
 <script>
 (function(){
@@ -2171,14 +2215,30 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 <script>
-/* Apertura y cierre sencillos de Oración dentro de la página */
+/* Navegación por espacios independientes: solo una vista permanece visible. */
 (function(){
- const section=document.getElementById("prayerSection");
- const toggle=document.getElementById("prayerToggle");
- const close=document.getElementById("prayerClose");
- if(!section||!toggle||!close)return;
- toggle.addEventListener("click",()=>{section.hidden=false;section.scrollIntoView({behavior:"smooth",block:"start"});toggle.setAttribute("aria-expanded","true");});
- close.addEventListener("click",()=>{section.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.scrollIntoView({behavior:"smooth",block:"center"});});
+ const tabs=[...document.querySelectorAll(".app-nav-item[data-view]")];
+ const panels=[...document.querySelectorAll(".app-panel[id^='view-']")];
+ function activate(name,focus=false){
+   const target=document.getElementById("view-"+name),tab=tabs.find(item=>item.dataset.view===name);
+   if(!target||!tab)return;
+   panels.forEach(panel=>{const active=panel===target;panel.hidden=!active;panel.classList.toggle("active",active);});
+   tabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));item.tabIndex=active?0:-1;});
+   if(focus)tab.focus();
+   window.scrollTo({top:0,behavior:"instant"});
+ }
+ tabs.forEach((tab,index)=>{
+   tab.addEventListener("click",()=>activate(tab.dataset.view));
+   tab.addEventListener("keydown",event=>{
+     if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+     event.preventDefault();let next=index;
+     if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+     if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+     if(event.key==="Home")next=0;if(event.key==="End")next=tabs.length-1;
+     activate(tabs[next].dataset.view,true);
+   });
+ });
+ document.querySelectorAll("[data-view='perfil']:not(.app-nav-item)").forEach(button=>button.addEventListener("click",()=>activate("perfil")));
 })();
 </script>
 <script>
