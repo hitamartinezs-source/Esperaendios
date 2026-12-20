@@ -1388,7 +1388,7 @@ body{margin:0;font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,sans-ser
 #view-oracion #prayerSection .prayer-columns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}#view-oracion #prayerSection .prayer-library details{background:#f7f5ef!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:11px 13px!important;margin:6px 0!important}
 #view-oracion #prayerSection .intention-form{background:#edf0f1!important;border-radius:14px!important;padding:17px!important}
 #view-comunidad #muralSection{display:grid!important;grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:14px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
-#view-comunidad #muralSection .mural-intro{grid-column:1/-1!important;background:var(--navy)!important;color:#fff!important;border-radius:5px 20px 5px 20px!important;padding:24px!important}#view-comunidad #muralSection .mural-intro h2,#view-comunidad #muralSection .mural-intro p{color:#fff!important}
+#view-comunidad #muralSection .mural-intro{grid-column:1/-1!important;background:var(--navy)!important;color:#fff!important;border-radius:5px 20px 5px 20px!important;padding:24px!important}#view-comunidad #muralSection .mural-intro>h2,#view-comunidad #muralSection .mural-intro>p{color:#fff!important}
 #view-comunidad #muralSection .community-support{grid-column:1!important;grid-row:2!important;background:#e8edf0!important;border:1px solid #d9e0e5!important;border-radius:16px!important;padding:17px!important} #view-comunidad .community-support h2{font:22px Georgia,serif;color:var(--navy);margin:5px 0} #view-comunidad .community-support p{font-size:12px;margin:4px 0 10px} #view-comunidad .community-support .help-list{display:grid!important;gap:8px!important;margin:0!important} #view-comunidad .community-support .help-request{background:#fff!important;border-color:#dbe1e5!important} #view-comunidad #muralSection .mural-form{grid-column:1!important;grid-row:3!important;align-self:start!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important}
 #view-comunidad #muralSection .mural-list{grid-column:2!important;grid-row:2/4!important;display:grid!important;gap:12px!important;align-content:start!important}#view-comunidad #muralSection .mural-admin-queue{grid-column:1!important}
 #view-perfil .push-settings{display:block!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:18px!important;margin:0 0 15px!important}
@@ -1416,6 +1416,34 @@ html[data-theme=dark] .app-nav-item{color:#c6ced8!important}html[data-theme=dark
  #view-inicio #helpPanel{align-items:flex-start!important}#view-inicio #helpPanel .help-heading{gap:7px!important}#view-inicio #helpTitle{font-size:16px!important}#view-inicio #helpPanel .help-primary{white-space:nowrap!important;font-size:12px!important}
  #view-camino #calendarSection,#view-camino #statsSection{padding:15px!important}#view-comunidad #muralSection .mural-intro{padding:18px!important}
 }
+
+/* Contraste corregido: la tarjeta de acompañamiento tiene fondo claro,
+   aunque esté dentro del encabezado azul del mural. */
+#view-comunidad #muralSection .mural-intro .community-support{
+  background:#e8edf0!important;
+  color:#243247!important;
+}
+#view-comunidad #muralSection .mural-intro .community-support .section-kicker{
+  color:#765b31!important;
+}
+#view-comunidad #muralSection .mural-intro .community-support h2,
+#view-comunidad #muralSection .mural-intro .community-support p,
+#view-comunidad #muralSection .mural-intro .community-support .muted,
+#view-comunidad #muralSection .mural-intro .community-support .help-empty{
+  color:#243247!important;
+}
+#view-comunidad #muralSection .mural-intro .community-support .help-request{
+  background:#fff!important;
+  color:#243247!important;
+  border-color:#dbe1e5!important;
+}
+#view-comunidad #muralSection .mural-intro .community-support .help-request strong{
+  color:#172943!important;
+}
+#view-comunidad #muralSection .mural-intro .community-support .help-request span{
+  color:#536273!important;
+}
+
 </style>
 </head>
 <body>
