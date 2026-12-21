@@ -1689,6 +1689,29 @@ html[data-theme=dark] #view-mascota .mascot-member-stage-mark.is-egg{
 }
 html[data-theme=dark] #view-mascota .mascot-member-stage-mark.is-egg>small{color:#f0d7a5}
 
+
+/* Evolución neutral: etapas y umbrales comunes para todas las mascotas. */
+#view-mascota .mascot-evolution-current{margin:16px 0 12px;padding:13px 15px;border:1px solid #e1e6e8;border-radius:14px;background:#f8faf9}
+#view-mascota .mascot-evolution-current-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+#view-mascota .mascot-evolution-current-heading strong{font-size:12px;color:#40566c}
+#view-mascota .mascot-evolution-current-heading span{font-size:11px;color:#75818a;text-align:right}
+#view-mascota .mascot-evolution-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0}
+#view-mascota .mascot-evolution-stages .mascot-stage-step{min-height:105px}
+#view-mascota .mascot-evolution-stages .mascot-stage-step.is-reached{background:#edf4fa;border-color:#aec6da}
+#view-mascota .mascot-evolution-stages .mascot-stage-step.is-reached .mascot-stage-number{background:#294b70;color:#fff}
+#view-mascota .mascot-evolution-stages .mascot-stage-step.is-reached strong{color:#294b70}
+#view-mascota .mascot-stage-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8edf2;color:#64758a;font-size:10px;font-weight:900}
+html[data-theme=dark] #view-mascota .mascot-evolution-current{background:#242f40;border-color:#47566a}
+html[data-theme=dark] #view-mascota .mascot-evolution-current-heading strong{color:#e0e8ef}
+html[data-theme=dark] #view-mascota .mascot-evolution-current-heading span{color:#b6c1cb}
+html[data-theme=dark] #view-mascota .mascot-evolution-stages .mascot-stage-step.is-reached{background:#2b4057;border-color:#526c86}
+html[data-theme=dark] #view-mascota .mascot-evolution-stages .mascot-stage-step.is-reached strong{color:#d9e8f4}
+@media(max-width:620px){
+ #view-mascota .mascot-evolution-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-mascota .mascot-evolution-current-heading{flex-direction:column}
+ #view-mascota .mascot-evolution-current-heading span{text-align:left}
+}
+
 </style>
 </head>
 <body>
@@ -1955,13 +1978,13 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
    <div class="mascot-record-label"><span>Récord histórico</span><strong><span id="mascotRecordMirror">0</span><small> / 100 días</small></strong></div>
    <div class="mascot-progress-track" id="mascotProgressBar" role="progressbar" aria-label="Récord histórico del reto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mascotProgressFill"></span></div>
   </div>
-  <p class="mascot-growth-explanation">El récord conserva todos los hitos alcanzados. Si hay una caída, la racha actual y los contadores de crecimiento de la familia vuelven a cero, pero no se pierden nombres, etapas ni recompensas ya desbloqueadas. Los hitos anteriores no se vuelven a entregar: el siguiente desbloqueo exige superar el récord.</p>
+  <p class="mascot-growth-explanation">Tu compañero conserva la etapa más alta que hayas alcanzado. Si hay una caída, la racha actual y los contadores de crecimiento de la familia vuelven a cero; los hitos ya desbloqueados permanecen. Para evolucionar de nuevo tendrás que alcanzar una nueva marca personal.</p>
+  <div class="mascot-evolution-current">
+   <div class="mascot-evolution-current-heading"><strong>Progreso hacia la próxima etapa</strong><span id="mascotEvolutionProgress">Tu racha actual: 0 días.</span></div>
+   <div class="mascot-progress-track" id="mascotEvolutionProgressBar" role="progressbar" aria-label="Progreso de la racha actual hacia la próxima etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mascotEvolutionProgressFill"></span></div>
+  </div>
+  <div class="mascot-evolution-stages" id="mascotEvolutionStages" aria-live="polite"></div>
   <p class="mascot-next-milestone" id="mascotNextMilestone" aria-live="polite">El primer hito te espera.</p>
-  <details class="mascot-evolution-details">
-   <summary>Ver la ilustración de las etapas de crecimiento</summary>
-   <img class="mascot-evolution-art" src="./assets/mascota-espera.svg" alt="Ilustración conceptual de cuatro etapas del compañero de Espera en Dios" loading="lazy">
-   <p class="muted mascot-threshold-note">Esta ilustración es una referencia visual de las etapas. La evolución gráfica individual y los accesorios de cada miembro se desarrollarán como parte de la personalización de la familia.</p>
-  </details>
   <p class="mascot-spiritual-disclaimer">La racha es una mecánica narrativa del reto; no mide la santidad, el valor de una persona ni el amor de Dios. Después de una caída, la misericordia de Dios siempre invita a levantarse.</p>
  </section>
 
