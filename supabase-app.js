@@ -8,7 +8,7 @@ const gate = $("accessGate");
 const form = $("inviteForm");
 const status = $("accessStatus");
 const submit = $("inviteSubmit");
-let user = null, profile = null, members = [], entries = [], helpRequests = [], intentions = [];
+let user = null, profile = null, members = [], entries = [], helpRequests = [], intentions = [], companionChoices = [];
 let selectedMemberId = null, channel = null;
 
 function showGate(message = "") {
@@ -43,10 +43,17 @@ function refreshCalendar() {
   const ownEntries = entries.filter(e=>e.user_id===selectedMemberId);
   const marks = Object.fromEntries(ownEntries.map(e=>[dateKey(e.entry_date),e.had_fall?"fall":"clear"]));
   window.ESPERA_APPLY_REMOTE_MARKS?.(marks, selectedMemberId, user.id, selected?.display_name || "");
-  const groupSummaries = approved.map(m=>({
-    id:m.id, displayName:m.display_name,
-    statuses:Object.fromEntries(entries.filter(e=>e.user_id===m.id).map(e=>[dateKey(e.entry_date),e.had_fall?"fall":"clear"]))
-  }));
+  const choicesByUser = new Map(companionChoices.map(choice=>[choice.user_id,choice]));
+  const groupSummaries = approved.map(m=>{
+    const choice=choicesByUser.get(m.id);
+    return {
+      id:m.id,
+      displayName:m.display_name,
+      companionChoice:choice?.companion_id||null,
+      companionSelectedAt:choice?.selected_at||null,
+      statuses:Object.fromEntries(entries.filter(e=>e.user_id===m.id).map(e=>[dateKey(e.entry_date),e.had_fall?"fall":"clear"]))
+    };
+  });
   window.ESPERA_APPLY_GROUP_OVERVIEW?.(groupSummaries);
   window.ESPERA_APPLY_MASCOT_DATA?.(groupSummaries,user.id);
 }
@@ -474,15 +481,23 @@ async function loadGroup(){
   refreshHelp();
   loadSpiritualContent("daily").catch(error=>console.error("No se pudo cargar la lectura y el santo del día:",error));
 
-  const [entriesResult,helpResult]=await Promise.all([
+  const [entriesResult,helpResult,choicesResult]=await Promise.all([
     supabase.from("calendar_entries").select("id,user_id,entry_date,had_fall,note,created_at"),
-    supabase.from("help_requests").select("id,user_id,status,created_at").eq("status","open")
+    supabase.from("help_requests").select("id,user_id,status,created_at").eq("status","open"),
+    supabase.from("companion_choices").select("user_id,companion_id,selected_at")
   ]);
-  if(!entriesResult.error){entries=entriesResult.data||[];refreshCalendar();}
+  if(!entriesResult.error){entries=entriesResult.data||[];}
   else console.error("No se pudieron cargar las marcas del calendario:",entriesResult.error);
 
   if(!helpResult.error){helpRequests=helpResult.data||[];refreshHelp();}
   else console.error("No se pudieron cargar las peticiones de ayuda:",helpResult.error);
+
+  if(!choicesResult.error){companionChoices=choicesResult.data||[];}
+  else {
+    companionChoices=[];
+    console.error("No se pudieron cargar las elecciones de compañero:",choicesResult.error);
+  }
+  refreshCalendar();
 
   const reflectionsResult=await supabase.from("calendar_reflections").select("user_id,entry_date,content,updated_at").order("updated_at",{ascending:false});
   if(!reflectionsResult.error)window.ESPERA_APPLY_REFLECTIONS?.(reflectionsResult.data||[],members,user.id,profile.display_name);
@@ -498,6 +513,7 @@ async function startRealtime(){
   channel=supabase.channel("espera-en-dios-live")
     .on("postgres_changes",{event:"*",schema:"public",table:"profiles"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_entries"},()=>loadGroup().catch(console.error))
+    .on("postgres_changes",{event:"*",schema:"public",table:"companion_choices"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"calendar_reflections"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"help_requests"},()=>loadGroup().catch(console.error))
     .on("postgres_changes",{event:"*",schema:"public",table:"prayer_intentions"},()=>loadIntentions().catch(console.error))
