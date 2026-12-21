@@ -126,7 +126,8 @@
     { id: "nino", label: "Niño", day: 12 },
     { id: "adolescente", label: "Adolescente", day: 28 },
     { id: "joven", label: "Joven", day: 38 },
-    { id: "adulto", label: "Adulto", day: 47 }
+    { id: "adulto", label: "Adulto", day: 47 },
+    { id: "vejez", label: "Vejez", day: 95 }
   ]);
 
   function stageForAge(age) {
