@@ -1487,6 +1487,74 @@ html[data-theme=dark] #view-mascota .mascot-traits span{background:#26384d;borde
 html[data-theme=dark] #view-mascota .mascot-note{background:#2c3542;border-color:#5a5a4d;color:#e8e4da}
 @media(max-width:720px){#view-mascota .mascot-art{border-radius:12px}#view-mascota .mascot-note{padding:13px}}
 
+
+/* Mascota: primera versión integrada en la app */
+#view-mascota .mascot-heading{margin-bottom:15px}
+#view-mascota .mascot-kicker{display:block;color:#a17c43;font-size:10px;font-weight:850;letter-spacing:2.2px;text-transform:uppercase}
+#view-mascota .mascot-main-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);align-items:center;gap:12px;overflow:hidden;padding:clamp(18px,3vw,30px);background:linear-gradient(120deg,#f8f6f0 0%,#fffaf0 55%,#e9f1f7 100%);border-color:#dbe3e9}
+#view-mascota .mascot-main-copy h2{color:#243b60;font:clamp(29px,4vw,42px)/1.08 Georgia,serif;margin:8px 0 12px}
+#view-mascota .mascot-main-copy>p{max-width:560px;color:#516276;font-size:14px;line-height:1.75}
+#view-mascota .mascot-main-art-wrap{align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:290px}
+#view-mascota .mascot-main-art{display:block;width:min(100%,360px);height:auto;max-height:360px;object-fit:contain;border-radius:20px;box-shadow:0 18px 35px #243b6018}
+#view-mascota .mascot-main-metrics{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:19px 0 8px}
+#view-mascota .mascot-streak-box{display:flex;align-items:baseline;gap:8px;padding:10px 15px;border-radius:15px;background:#e8eef5;border:1px solid #d5e0eb;color:#25405f}
+#view-mascota .mascot-streak-box strong{font:40px/1 Georgia,serif;color:#b4863f;font-variant-numeric:tabular-nums}
+#view-mascota .mascot-streak-box span{font-size:12px;font-weight:750}
+#view-mascota .mascot-stage-pill{display:inline-flex;align-items:center;border:1px solid #e6d6b7;background:#fff8e9;color:#7a5a2a;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800}
+#view-mascota .mascot-streak-note{margin:8px 0 0!important;font-size:12px!important;color:#6b7480!important}
+#view-mascota .mascot-faith-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+#view-mascota .mascot-faith-tags span{padding:6px 10px;border-radius:99px;background:#fff;border:1px solid #e3e7e9;color:#53657a;font-size:10px;font-weight:750}
+#view-mascota .mascot-growth-card,#view-mascota .mascot-community-card,#view-mascota .mascot-rewards-card{margin-top:15px}
+#view-mascota .mascot-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+#view-mascota .mascot-section-heading h2{font:26px/1.15 Georgia,serif;color:#263d5a;margin:5px 0}
+#view-mascota .mascot-section-heading p{margin:4px 0 0}
+#view-mascota .mascot-growth-explanation,#view-mascota .mascot-rewards-card>p{color:#566477;font-size:13px;line-height:1.7}
+#view-mascota .mascot-stage-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:17px 0}
+#view-mascota .mascot-stage-step{display:flex;flex-direction:column;gap:5px;min-width:0;padding:13px 11px;border:1px solid #e4e6e5;border-radius:14px;background:#faf9f5;color:#78818a}
+#view-mascota .mascot-stage-step>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8edf2;color:#64758a;font-size:10px;font-weight:900}
+#view-mascota .mascot-stage-step strong{font-size:12px;color:#536276}
+#view-mascota .mascot-stage-step small{font-size:10px;color:#8a9197}
+#view-mascota .mascot-stage-step.active{background:#edf4fa;border-color:#aec6da;box-shadow:inset 0 0 0 1px #d1e0eb}
+#view-mascota .mascot-stage-step.active>span{background:#294b70;color:#fff}
+#view-mascota .mascot-stage-step.active strong{color:#294b70}
+#view-mascota .mascot-evolution-details{border:1px solid #e7dfd1;border-radius:14px;background:#fbf8f1;padding:12px 14px}
+#view-mascota .mascot-evolution-details summary{cursor:pointer;color:#39516b;font-size:13px;font-weight:800}
+#view-mascota .mascot-evolution-art{display:block;width:100%;height:auto;margin:12px auto 0;border-radius:11px}
+#view-mascota .mascot-threshold-note{margin:11px 0 0;font-size:11px}
+#view-mascota .mascot-group-count{white-space:nowrap;padding:7px 10px;border-radius:99px;background:#edf2f6;color:#4b6176;font-size:11px;font-weight:800}
+#view-mascota .mascot-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view-mascota .mascot-member-card{display:flex;align-items:center;gap:11px;min-width:0;padding:10px;border:1px solid #e4e2dc;border-radius:14px;background:#fffdf8}
+#view-mascota .mascot-member-card img{width:58px;height:58px;flex:0 0 58px;object-fit:cover;object-position:center 42%;border-radius:11px;background:#e6edf2}
+#view-mascota .mascot-member-info{min-width:0;display:grid;gap:3px}
+#view-mascota .mascot-member-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2d4058;font-size:13px}
+#view-mascota .mascot-member-info span{color:#697581;font-size:11px}
+#view-mascota .mascot-member-info small{color:#94713b;font-size:10px;font-weight:800}
+#view-mascota .mascot-rewards-card{background:linear-gradient(130deg,#fffaf0,#f7f4ed)}
+#view-mascota .mascot-coming-soon{white-space:nowrap;border:1px solid #e6dcc8;border-radius:99px;padding:6px 9px;color:#8a744e;background:#fffdf7;font-size:10px;font-weight:800}
+#view-mascota .mascot-reward-types{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+#view-mascota .mascot-reward-types span{border:1px solid #e7dcc7;border-radius:99px;padding:8px 12px;background:#fffdf8;color:#785e35;font-size:11px;font-weight:800}
+html[data-theme=dark] #view-mascota .mascot-main-card{background:linear-gradient(120deg,#202d40,#26364a 55%,#293d53);border-color:#42556a}
+html[data-theme=dark] #view-mascota .mascot-main-copy h2,html[data-theme=dark] #view-mascota .mascot-main-copy>p{color:#e4edf5}
+html[data-theme=dark] #view-mascota .mascot-streak-box{background:#2c4059;border-color:#4a6179;color:#e5edf5}
+html[data-theme=dark] #view-mascota .mascot-stage-pill{background:#3d382d;border-color:#69583c;color:#f0d7a5}
+html[data-theme=dark] #view-mascota .mascot-faith-tags span{background:#29394d;border-color:#475b73;color:#dbe5ed}
+html[data-theme=dark] #view-mascota .mascot-section-heading h2{color:#e8e4da}
+html[data-theme=dark] #view-mascota .mascot-growth-explanation,html[data-theme=dark] #view-mascota .mascot-rewards-card>p{color:#c3ccd5}
+html[data-theme=dark] #view-mascota .mascot-stage-step{background:#242f40;border-color:#47566a}
+html[data-theme=dark] #view-mascota .mascot-stage-step strong{color:#d2dbe4}
+html[data-theme=dark] #view-mascota .mascot-stage-step.active{background:#2c415b;border-color:#6784a4}
+html[data-theme=dark] #view-mascota .mascot-stage-step.active strong{color:#e9f3fb}
+html[data-theme=dark] #view-mascota .mascot-evolution-details{background:#263449;border-color:#526175}
+html[data-theme=dark] #view-mascota .mascot-evolution-details summary{color:#e2e8ef}
+html[data-theme=dark] #view-mascota .mascot-member-card{background:#243247;border-color:#47566a}
+html[data-theme=dark] #view-mascota .mascot-member-info strong{color:#e6eaf0}
+html[data-theme=dark] #view-mascota .mascot-member-info span{color:#b6c1cc}
+html[data-theme=dark] #view-mascota .mascot-group-count{background:#2c4059;color:#e0e7ef}
+html[data-theme=dark] #view-mascota .mascot-rewards-card{background:linear-gradient(130deg,#293448,#30384a)}
+html[data-theme=dark] #view-mascota .mascot-coming-soon,html[data-theme=dark] #view-mascota .mascot-reward-types span{background:#3a3b3e;border-color:#645841;color:#eadbbd}
+@media(max-width:850px){#view-mascota .mascot-main-card{grid-template-columns:minmax(0,1fr) 220px}#view-mascota .mascot-main-art-wrap{min-height:250px}}
+@media(max-width:650px){#view-mascota .mascot-main-card{grid-template-columns:1fr;gap:4px}#view-mascota .mascot-main-copy h2{font-size:31px}#view-mascota .mascot-main-art-wrap{min-height:0;max-height:280px}#view-mascota .mascot-main-art{width:min(100%,260px);max-height:270px}#view-mascota .mascot-stage-track{grid-template-columns:repeat(2,minmax(0,1fr))}#view-mascota .mascot-community-grid{grid-template-columns:1fr}#view-mascota .mascot-section-heading{gap:8px}#view-mascota .mascot-section-heading h2{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -1710,14 +1778,67 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 
 </section>
 <section class="app-panel" id="view-mascota" role="tabpanel" aria-labelledby="tab-mascota" hidden>
- <div class="section-heading mascot-heading"><span class="section-kicker">UN COMPAÑERO EN EL CAMINO</span><h1>Nuestro compañero</h1><p>Un pequeño amigo que nos recuerda que nunca caminamos solos.</p></div>
- <section class="mascot-showcase card" aria-labelledby="mascotTitle">
-  <div class="mascot-copy"><span class="mascot-kicker">ESPERA EN DIOS</span><h2 id="mascotTitle">Crecer en la esperanza</h2>
-   <p>Comienza siendo pequeño, alegre y cercano. Con el paso del tiempo irá adquiriendo una presencia más majestuosa, sin perder nunca su ternura.</p>
-   <div class="mascot-traits"><span>✦ Azul celeste</span><span>✦ Blanco</span><span>✦ Luz dorada</span><span>✝ Cruz luminosa</span></div>
+ <div class="section-heading mascot-heading">
+  <span class="section-kicker">UN COMPAÑERO EN EL CAMINO</span>
+  <h1>Tu compañero</h1>
+  <p>Una pequeña criatura que te acompaña, celebra tus avances y te recuerda que nunca caminas solo.</p>
+ </div>
+
+ <section class="mascot-main-card card" aria-labelledby="mascotTitle">
+  <div class="mascot-main-copy">
+   <span class="mascot-kicker">ESPERA EN DIOS</span>
+   <h2 id="mascotTitle">¡Hola, <span id="mascotMemberName">hermano</span>!</h2>
+   <p id="mascotGreeting">Estoy contigo en este camino. Cada día puedes volver a empezar y seguir caminando con esperanza.</p>
+   <div class="mascot-main-metrics">
+    <div class="mascot-streak-box">
+     <strong id="mascotStreak">0</strong>
+     <span>días de racha actual</span>
+    </div>
+    <span class="mascot-stage-pill" id="mascotStage">Etapa: Principio</span>
+   </div>
+   <p class="mascot-streak-note" id="mascotStreakNote">Tu racha se actualizará con los registros de tu calendario.</p>
+   <div class="mascot-faith-tags"><span>Azul celeste</span><span>Blanco</span><span>Luz dorada</span><span>✝ Cruz luminosa</span></div>
   </div>
-  <img class="mascot-art" src="./assets/mascota-espera.svg" alt="Ilustración de nuestro compañero fantástico en cuatro etapas de evolución, con alas azules y una cruz dorada luminosa en el pecho" loading="lazy">
-  <div class="mascot-note"><strong>Su crecimiento tendrá un significado especial.</strong><p>La evolución física dependerá exclusivamente de las rachas consecutivas sin caer registradas en el calendario. Las recompensas de participación en la aplicación serán independientes y no sustituirán esas rachas.</p><p class="muted">Las etapas y sus días de desbloqueo se concretarán más adelante. Esta ilustración presenta el concepto visual; todavía no modifica las rachas ni concede recompensas automáticamente.</p></div>
+  <div class="mascot-main-art-wrap">
+   <img id="mascotOwnImage" class="mascot-main-art" src="./assets/mascota-principio.svg" alt="Tu compañero fantástico, pequeño y alegre, de colores azul celeste y blanco, con una cruz dorada luminosa en el pecho" loading="lazy">
+  </div>
+ </section>
+
+ <section class="card mascot-growth-card" aria-labelledby="mascotGrowthTitle">
+  <div class="mascot-section-heading">
+   <div><span class="mascot-kicker">SU CAMINO DE CRECIMIENTO</span><h2 id="mascotGrowthTitle">Mi evolución</h2></div>
+   <span class="mascot-stage-pill" id="mascotCurrentStage">Principio</span>
+  </div>
+  <p class="mascot-growth-explanation">Tu compañero crecerá físicamente gracias a las rachas consecutivas sin caída que quedan registradas en el calendario. Una caída reinicia la racha actual, pero no elimina los logros ni los desbloqueos que ya hayas conseguido.</p>
+  <div class="mascot-stage-track" aria-label="Etapas previstas de evolución">
+   <div class="mascot-stage-step active" data-mascot-stage="principio"><span>01</span><strong>Principio</strong><small>Etapa inicial</small></div>
+   <div class="mascot-stage-step pending" data-mascot-stage="progreso"><span>02</span><strong>Progreso</strong><small>Por desbloquear</small></div>
+   <div class="mascot-stage-step pending" data-mascot-stage="constancia"><span>03</span><strong>Constancia</strong><small>Por desbloquear</small></div>
+   <div class="mascot-stage-step pending" data-mascot-stage="perseverancia"><span>04</span><strong>Perseverancia</strong><small>Forma definitiva</small></div>
+  </div>
+  <details class="mascot-evolution-details">
+   <summary>Ver cómo podrá evolucionar</summary>
+   <img class="mascot-evolution-art" src="./assets/mascota-espera.svg" alt="Vista conceptual de las cuatro etapas de evolución del compañero de Espera en Dios" loading="lazy">
+  </details>
+  <p class="muted mascot-threshold-note">Los días exactos necesarios para cada transformación se decidirán más adelante. La estructura de las cuatro etapas ya está preparada, pero no se han asignado umbrales todavía.</p>
+ </section>
+
+ <section class="card mascot-community-card" aria-labelledby="mascotCommunityTitle">
+  <div class="mascot-section-heading">
+   <div><span class="mascot-kicker">CAMINAMOS JUNTOS</span><h2 id="mascotCommunityTitle">Los compañeros del grupo</h2><p class="muted">Cada hermano tiene el suyo. Todos podemos ver cómo vamos creciendo, sin rankings ni comparaciones.</p></div>
+   <span class="mascot-group-count" id="mascotGroupCount">10 hermanos</span>
+  </div>
+  <div id="mascotCommunityList" class="mascot-community-grid" aria-live="polite"><p class="muted">Cargando los compañeros del grupo…</p></div>
+ </section>
+
+ <section class="card mascot-rewards-card" aria-labelledby="mascotRewardsTitle">
+  <div class="mascot-section-heading">
+   <div><span class="mascot-kicker">PEQUEÑOS REGALOS DEL CAMINO</span><h2 id="mascotRewardsTitle">Personalización y recompensas</h2></div>
+   <span class="mascot-coming-soon">En preparación</span>
+  </div>
+  <p>Además de crecer con las rachas, más adelante podrás conseguir recompensas secundarias por participar en la aplicación. Estas nunca sustituirán ni acelerarán la evolución física.</p>
+  <div class="mascot-reward-types"><span>Accesorios</span><span>Expresiones</span><span>Escenarios</span><span>Detalles especiales</span></div>
+  <p class="muted">La lectura, la oración y otras acciones de la comunidad podrán dar acceso a estos elementos cuando activemos el sistema de recompensas.</p>
  </section>
 </section>
 <section class="app-panel" id="view-perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden><div class="section-heading"><span class="section-kicker">TU ESPACIO</span><h1>Perfil y ajustes</h1><p>Notificaciones, preferencias y administración de la comunidad.</p></div><div class="push-settings">
@@ -1960,6 +2081,79 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
     card.append(title,streak,count,last,button);list.append(card);
   }
 };
+/* Datos de mascotas: comparte las rachas del calendario sin crear un segundo contador. */
+const MASCOT_STAGE_DAYS = Object.freeze({
+  progreso: null,
+  constancia: null,
+  perseverancia: null
+});
+const MASCOT_STAGES = [
+  {id:"principio",label:"Principio"},
+  {id:"progreso",label:"Progreso"},
+  {id:"constancia",label:"Constancia"},
+  {id:"perseverancia",label:"Perseverancia"}
+];
+function getMascotStage(streak){
+  let current=MASCOT_STAGES[0];
+  for(const stage of MASCOT_STAGES.slice(1)){
+    const threshold=MASCOT_STAGE_DAYS[stage.id];
+    if(Number.isInteger(threshold)&&streak>=threshold)current=stage;
+  }
+  return current;
+}
+window.ESPERA_APPLY_MASCOT_DATA=(people,ownId)=>{
+  if(!Array.isArray(people))people=[];
+  const own=people.find(person=>person.id===ownId);
+  const community=$("mascotCommunityList");
+  if(!own){
+    $("mascotMemberName").textContent="hermano";
+    $("mascotStreak").textContent="0";
+    $("mascotStreakNote").textContent="Todavía no se han podido cargar tus registros del calendario.";
+    if(community)community.innerHTML='<p class="muted">Todavía no se ha podido cargar la comunidad.</p>';
+    return;
+  }
+  const ownStats=getStats(own.statuses||{});
+  const stage=getMascotStage(ownStats.streak);
+  $("mascotMemberName").textContent=own.displayName||"hermano";
+  $("mascotStreak").textContent=String(ownStats.streak);
+  $("mascotStage").textContent="Etapa: "+stage.label;
+  $("mascotCurrentStage").textContent=stage.label;
+  document.querySelectorAll("[data-mascot-stage]").forEach(step=>{
+    const active=step.dataset.mascotStage===stage.id;
+    step.classList.toggle("active",active);
+    step.classList.toggle("pending",!active);
+    const small=step.querySelector("small");
+    if(small)small.textContent=active?"Etapa actual": "Por desbloquear";
+  });
+  const latestStatus=ownStats.latest?(own.statuses||{})[ownStats.latest]:null;
+  $("mascotGreeting").textContent=ownStats.streak>0
+    ?"¡Qué alegría caminar contigo, "+(own.displayName||"hermano")+"! Sigue avanzando un día cada vez."
+    :latestStatus==="fall"
+      ?"Estoy contigo también en los días difíciles. Una caída no borra lo vivido: puedes volver a empezar."
+      :"Estoy aquí para acompañarte. Cuando registres días consecutivos sin caída, tu racha aparecerá aquí.";
+  $("mascotStreakNote").textContent=latestStatus==="fall"
+    ?"La última marca registrada fue una caída: la racha actual vuelve a empezar desde cero. Tus logros anteriores se conservan."
+    :ownStats.streak>0
+      ?"Tu racha se calcula directamente a partir de los días consecutivos sin caída registrados en tu calendario."
+      :"Tu compañero te acompaña desde el principio. La racha se actualizará al registrar tu calendario.";
+  if(community){
+    community.replaceChildren();
+    const ordered=[own,...people.filter(person=>person.id!==ownId)];
+    for(const person of ordered){
+      const summary=getStats(person.statuses||{});
+      const personStage=getMascotStage(summary.streak);
+      const card=document.createElement("article");card.className="mascot-member-card";
+      const image=document.createElement("img");image.src="./assets/mascota-principio.svg";image.alt="Compañero de "+(person.displayName||"un hermano");image.loading="lazy";
+      const info=document.createElement("div");info.className="mascot-member-info";
+      const name=document.createElement("strong");name.textContent=(person.displayName||"Miembro")+(person.id===ownId?" · Tú":"");
+      const streak=document.createElement("span");streak.textContent=summary.streak+" "+(summary.streak===1?"día":"días")+" de racha actual";
+      const label=document.createElement("small");label.textContent="Etapa: "+personStage.label;
+      info.append(name,streak,label);card.append(image,info);community.append(card);
+    }
+    $("mascotGroupCount").textContent=people.length+" "+(people.length===1?"hermano":"hermanos");
+  }
+};
+
 window.ESPERA_APPLY_HELP_REQUESTS=(requests,ownId)=>{
   const wrap=$('helpPanel'),list=$('helpRequestsList');
   if(!Array.isArray(requests))requests=[];
