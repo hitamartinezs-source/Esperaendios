@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v82";
+const CACHE_NAME = "espera-en-dios-static-v83";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,8 @@ const STATIC_ASSETS = [
   "./supabase-config.js",
   "./supabase-app.js",
   "./icons/icon.svg",
-  "./assets/mascota-espera.svg"
+  "./assets/mascota-espera.svg",
+  "./assets/mascota-principio.svg"
 ];
 
 self.addEventListener("install", (event) => {
