@@ -360,6 +360,7 @@
         const stage = lifeStage(stats.record);
         const card = make("article", "mascot-member-card");
         const stageMark = make("div", "mascot-member-stage-mark" + (stage === "Huevo" ? " is-egg" : ""));
+        stageMark.setAttribute("role", "img");
         stageMark.setAttribute("aria-label", "Etapa histórica: " + stage);
         stageMark.append(
           make("span", "", stage === "Huevo" ? "🥚" : "✧"),
