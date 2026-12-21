@@ -1555,6 +1555,81 @@ html[data-theme=dark] #view-mascota .mascot-coming-soon,html[data-theme=dark] #v
 @media(max-width:850px){#view-mascota .mascot-main-card{grid-template-columns:minmax(0,1fr) 220px}#view-mascota .mascot-main-art-wrap{min-height:250px}}
 @media(max-width:650px){#view-mascota .mascot-main-card{grid-template-columns:1fr;gap:4px}#view-mascota .mascot-main-copy h2{font-size:31px}#view-mascota .mascot-main-art-wrap{min-height:0;max-height:280px}#view-mascota .mascot-main-art{width:min(100%,260px);max-height:270px}#view-mascota .mascot-stage-track{grid-template-columns:repeat(2,minmax(0,1fr))}#view-mascota .mascot-community-grid{grid-template-columns:1fr}#view-mascota .mascot-section-heading{gap:8px}#view-mascota .mascot-section-heading h2{font-size:22px}}
 
+
+/* El reto de los 100 días */
+#view-mascota .mascot-record-chip{background:#f7f1e5;border-color:#e8dcc5;color:#6b542d}
+#view-mascota .mascot-record-panel{padding:15px 16px;border:1px solid #e8dfd1;border-radius:15px;background:#fbf8f2;margin:13px 0}
+#view-mascota .mascot-record-label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#526174;font-size:12px;font-weight:800;margin-bottom:10px}
+#view-mascota .mascot-record-label strong{font:23px/1 Georgia,serif;color:#98733a;font-variant-numeric:tabular-nums}
+#view-mascota .mascot-record-label small{font:700 11px/1 system-ui,sans-serif;color:#7a8490}
+#view-mascota .mascot-progress-track{height:11px;overflow:hidden;border-radius:99px;background:#e8e8e2}
+#view-mascota .mascot-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7aa6c9,#c4a16a);transition:width .25s ease}
+#view-mascota .mascot-next-milestone{padding:12px 14px;border:1px solid #dfe7ed;border-radius:13px;background:#f2f6f9;color:#315675;font-weight:800;font-size:13px;line-height:1.55}
+#view-mascota .mascot-spiritual-disclaimer{margin:10px 0 0;color:#7b7468;font-size:11px;line-height:1.6}
+#view-mascota .mascot-faith-card,#view-mascota .mascot-family-card{margin-top:15px}
+#view-mascota .mascot-faith-day{flex:0 0 auto;padding:8px 11px;border-radius:99px;background:#f4ead8;border:1px solid #e8d9bc;color:#80602d;font-size:11px;font-weight:900;letter-spacing:.5px}
+#view-mascota .mascot-faith-current{padding:17px;border-radius:16px;border:1px solid #e6dece;background:linear-gradient(135deg,#fcfaf5,#f4f7f8)}
+#view-mascota .mascot-faith-current-heading{margin-bottom:14px}
+#view-mascota .mascot-faith-current-heading>span{display:block;color:#a17c43;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+#view-mascota .mascot-faith-current-heading h3{margin:6px 0 0;color:#29425e;font:24px/1.2 Georgia,serif}
+#view-mascota .mascot-faith-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#view-mascota .mascot-faith-part{min-width:0;padding:13px;border:1px solid #e7e4dc;border-radius:13px;background:#fff}
+#view-mascota .mascot-faith-label{display:block;margin-bottom:8px;color:#98733a;font-size:9px;font-weight:900;letter-spacing:1.3px}
+#view-mascota .mascot-faith-part blockquote{margin:0;padding:0 0 0 10px;border-left:3px solid #c8a36d;color:#324b65;font:italic 16px/1.5 Georgia,serif}
+#view-mascota .mascot-faith-part blockquote p{margin:0}
+#view-mascota .mascot-faith-reference{margin:8px 0 0!important;color:#8b7654;font-size:11px;font-weight:800}
+#view-mascota .mascot-faith-part>p:not(.mascot-faith-reference){margin:0;color:#566273;font-size:12px;line-height:1.7}
+#view-mascota .mascot-faith-status{margin:12px 0 0;color:#8b7654;font-size:11px;font-weight:750}
+#view-mascota .mascot-all-milestones{margin-top:13px}
+#view-mascota .mascot-milestone-list{display:grid;gap:15px;margin-top:14px}
+#view-mascota .mascot-chapter{padding:13px;border:1px solid #e7e2d8;border-radius:14px;background:#fcfbf8}
+#view-mascota .mascot-chapter-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:9px}
+#view-mascota .mascot-chapter-heading h3{margin:0;color:#304c68;font:18px/1.2 Georgia,serif}
+#view-mascota .mascot-chapter-heading p{margin:4px 0 0;font-size:11px;line-height:1.45}
+#view-mascota .mascot-chapter-range{flex:0 0 auto;padding:5px 8px;border-radius:99px;background:#edf2f5;color:#58718a;font-size:10px;font-weight:850}
+#view-mascota .mascot-milestone-button{width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) 22px;gap:10px;align-items:center;text-align:left;padding:10px 9px;border:1px solid #e5e4de;border-radius:11px;background:#fff;color:#42566b;margin-top:7px;cursor:pointer}
+#view-mascota .mascot-milestone-button.is-unlocked{border-color:#d6e4d8;background:#f7fbf7}
+#view-mascota .mascot-milestone-button.is-locked{opacity:.82}
+#view-mascota .mascot-milestone-day{color:#98733a;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+#view-mascota .mascot-milestone-copy{min-width:0;display:grid;gap:3px}
+#view-mascota .mascot-milestone-copy strong{font-size:12px;line-height:1.4;color:#344a61}
+#view-mascota .mascot-milestone-copy small{font-size:10px;color:#78838d}
+#view-mascota .mascot-milestone-state{justify-self:end;color:#4f8a63;font-size:17px;font-weight:900}
+#view-mascota .mascot-milestone-button.is-locked .mascot-milestone-state{color:#a7a9a7}
+#view-mascota .mascot-family-summary{padding:10px 13px;border-radius:12px;background:#f4f6f7;color:#46627b;font-size:12px;font-weight:850}
+#view-mascota .mascot-family-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#view-mascota .mascot-family-branch{min-width:0;padding:12px;border:1px solid #e4e0d7;border-radius:14px;background:#fcfbf8}
+#view-mascota .mascot-family-branch-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;color:#304a63;font-size:12px}
+#view-mascota .mascot-family-branch-heading span{color:#98733a;font-size:10px;font-weight:800}
+#view-mascota .mascot-family-person{min-width:0;padding:11px;border:1px solid #dfe6eb;border-radius:12px;background:#fff}
+#view-mascota .mascot-family-person-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#view-mascota .mascot-family-person-identity{display:grid;gap:3px;min-width:0}
+#view-mascota .mascot-family-person-identity strong{font-size:12px;color:#314b65}
+#view-mascota .mascot-family-person-identity span{font-size:10px;color:#87909a}
+#view-mascota .mascot-family-stage{padding:5px 7px;border-radius:99px;background:#edf3f7;color:#44647e;font-size:10px;font-weight:850}
+#view-mascota .mascot-family-person-metrics{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+#view-mascota .mascot-family-person-metrics span{padding:5px 7px;border-radius:8px;background:#f5f5f1;color:#66717b;font-size:10px}
+#view-mascota .mascot-family-person-note{margin:0;color:#66717b;font-size:10px;line-height:1.5}
+#view-mascota .mascot-family-connector{text-align:center;color:#b18b52;font-size:17px;font-weight:900;line-height:1.6}
+#view-mascota .mascot-family-person.depth-1{margin-top:0;border-color:#e8dcc8;background:#fffdf9}
+#view-mascota .mascot-family-person.depth-2{border-color:#e4e0ed;background:#fbfaff}
+#view-mascota .mascot-family-person.depth-3,#view-mascota .mascot-family-person.depth-4{border-color:#dce7df;background:#f9fcf9}
+#view-mascota .mascot-family-rules{margin:11px 0 0;color:#697583;font-size:11px;line-height:1.65}
+html[data-theme=dark] #view-mascota .mascot-record-chip{background:#3a3740;border-color:#665a43;color:#eadbbd}
+html[data-theme=dark] #view-mascota .mascot-record-panel,html[data-theme=dark] #view-mascota .mascot-chapter{background:#263449;border-color:#526175}
+html[data-theme=dark] #view-mascota .mascot-record-label,html[data-theme=dark] #view-mascota .mascot-growth-explanation,html[data-theme=dark] #view-mascota .mascot-spiritual-disclaimer{color:#bec9d4}
+html[data-theme=dark] #view-mascota .mascot-record-label strong{color:#e6c58e}
+html[data-theme=dark] #view-mascota .mascot-progress-track{background:#465064}
+html[data-theme=dark] #view-mascota .mascot-next-milestone{background:#293b4e;border-color:#526a80;color:#e0eaf2}
+html[data-theme=dark] #view-mascota .mascot-faith-current{background:linear-gradient(135deg,#293448,#263c4b);border-color:#526175}
+html[data-theme=dark] #view-mascota .mascot-faith-current-heading h3,html[data-theme=dark] #view-mascota .mascot-chapter-heading h3,html[data-theme=dark] #view-mascota .mascot-milestone-copy strong,html[data-theme=dark] #view-mascota .mascot-family-person-identity strong{color:#e0eaf2}
+html[data-theme=dark] #view-mascota .mascot-faith-part,html[data-theme=dark] #view-mascota .mascot-milestone-button,html[data-theme=dark] #view-mascota .mascot-family-branch,html[data-theme=dark] #view-mascota .mascot-family-person{background:#28374b;border-color:#526175;color:#e0eaf2}
+html[data-theme=dark] #view-mascota .mascot-faith-part>p:not(.mascot-faith-reference),html[data-theme=dark] #view-mascota .mascot-faith-part blockquote,html[data-theme=dark] #view-mascota .mascot-family-person-note,html[data-theme=dark] #view-mascota .mascot-family-person-metrics span{color:#c3ced8}
+html[data-theme=dark] #view-mascota .mascot-family-person-metrics span,html[data-theme=dark] #view-mascota .mascot-family-summary{background:#334458}
+html[data-theme=dark] #view-mascota .mascot-family-summary,html[data-theme=dark] #view-mascota .mascot-family-rules{color:#c5d0da}
+@media(max-width:850px){#view-mascota .mascot-faith-parts{grid-template-columns:1fr 1fr}#view-mascota .mascot-faith-part:first-child{grid-column:1/-1}}
+@media(max-width:650px){#view-mascota .mascot-faith-parts,#view-mascota .mascot-family-tree{grid-template-columns:1fr}#view-mascota .mascot-faith-part:first-child{grid-column:auto}#view-mascota .mascot-record-label{align-items:flex-start}#view-mascota .mascot-milestone-button{grid-template-columns:50px minmax(0,1fr) 18px}#view-mascota .mascot-chapter-heading{flex-direction:column;gap:5px}}
+
 </style>
 </head>
 <body>
@@ -1779,9 +1854,9 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 </section>
 <section class="app-panel" id="view-mascota" role="tabpanel" aria-labelledby="tab-mascota" hidden>
  <div class="section-heading mascot-heading">
-  <span class="section-kicker">UN COMPAÑERO EN EL CAMINO</span>
-  <h1>Tu compañero</h1>
-  <p>Una pequeña criatura que te acompaña, celebra tus avances y te recuerda que nunca caminas solo.</p>
+  <span class="section-kicker">UN CAMINO DE FE Y PERSEVERANCIA</span>
+  <h1>El reto de los 100 días</h1>
+  <p>Tu compañero crece mientras tú recorres un camino de constancia. Cada hito quiere recordarte la Palabra de Dios, acercarte a Jesús y ayudarte a permanecer lejos de la tentación.</p>
  </div>
 
  <section class="mascot-main-card card" aria-labelledby="mascotTitle">
@@ -1794,7 +1869,11 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
      <strong id="mascotStreak">0</strong>
      <span>días de racha actual</span>
     </div>
-    <span class="mascot-stage-pill" id="mascotStage">Etapa: Principio</span>
+    <div class="mascot-streak-box mascot-record-chip">
+     <strong id="mascotRecord">0</strong>
+     <span>días de récord histórico</span>
+    </div>
+    <span class="mascot-stage-pill" id="mascotStage">Etapa histórica: Huevo</span>
    </div>
    <p class="mascot-streak-note" id="mascotStreakNote">Tu racha se actualizará con los registros de tu calendario.</p>
    <div class="mascot-faith-tags"><span>Azul celeste</span><span>Blanco</span><span>Luz dorada</span><span>✝ Cruz luminosa</span></div>
@@ -1806,21 +1885,46 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 
  <section class="card mascot-growth-card" aria-labelledby="mascotGrowthTitle">
   <div class="mascot-section-heading">
-   <div><span class="mascot-kicker">SU CAMINO DE CRECIMIENTO</span><h2 id="mascotGrowthTitle">Mi evolución</h2></div>
-   <span class="mascot-stage-pill" id="mascotCurrentStage">Principio</span>
+   <div><span class="mascot-kicker">EL RETO DE LOS 100 DÍAS</span><h2 id="mascotGrowthTitle">Un camino de crecimiento con Jesús</h2><p class="muted">Los hitos se desbloquean por la racha limpia, no por acumular actividades dentro de la aplicación.</p></div>
+   <span class="mascot-stage-pill" id="mascotCurrentStage">Huevo</span>
   </div>
-  <p class="mascot-growth-explanation">Tu compañero crecerá físicamente gracias a las rachas consecutivas sin caída que quedan registradas en el calendario. Una caída reinicia la racha actual, pero no elimina los logros ni los desbloqueos que ya hayas conseguido.</p>
-  <div class="mascot-stage-track" aria-label="Etapas previstas de evolución">
-   <div class="mascot-stage-step active" data-mascot-stage="principio"><span>01</span><strong>Principio</strong><small>Etapa inicial</small></div>
-   <div class="mascot-stage-step pending" data-mascot-stage="progreso"><span>02</span><strong>Progreso</strong><small>Por desbloquear</small></div>
-   <div class="mascot-stage-step pending" data-mascot-stage="constancia"><span>03</span><strong>Constancia</strong><small>Por desbloquear</small></div>
-   <div class="mascot-stage-step pending" data-mascot-stage="perseverancia"><span>04</span><strong>Perseverancia</strong><small>Forma definitiva</small></div>
+  <div class="mascot-record-panel">
+   <div class="mascot-record-label"><span>Récord histórico</span><strong><span id="mascotRecordMirror">0</span><small> / 100 días</small></strong></div>
+   <div class="mascot-progress-track" id="mascotProgressBar" role="progressbar" aria-label="Récord histórico del reto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mascotProgressFill"></span></div>
   </div>
-  <details class="mascot-evolution-details">
-   <summary>Ver cómo podrá evolucionar</summary>
-   <img class="mascot-evolution-art" src="./assets/mascota-espera.svg" alt="Vista conceptual de las cuatro etapas de evolución del compañero de Espera en Dios" loading="lazy">
+  <p class="mascot-growth-explanation">El récord conserva todos los hitos alcanzados. Si hay una caída, la racha actual y los contadores de crecimiento de la familia vuelven a cero, pero no se pierden nombres, etapas ni recompensas ya desbloqueadas. Los hitos anteriores no se vuelven a entregar: el siguiente desbloqueo exige superar el récord.</p>
+  <p class="mascot-next-milestone" id="mascotNextMilestone" aria-live="polite">El primer hito te espera.</p>
+  <p class="mascot-spiritual-disclaimer">La racha es una mecánica narrativa del reto; no mide la santidad, el valor de una persona ni el amor de Dios. Después de una caída, la misericordia de Dios siempre invita a levantarse.</p>
+ </section>
+
+ <section class="card mascot-faith-card" aria-labelledby="mascotFaithHeading">
+  <div class="mascot-section-heading">
+   <div><span class="mascot-kicker">LA PALABRA ILUMINA EL CAMINO</span><h2 id="mascotFaithHeading">Un encuentro con Dios en cada hito</h2><p class="muted">Cada acontecimiento une un pasaje bíblico, una enseñanza y una oración.</p></div>
+   <span class="mascot-faith-day" id="mascotFaithDay">HITO 0</span>
+  </div>
+  <article class="mascot-faith-current" id="mascotFaithCard" aria-live="polite">
+   <div class="mascot-faith-current-heading"><span id="mascotFaithType">VIDA</span><h3 id="mascotFaithTitle">La vida recibida como regalo</h3></div>
+   <div class="mascot-faith-parts">
+    <section class="mascot-faith-part"><span class="mascot-faith-label">LA PALABRA</span><blockquote><p id="mascotFaithVerse">«Dios creó al ser humano a su imagen.»</p></blockquote><p class="mascot-faith-reference" id="mascotFaithReference">Génesis 1, 27</p></section>
+    <section class="mascot-faith-part"><span class="mascot-faith-label">LA ENSEÑANZA</span><p id="mascotFaithLesson">La vida es un don recibido, no un premio que tengamos que ganarnos.</p></section>
+    <section class="mascot-faith-part"><span class="mascot-faith-label">LA ORACIÓN</span><p id="mascotFaithPrayer">Padre, gracias por el don de la vida. Amén.</p></section>
+   </div>
+   <p class="mascot-faith-status" id="mascotFaithStatus">La enseñanza del hito seleccionado.</p>
+  </article>
+  <details class="mascot-evolution-details mascot-all-milestones">
+   <summary>Explorar todos los hitos y sus enseñanzas</summary>
+   <div id="mascotMilestoneList" class="mascot-milestone-list"></div>
   </details>
-  <p class="muted mascot-threshold-note">Los días exactos necesarios para cada transformación se decidirán más adelante. La estructura de las cuatro etapas ya está preparada, pero no se han asignado umbrales todavía.</p>
+ </section>
+
+ <section class="card mascot-family-card" aria-labelledby="mascotFamilyTitle">
+  <div class="mascot-section-heading">
+   <div><span class="mascot-kicker">UNA HISTORIA QUE SE TRANSMITE</span><h2 id="mascotFamilyTitle">La familia y las generaciones</h2><p class="muted">Cada huevo inicia su propio contador y repite el mismo ciclo vital. Los descendientes aparecen cuando sus progenitores alcanzan los hitos de crecimiento.</p></div>
+  </div>
+  <p class="mascot-family-summary" id="mascotFamilySummary">El primer huevo aparecerá en el día 50.</p>
+  <div id="mascotFamilyTree" class="mascot-family-tree" aria-live="polite"><p class="muted">La familia aparecerá conforme se desbloqueen sus huevos.</p></div>
+  <p class="mascot-family-rules">Ciclo de cada huevo: día 0, huevo; día 3, nacimiento; día 6, bebé; día 12, niño; día 28, adolescente; día 38, joven; día 47, adulto y pareja; día 50, aparece su primer huevo. Este ciclo se repite en todas las generaciones.</p>
+  <p class="mascot-family-rules">En el recorrido inicial, el primer huevo aparece el día 50. Su contador llega a 47 el día 97 y a 50 el día 100: entonces aparece el huevo del primer nieto. El nacimiento de ese nieto, al romperse el huevo, corresponde al día 103.</p>
  </section>
 
  <section class="card mascot-community-card" aria-labelledby="mascotCommunityTitle">
@@ -2490,6 +2594,7 @@ function seasonFor(d){
 document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
 })();
 </script>
+<script src="./mascota-reto.js"></script>
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 <script>
