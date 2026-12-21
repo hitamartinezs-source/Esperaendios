@@ -1630,6 +1630,65 @@ html[data-theme=dark] #view-mascota .mascot-family-summary,html[data-theme=dark]
 @media(max-width:850px){#view-mascota .mascot-faith-parts{grid-template-columns:1fr 1fr}#view-mascota .mascot-faith-part:first-child{grid-column:1/-1}}
 @media(max-width:650px){#view-mascota .mascot-faith-parts,#view-mascota .mascot-family-tree{grid-template-columns:1fr}#view-mascota .mascot-faith-part:first-child{grid-column:auto}#view-mascota .mascot-record-label{align-items:flex-start}#view-mascota .mascot-milestone-button{grid-template-columns:50px minmax(0,1fr) 18px}#view-mascota .mascot-chapter-heading{flex-direction:column;gap:5px}}
 
+
+/* Identidad neutral hasta que se elija el universo visual definitivo. */
+#view-mascota .mascot-identity-placeholder{
+ width:min(100%,360px);min-height:260px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:12px;padding:24px;
+ border:1px dashed #c9d3d9;border-radius:22px;
+ background:radial-gradient(circle at 50% 35%,#fffdf7 0,#f1f3f1 72%,#e9edf0 100%);
+ color:#56687a;text-align:center
+}
+#view-mascota .mascot-identity-placeholder:before{
+ content:"";display:block;width:104px;height:104px;border-radius:50%;
+ border:1px solid #d9cba9;background:linear-gradient(145deg,#fffdf8,#eef1f1);
+ box-shadow:inset 0 0 0 9px #ffffff80,0 8px 26px #30445a12
+}
+#view-mascota .mascot-identity-placeholder>span{
+ color:#8a7959;font-size:9px;font-weight:850;letter-spacing:2px
+}
+#view-mascota .mascot-identity-placeholder>strong{
+ color:#2d4966;font:28px/1.1 Georgia,serif
+}
+#view-mascota .mascot-identity-placeholder>small{
+ max-width:245px;color:#77818a;font-size:11px;line-height:1.55
+}
+#view-mascota .mascot-member-stage-mark{
+ width:58px;height:58px;flex:0 0 58px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px;border:1px solid #dce3e6;
+ border-radius:13px;background:linear-gradient(145deg,#f9fbfa,#eaf0f3);color:#516a7c
+}
+#view-mascota .mascot-member-stage-mark>span{font-size:23px;line-height:1}
+#view-mascota .mascot-member-stage-mark>small{
+ max-width:54px;color:#5e7180;font-size:7px;line-height:1.05;font-weight:850;
+ text-transform:uppercase;text-align:center
+}
+#view-mascota .mascot-member-stage-mark.is-egg{
+ border-color:#e5d5b2;background:linear-gradient(145deg,#fffdf7,#f3ead7)
+}
+#view-mascota .mascot-member-stage-mark.is-egg>small{color:#8e6e3c}
+#view-mascota .mascot-member-info .mascot-member-choice{
+ color:#8b7959;font-size:9px;font-weight:800
+}
+html[data-theme=dark] #view-mascota .mascot-identity-placeholder{
+ background:radial-gradient(circle at 50% 35%,#303e4d 0,#253242 72%,#202c3b 100%);
+ border-color:#526276;color:#dce4ec
+}
+html[data-theme=dark] #view-mascota .mascot-identity-placeholder:before{
+ border-color:#786b4f;background:linear-gradient(145deg,#354252,#263447);
+ box-shadow:inset 0 0 0 9px #ffffff0a,0 8px 26px #0002
+}
+html[data-theme=dark] #view-mascota .mascot-identity-placeholder>strong{color:#e2eaf1}
+html[data-theme=dark] #view-mascota .mascot-identity-placeholder>small{color:#b5c0ca}
+html[data-theme=dark] #view-mascota .mascot-member-stage-mark{
+ background:linear-gradient(145deg,#354355,#29374a);border-color:#526276
+}
+html[data-theme=dark] #view-mascota .mascot-member-stage-mark>small{color:#d4dde6}
+html[data-theme=dark] #view-mascota .mascot-member-stage-mark.is-egg{
+ background:linear-gradient(145deg,#4a4336,#363448);border-color:#82704e
+}
+html[data-theme=dark] #view-mascota .mascot-member-stage-mark.is-egg>small{color:#f0d7a5}
+
 </style>
 </head>
 <body>
@@ -1856,7 +1915,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
  <div class="section-heading mascot-heading">
   <span class="section-kicker">UN CAMINO DE FE Y PERSEVERANCIA</span>
   <h1>El reto de los 100 días</h1>
-  <p>Tu compañero crece mientras tú recorres un camino de constancia. Cada hito quiere recordarte la Palabra de Dios, acercarte a Jesús y ayudarte a permanecer lejos de la tentación.</p>
+  <p>Cada hermano tendrá un compañero propio. La elección será única y definitiva, aunque las mascotas podrán ser distintas; todos compartirán las mismas reglas de crecimiento y evolución.</p>
  </div>
 
  <section class="mascot-main-card card" aria-labelledby="mascotTitle">
@@ -1876,10 +1935,14 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
     <span class="mascot-stage-pill" id="mascotStage">Etapa histórica: Huevo</span>
    </div>
    <p class="mascot-streak-note" id="mascotStreakNote">Tu racha se actualizará con los registros de tu calendario.</p>
-   <div class="mascot-faith-tags"><span>Azul celeste</span><span>Blanco</span><span>Luz dorada</span><span>✝ Cruz luminosa</span></div>
+   <div class="mascot-faith-tags"><span>Elección única y definitiva</span><span>Evolución individual</span><span>Familia propia</span></div>
   </div>
   <div class="mascot-main-art-wrap">
-   <img id="mascotOwnImage" class="mascot-main-art" src="./assets/mascota-principio.svg" alt="Tu compañero fantástico, pequeño y alegre, de colores azul celeste y blanco, con una cruz dorada luminosa en el pecho" loading="lazy">
+   <div class="mascot-identity-placeholder" aria-live="polite">
+    <span>IDENTIDAD DEL COMPAÑERO</span>
+    <strong id="mascotOwnPlaceholderStage">Huevo</strong>
+    <small id="mascotOwnChoiceStatus">La elección se realizará cuando terminemos de diseñar el sistema.</small>
+   </div>
   </div>
  </section>
 
@@ -1934,7 +1997,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 
  <section class="card mascot-community-card" aria-labelledby="mascotCommunityTitle">
   <div class="mascot-section-heading">
-   <div><span class="mascot-kicker">CAMINAMOS JUNTOS</span><h2 id="mascotCommunityTitle">Los compañeros del grupo</h2><p class="muted">Cada hermano tiene el suyo. Todos podemos ver cómo vamos creciendo, sin rankings ni comparaciones.</p></div>
+   <div><span class="mascot-kicker">CAMINAMOS JUNTOS</span><h2 id="mascotCommunityTitle">Los compañeros del grupo</h2><p class="muted">Cada hermano tendrá una identidad propia y una evolución independiente. La elección será definitiva; todos podremos ver el progreso sin rankings ni comparaciones.</p></div>
    <span class="mascot-group-count" id="mascotGroupCount">10 hermanos</span>
   </div>
   <div id="mascotCommunityList" class="mascot-community-grid" aria-live="polite"><p class="muted">Cargando los compañeros del grupo…</p></div>
