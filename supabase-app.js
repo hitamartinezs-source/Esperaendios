@@ -43,10 +43,12 @@ function refreshCalendar() {
   const ownEntries = entries.filter(e=>e.user_id===selectedMemberId);
   const marks = Object.fromEntries(ownEntries.map(e=>[dateKey(e.entry_date),e.had_fall?"fall":"clear"]));
   window.ESPERA_APPLY_REMOTE_MARKS?.(marks, selectedMemberId, user.id, selected?.display_name || "");
-  window.ESPERA_APPLY_GROUP_OVERVIEW?.(approved.map(m=>({
+  const groupSummaries = approved.map(m=>({
     id:m.id, displayName:m.display_name,
     statuses:Object.fromEntries(entries.filter(e=>e.user_id===m.id).map(e=>[dateKey(e.entry_date),e.had_fall?"fall":"clear"]))
-  })));
+  }));
+  window.ESPERA_APPLY_GROUP_OVERVIEW?.(groupSummaries);
+  window.ESPERA_APPLY_MASCOT_DATA?.(groupSummaries,user.id);
 }
 function refreshHelp() {
   const active = helpRequests.map(r=>({
