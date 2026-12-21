@@ -295,6 +295,8 @@
       $("mascotRecord").textContent = "0";
       if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = "0";
       $("mascotStreakNote").textContent = "Todavía no se han podido cargar tus registros del calendario.";
+      if ($("mascotOwnPlaceholderStage")) $("mascotOwnPlaceholderStage").textContent = "Huevo";
+      if ($("mascotOwnChoiceStatus")) $("mascotOwnChoiceStatus").textContent = "La elección de tu compañero se abrirá al finalizar el diseño.";
       if (community) community.textContent = "Todavía no se ha podido cargar la comunidad.";
       renderFaith(MILESTONES[0], true);
       return;
@@ -312,6 +314,14 @@
     if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = String(analysis.record);
     $("mascotStage").textContent = "Etapa histórica: " + (analysis.record >= 100 ? "Legado familiar" : stage);
     $("mascotCurrentStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage;
+    if ($("mascotOwnPlaceholderStage")) {
+      $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage;
+    }
+    if ($("mascotOwnChoiceStatus")) {
+      $("mascotOwnChoiceStatus").textContent = own.companionChoice
+        ? "Tu compañero está elegido y su identidad ya no se podrá cambiar."
+        : "Todavía no has elegido tu compañero. La elección se abrirá al finalizar el diseño.";
+    }
 
     const progressFill = $("mascotProgressFill");
     if (progressFill) progressFill.style.width = Math.min(100, analysis.record) + "%";
@@ -347,18 +357,22 @@
       const ordered = [own, ...people.filter(person => person.id !== ownId)];
       for (const person of ordered) {
         const stats = analyseCalendar(person.statuses || {});
+        const stage = lifeStage(stats.record);
         const card = make("article", "mascot-member-card");
-        const image = document.createElement("img");
-        image.src = "./assets/mascota-principio.svg";
-        image.alt = "Compañero de " + (person.displayName || "un hermano");
-        image.loading = "lazy";
+        const stageMark = make("div", "mascot-member-stage-mark" + (stage === "Huevo" ? " is-egg" : ""));
+        stageMark.setAttribute("aria-label", "Etapa histórica: " + stage);
+        stageMark.append(
+          make("span", "", stage === "Huevo" ? "🥚" : "✧"),
+          make("small", "", stage)
+        );
         const info = make("div", "mascot-member-info");
         info.append(
           make("strong", "", (person.displayName || "Miembro") + (person.id === ownId ? " · Tú" : "")),
           make("span", "", stats.current + " " + (stats.current === 1 ? "día" : "días") + " de racha actual"),
-          make("small", "", "Récord: " + stats.record + " días · " + Math.min(100, stats.record) + "% del reto")
+          make("small", "", "Récord: " + stats.record + " días · " + Math.min(100, stats.record) + "% del reto"),
+          make("span", "mascot-member-choice", person.companionChoice ? "Elección registrada" : "Compañero por elegir")
         );
-        card.append(image, info);
+        card.append(stageMark, info);
         community.append(card);
       }
       $("mascotGroupCount").textContent = people.length + " " + (people.length === 1 ? "hermano" : "hermanos");
