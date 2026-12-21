@@ -2103,7 +2103,13 @@ function getStats(source){
     let cursor=latest;
     while(source[cursor]==='clear'){streak++;cursor=shiftKey(cursor,-1)}
   }
-  return {falls:falls.length,clears:clears.length,latest,lastFall,streak};
+  let record=0,run=0,previous=null;
+  for(const [date,value] of entries){
+    if(value!=='clear'){run=0;previous=date;continue;}
+    run=previous&&shiftKey(previous,1)===date?run+1:1;
+    record=Math.max(record,run);previous=date;
+  }
+  return {falls:falls.length,clears:clears.length,latest,lastFall,streak,record};
 }
 function renderStats(){
   const stats=getStats(statuses);
@@ -2254,22 +2260,19 @@ window.ESPERA_APPLY_GROUP_OVERVIEW=entries=>{
   }
 };
 /* Datos de mascotas: comparte las rachas del calendario sin crear un segundo contador. */
-const MASCOT_STAGE_DAYS = Object.freeze({
-  progreso: null,
-  constancia: null,
-  perseverancia: null
-});
 const MASCOT_STAGES = [
-  {id:"principio",label:"Principio"},
-  {id:"progreso",label:"Progreso"},
-  {id:"constancia",label:"Constancia"},
-  {id:"perseverancia",label:"Perseverancia"}
+  {id:"huevo",label:"Huevo",minimum:0},
+  {id:"nacimiento",label:"Recién nacido",minimum:3},
+  {id:"bebe",label:"Bebé",minimum:6},
+  {id:"nino",label:"Niño",minimum:12},
+  {id:"adolescente",label:"Adolescente",minimum:28},
+  {id:"joven",label:"Joven",minimum:38},
+  {id:"adulto",label:"Adulto",minimum:47}
 ];
-function getMascotStage(streak){
+function getMascotStage(days){
   let current=MASCOT_STAGES[0];
-  for(const stage of MASCOT_STAGES.slice(1)){
-    const threshold=MASCOT_STAGE_DAYS[stage.id];
-    if(Number.isInteger(threshold)&&streak>=threshold)current=stage;
+  for(const stage of MASCOT_STAGES){
+    if(days>=stage.minimum)current=stage;
   }
   return current;
 }
@@ -2281,15 +2284,22 @@ window.ESPERA_APPLY_MASCOT_DATA=(people,ownId)=>{
     $("mascotMemberName").textContent="hermano";
     $("mascotStreak").textContent="0";
     $("mascotStreakNote").textContent="Todavía no se han podido cargar tus registros del calendario.";
+    if($("mascotOwnPlaceholderStage"))$("mascotOwnPlaceholderStage").textContent="Huevo";
+    if($("mascotOwnChoiceStatus"))$("mascotOwnChoiceStatus").textContent="La elección de tu compañero se abrirá al finalizar el diseño.";
     if(community)community.innerHTML='<p class="muted">Todavía no se ha podido cargar la comunidad.</p>';
     return;
   }
   const ownStats=getStats(own.statuses||{});
-  const stage=getMascotStage(ownStats.streak);
+  const stage=getMascotStage(ownStats.record);
   $("mascotMemberName").textContent=own.displayName||"hermano";
   $("mascotStreak").textContent=String(ownStats.streak);
-  $("mascotStage").textContent="Etapa: "+stage.label;
+  $("mascotRecord").textContent=String(ownStats.record);
+  $("mascotStage").textContent="Etapa histórica: "+stage.label;
   $("mascotCurrentStage").textContent=stage.label;
+  if($("mascotOwnPlaceholderStage"))$("mascotOwnPlaceholderStage").textContent=stage.label;
+  if($("mascotOwnChoiceStatus"))$("mascotOwnChoiceStatus").textContent=own.companionChoice
+    ?"Tu compañero está elegido y su identidad ya no se podrá cambiar."
+    :"Todavía no has elegido tu compañero. La elección se abrirá al finalizar el diseño.";
   document.querySelectorAll("[data-mascot-stage]").forEach(step=>{
     const active=step.dataset.mascotStage===stage.id;
     step.classList.toggle("active",active);
@@ -2313,14 +2323,19 @@ window.ESPERA_APPLY_MASCOT_DATA=(people,ownId)=>{
     const ordered=[own,...people.filter(person=>person.id!==ownId)];
     for(const person of ordered){
       const summary=getStats(person.statuses||{});
-      const personStage=getMascotStage(summary.streak);
+      const personStage=getMascotStage(summary.record);
       const card=document.createElement("article");card.className="mascot-member-card";
-      const image=document.createElement("img");image.src="./assets/mascota-principio.svg";image.alt="Compañero de "+(person.displayName||"un hermano");image.loading="lazy";
+      const stageMark=document.createElement("div");stageMark.className="mascot-member-stage-mark"+(personStage.id==="huevo"?" is-egg":"");
+      stageMark.setAttribute("role","img");stageMark.setAttribute("aria-label","Etapa histórica: "+personStage.label);
+      const symbol=document.createElement("span");symbol.textContent=personStage.id==="huevo"?"🥚":"✧";
+      const stageLabel=document.createElement("small");stageLabel.textContent=personStage.label;
+      stageMark.append(symbol,stageLabel);
       const info=document.createElement("div");info.className="mascot-member-info";
       const name=document.createElement("strong");name.textContent=(person.displayName||"Miembro")+(person.id===ownId?" · Tú":"");
       const streak=document.createElement("span");streak.textContent=summary.streak+" "+(summary.streak===1?"día":"días")+" de racha actual";
-      const label=document.createElement("small");label.textContent="Etapa: "+personStage.label;
-      info.append(name,streak,label);card.append(image,info);community.append(card);
+      const label=document.createElement("small");label.textContent="Récord: "+summary.record+" días · "+Math.min(100,summary.record)+"% del reto";
+      const choice=document.createElement("span");choice.className="mascot-member-choice";choice.textContent=person.companionChoice?"Elección registrada":"Compañero por elegir";
+      info.append(name,streak,label,choice);card.append(stageMark,info);community.append(card);
     }
     $("mascotGroupCount").textContent=people.length+" "+(people.length===1?"hermano":"hermanos");
   }
