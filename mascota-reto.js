@@ -119,14 +119,56 @@
     return { recordAge, currentAge, child };
   }
 
-  function lifeStage(age) {
-    if (age >= 47) return "Adulto";
-    if (age >= 38) return "Joven";
-    if (age >= 28) return "Adolescente";
-    if (age >= 12) return "Niño";
-    if (age >= 6) return "Bebé";
-    if (age >= 3) return "Recién nacido";
-    return "Huevo";
+  const LIFE_STAGES = Object.freeze([
+    { id: "huevo", label: "Huevo", day: 0 },
+    { id: "nacimiento", label: "Recién nacido", day: 3 },
+    { id: "bebe", label: "Bebé", day: 6 },
+    { id: "nino", label: "Niño", day: 12 },
+    { id: "adolescente", label: "Adolescente", day: 28 },
+    { id: "joven", label: "Joven", day: 38 },
+    { id: "adulto", label: "Adulto", day: 47 }
+  ]);
+
+  function stageForAge(age) {
+    let current = LIFE_STAGES[0];
+    for (const stage of LIFE_STAGES) {
+      if (age >= stage.day) current = stage;
+    }
+    return current;
+  }
+
+  function renderEvolution(analysis) {
+    const list = $("mascotEvolutionStages");
+    const progressText = $("mascotEvolutionProgress");
+    const progressFill = $("mascotEvolutionProgressFill");
+    const progressBar = $("mascotEvolutionProgressBar");
+    if (!list) return;
+
+    list.replaceChildren();
+    const currentStage = stageForAge(analysis.record);
+    const nextStage = LIFE_STAGES.find(stage => stage.day > analysis.record);
+    for (const stage of LIFE_STAGES) {
+      const reached = analysis.record >= stage.day;
+      const item = make("article", "mascot-stage-step" + (reached ? " is-reached" : ""));
+      item.append(
+        make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1)),
+        make("strong", "", stage.label),
+        make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Se desbloquea en el día " + stage.day)
+      );
+      list.append(item);
+    }
+
+    if (nextStage) {
+      const percent = Math.min(100, Math.round((analysis.current / nextStage.day) * 100));
+      if (progressText) progressText.textContent = "Tu racha actual: " + analysis.current + " de " + nextStage.day + " días para alcanzar " + nextStage.label.toLowerCase() + ".";
+      if (progressFill) progressFill.style.width = percent + "%";
+      if (progressBar) progressBar.setAttribute("aria-valuenow", String(percent));
+    } else {
+      if (progressText) progressText.textContent = "Has desbloqueado todas las etapas de la primera generación. Tu historia continúa en la familia.";
+      if (progressFill) progressFill.style.width = "100%";
+      if (progressBar) progressBar.setAttribute("aria-valuenow", "100");
+    }
+    return currentStage;
   }
 
   function isMilestoneUnlocked(milestone, analysis, firstbornProgress) {
@@ -306,16 +348,16 @@
     const firstEggEvent = findSpawnEvent(analysis.runs, ROOT_EGGS[0].day);
     const firstbornProgress = firstEggEvent ? personProgress(firstEggEvent, analysis) : null;
     const firstBornHasPartner = Boolean(firstbornProgress && firstbornProgress.recordAge >= 47);
-    const stage = lifeStage(analysis.record);
+    const stage = stageForAge(analysis.record);
 
     $("mascotMemberName").textContent = own.displayName || "hermano";
     $("mascotStreak").textContent = String(analysis.current);
     $("mascotRecord").textContent = String(analysis.record);
     if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = String(analysis.record);
-    $("mascotStage").textContent = "Etapa histórica: " + (analysis.record >= 100 ? "Legado familiar" : stage);
-    $("mascotCurrentStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage;
+    $("mascotStage").textContent = "Etapa histórica: " + (analysis.record >= 100 ? "Legado familiar" : stage.label);
+    $("mascotCurrentStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage.label;
     if ($("mascotOwnPlaceholderStage")) {
-      $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage;
+      $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage.label;
     }
     if ($("mascotOwnChoiceStatus")) {
       $("mascotOwnChoiceStatus").textContent = own.companionChoice
@@ -349,6 +391,7 @@
     const unlocked = MILESTONES.filter(item => isMilestoneUnlocked(item, analysis, firstbornProgress));
     const selected = unlocked.length ? unlocked[unlocked.length - 1] : MILESTONES[0];
     renderFaith(selected, true);
+    renderEvolution(analysis);
     renderMilestoneCatalogue(analysis, firstbornProgress);
     renderFamily(analysis);
 
@@ -357,7 +400,7 @@
       const ordered = [own, ...people.filter(person => person.id !== ownId)];
       for (const person of ordered) {
         const stats = analyseCalendar(person.statuses || {});
-        const stage = lifeStage(stats.record);
+        const stage = stageForAge(stats.record).label;
         const card = make("article", "mascot-member-card");
         const stageMark = make("div", "mascot-member-stage-mark" + (stage === "Huevo" ? " is-egg" : ""));
         stageMark.setAttribute("role", "img");
