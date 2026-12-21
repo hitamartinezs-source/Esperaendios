@@ -293,6 +293,7 @@
       $("mascotMemberName").textContent = "hermano";
       $("mascotStreak").textContent = "0";
       $("mascotRecord").textContent = "0";
+      if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = "0";
       $("mascotStreakNote").textContent = "Todavía no se han podido cargar tus registros del calendario.";
       if (community) community.textContent = "Todavía no se ha podido cargar la comunidad.";
       renderFaith(MILESTONES[0], true);
@@ -308,6 +309,7 @@
     $("mascotMemberName").textContent = own.displayName || "hermano";
     $("mascotStreak").textContent = String(analysis.current);
     $("mascotRecord").textContent = String(analysis.record);
+    if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = String(analysis.record);
     $("mascotStage").textContent = "Etapa histórica: " + (analysis.record >= 100 ? "Legado familiar" : stage);
     $("mascotCurrentStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage;
 
