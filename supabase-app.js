@@ -461,6 +461,17 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("focus",refreshDailyContentIfNewDay);
 
+window.ESPERA_SAVE_COMPANION = async (companionId) => {
+  if (!user?.id || profile?.status !== "approved") throw new Error("Debes tener la sesión iniciada y estar aprobado.");
+  const allowed = ["leon","cordero","paloma","ciervo","zorro","osito","buho","erizo","conejo","tortuga","potro","pinguino","pequeno-pastor","burrito-jerusalen","animal-arca","pez-jonas","oveja-rebano","mensajero-dios","pequeno-peregrino","cordero-alianza","lucero","guardian-camino","esperin","dragon","caballerito","nube","habitante-jardin","semillita","estrellita-guardiana","caminante","ornitorrinco"];
+  if (!allowed.includes(companionId)) throw new Error("La mascota seleccionada no es válida.");
+  if (companionChoices.some(choice => choice.user_id === user.id)) throw new Error("Ya tienes una mascota asignada; la elección es definitiva.");
+  if (companionChoices.some(choice => choice.companion_id === companionId)) throw new Error("Otro hermano acaba de elegir esa mascota. Escoge otra disponible.");
+  const {data,error}=await supabase.from("companion_choices").insert({user_id:user.id,companion_id:companionId}).select("user_id,companion_id,selected_at").single();
+  if(error) throw new Error(error.code === "23505" ? "Esa mascota ya ha sido elegida. Escoge otra disponible." : error.message);
+  companionChoices=[...companionChoices,data];
+  refreshCalendar();
+};
 async function loadGroup(){
   const p=await supabase.from("profiles").select("id,display_name,status,role,created_at");
   if(p.error)throw p.error;
