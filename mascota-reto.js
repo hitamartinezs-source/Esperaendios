@@ -363,46 +363,32 @@
     return labels[Math.min(generation - 2, labels.length - 1)];
   }
 
-  function renderFamily(analysis) {
-    const list = $("mascotFamilyTree");
-    const summary = $("mascotFamilySummary");
-    if (!list || !summary) return;
-    list.replaceChildren();
+  function attachFamilyIds(person, ownerId, branchDay, depth = 1, branchLabel = "") {
+    if (!person) return;
+    person.id = "family:" + ownerId + ":" + branchDay + ":g" + depth;
+    person.branchLabel = branchLabel;
+    if (person.descendant) attachFamilyIds(person.descendant, ownerId, branchDay, depth + 1, branchLabel);
+  }
 
+  function renderFamily(analysis, own, companion) {
     const branches = [];
     for (const egg of ROOT_EGGS) {
       const spawn = findSpawnEvent(analysis.runs, egg.day);
-      if (spawn) branches.push({ egg, person: buildPerson(spawn, egg.name, 1, analysis) });
+      if (spawn) {
+        const person = buildPerson(spawn, egg.name, 1, analysis);
+        attachFamilyIds(person, own.id, egg.day, 1, egg.name);
+        branches.push({ egg, person });
+      }
     }
-
-    const descendantCount = countDescendants(branches.map(branch => branch.person));
     const latestEntry = analysis.entries.length ? analysis.entries[analysis.entries.length - 1] : null;
-    const latestWasFall = Boolean(latestEntry && latestEntry[1] === "fall");
-    const familySummary = branches.length
-      ? branches.length + " de 7 hijos han aparecido · " + descendantCount + " descendientes posteriores en sus propias ramas"
-      : "La primera generación comenzará con el primer huevo del día 50.";
-    summary.textContent = familySummary;
-
-    // La caída reinicia el contador de crecimiento, pero el árbol se calcula
-    // con todas las rachas históricas: no se eliminan vínculos ni hitos.
-    if (latestWasFall) {
-      const resetNote = make("p", "mascot-family-reset-note",
-        "La última marca es una caída. El crecimiento actual vuelve a empezar desde cero; se conservan las parejas, los hijos, las generaciones, las etapas históricas y los hitos ya alcanzados.");
-      list.append(resetNote);
-    }
-
-    if (!branches.length) {
-      list.append(make("p", "muted mascot-family-empty", "El primer huevo aparecerá al alcanzar 50 días consecutivos sin caída. Cada hijo tendrá su propio contador y repetirá el mismo ciclo vital."));
-      return;
-    }
-
-    for (const branch of branches) {
-      const wrapper = make("section", "mascot-family-branch");
-      const heading = make("div", "mascot-family-branch-heading");
-      heading.append(make("strong", "", branch.egg.name), make("span", "", "Hito de llegada: día " + branch.egg.day));
-      wrapper.append(heading, renderFamilyPerson(branch.person));
-      list.append(wrapper);
-    }
+    window.ESPERA_FAMILY_UI?.render({
+      owner: { id: own.id, name: own.displayName || "Tu compañero",
+        companionId: companion?.id || null, companionLabel: companion?.label || "Tu compañero",
+        currentAge: analysis.current, recordAge: analysis.record,
+        stage: stageForAge(analysis.record).label, generation: 0, isOwner: true,
+        child: branches.length > 0 },
+      branches, latestWasFall: Boolean(latestEntry && latestEntry[1] === "fall")
+    });
   }
 
   function countDescendants(persons) {
@@ -623,7 +609,7 @@
     renderFaith(selected, true);
     renderEvolution(analysis, companionFor(own));
     renderMilestoneCatalogue(analysis, firstbornProgress);
-    renderFamily(analysis);
+    renderFamily(analysis, own, ownCompanion);
 
     if (community) {
       community.replaceChildren();
