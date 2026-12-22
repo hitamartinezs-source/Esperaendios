@@ -1716,6 +1716,19 @@ html[data-theme=dark] #view-mascota .mascot-evolution-stages .mascot-stage-step.
 /* Identidad de mascotas mientras llegan las ilustraciones individuales. */
 .mascot-member-companion{display:block;font-weight:750;color:var(--green2);margin:3px 0}
 html[data-theme=dark] .mascot-member-companion{color:#d9bd8c}
+
+/* Ficha de identidad y evolución visual provisional de cada compañero. */
+#view-mascota .mascot-identity-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;min-height:250px;width:100%;max-width:330px;padding:24px;border:1px dashed #b7c5d1;border-radius:24px;background:radial-gradient(circle at 50% 35%,#fff 0%,#f0f3f5 72%)}
+#view-mascota .mascot-identity-symbol{font-size:76px;line-height:1.2;filter:drop-shadow(0 8px 8px #25364a20)}
+#view-mascota #mascotOwnCompanionName{font:700 19px Georgia,serif;color:#294b70}
+#view-mascota .mascot-evolution-identity{font-size:12px;color:#68798a;font-weight:700;margin:8px 0}
+#view-mascota .mascot-stage-symbol{font-size:25px;line-height:1.2}
+#view-mascota .mascot-evolution-stages .mascot-stage-step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px}
+#view-mascota .mascot-evolution-stages .mascot-stage-step strong{font-size:13px}
+#view-mascota .mascot-evolution-stages .mascot-stage-step small{line-height:1.4}
+html[data-theme=dark] #view-mascota .mascot-identity-placeholder{background:#263447;border-color:#53677e}
+html[data-theme=dark] #view-mascota #mascotOwnCompanionName{color:#dbe8f5}
+html[data-theme=dark] #view-mascota .mascot-evolution-identity{color:#b6c1cb}
 </style>
 </head>
 <body>
@@ -1967,7 +1980,9 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   <div class="mascot-main-art-wrap">
    <div class="mascot-identity-placeholder" aria-live="polite">
     <span>IDENTIDAD DEL COMPAÑERO</span>
+    <span class="mascot-identity-symbol" id="mascotOwnSymbol" aria-hidden="true">🥚</span>
     <strong id="mascotOwnPlaceholderStage">Huevo</strong>
+    <strong id="mascotOwnCompanionName">Compañero por elegir</strong>
     <small id="mascotOwnChoiceStatus">La elección se realizará cuando terminemos de diseñar el sistema.</small>
    </div>
   </div>
@@ -1987,6 +2002,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
    <div class="mascot-evolution-current-heading"><strong>Progreso hacia la próxima etapa</strong><span id="mascotEvolutionProgress">Tu racha actual: 0 días.</span></div>
    <div class="mascot-progress-track" id="mascotEvolutionProgressBar" role="progressbar" aria-label="Progreso de la racha actual hacia la próxima etapa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="mascotEvolutionProgressFill"></span></div>
   </div>
+  <p class="mascot-evolution-identity" id="mascotEvolutionIdentity">La evolución se adaptará a la mascota elegida.</p>
   <div class="mascot-evolution-stages" id="mascotEvolutionStages" aria-live="polite"></div>
   <p class="mascot-next-milestone" id="mascotNextMilestone" aria-live="polite">El primer hito te espera.</p>
   <p class="mascot-spiritual-disclaimer">La racha es una mecánica narrativa del reto; no mide la santidad, el valor de una persona ni el amor de Dios. Después de una caída, la misericordia de Dios siempre invita a levantarse.</p>
