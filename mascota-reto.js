@@ -505,6 +505,7 @@
     const community = $("mascotCommunityList");
 
     if (!own) {
+      window.ESPERA_VIRTUAL_MASCOT?.clear();
       $("mascotMemberName").textContent = "hermano";
       $("mascotStreak").textContent = "0";
       $("mascotRecord").textContent = "0";
@@ -573,6 +574,16 @@
       ownArt.hidden = !ownCompanion;
       setCompanionImage(ownArt, ownCompanion, analysis.record, "mascot-own-image", ownCompanion ? ownCompanion.label + " · " + stage.label : "");
     }
+    const virtualMascotReady = window.ESPERA_VIRTUAL_MASCOT?.render({
+      personId: own.id,
+      companionId: ownCompanion?.id || null,
+      companionLabel: ownCompanion?.label || "",
+      stageId: stage.id,
+      stageLabel: stage.label,
+      recordAge: analysis.record,
+      currentAge: analysis.current
+    }) === true;
+    if (ownArt && virtualMascotReady) ownArt.hidden = true;
 
     if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = ownCompanion ? ownCompanion.label : "Compañero por elegir";
     if ($("mascotOwnChoiceStatus")) {
