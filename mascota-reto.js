@@ -369,6 +369,8 @@
       if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = "0";
       $("mascotStreakNote").textContent = "Todavía no se han podido cargar tus registros del calendario.";
       if ($("mascotOwnPlaceholderStage")) $("mascotOwnPlaceholderStage").textContent = "Huevo";
+      if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = "🥚";
+      if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = "Compañero por elegir";
       if ($("mascotOwnChoiceStatus")) $("mascotOwnChoiceStatus").textContent = "La elección de tu compañero se abrirá al finalizar el diseño.";
       if (community) community.textContent = "Todavía no se ha podido cargar la comunidad.";
       renderFaith(MILESTONES[0], true);
@@ -390,6 +392,9 @@
     if ($("mascotOwnPlaceholderStage")) {
       $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage.label;
     }
+    const ownCompanion = companionFor(own);
+    if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = ownCompanion ? ownCompanion.symbol : "🥚";
+    if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = ownCompanion ? ownCompanion.label : "Compañero por elegir";
     if ($("mascotOwnChoiceStatus")) {
       const companion = companionFor(own);
       $("mascotOwnChoiceStatus").textContent = companion
