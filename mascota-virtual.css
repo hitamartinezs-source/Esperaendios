@@ -89,5 +89,4 @@ html[data-theme=dark] .mascot-virtual-customize-copy small{color:#aab8c5}
 #view-mascota:not(.active) .mascot-virtual-svg *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){
   .ev-character,.ev-eyes,.ev-play-orb,.ev-orb-halo,.ev-stage-egg{animation:none!important}
-  .mascot-virtual-stage[data-stage] .ev-character{scale:1}
 }
