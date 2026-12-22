@@ -417,6 +417,88 @@
     return total;
   }
 
+  const STAGE_ORDER = LIFE_STAGES.map(stage => stage.id);
+  function revealNewStage(person, companion, stage, age) {
+    if (!person || !companion || !stage || typeof window === "undefined") return;
+    const key = "espera-mascot-stage-" + person.id;
+    let previous = null;
+    try { previous = localStorage.getItem(key); } catch (_) {}
+    try { localStorage.setItem(key, stage.id); } catch (_) {}
+    if (!previous || previous === stage.id) return;
+    const oldIndex = STAGE_ORDER.indexOf(previous);
+    const newIndex = STAGE_ORDER.indexOf(stage.id);
+    if (oldIndex < 0 || newIndex <= oldIndex || document.getElementById("mascotStageReveal")) return;
+
+    let style = document.getElementById("mascotStageRevealStyles");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "mascotStageRevealStyles";
+      style.textContent = `
+        .mascot-reveal-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(12,18,31,.88);backdrop-filter:blur(12px);animation:mascotRevealFade .35s ease both}
+        .mascot-reveal-dialog{position:relative;overflow:hidden;width:min(100%,440px);max-height:min(90dvh,760px);overflow-y:auto;text-align:center;padding:30px 24px 24px;border:1px solid rgba(255,255,255,.2);border-radius:28px;color:#fff;background:radial-gradient(circle at 50% 0,rgba(244,202,119,.24),transparent 42%),linear-gradient(155deg,#26354a,#111b2b 75%);box-shadow:0 24px 90px rgba(0,0,0,.5)}
+        .mascot-reveal-kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#f4d79b;font-weight:800}
+        .mascot-reveal-title{font-family:inherit;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.12;margin:12px 0 8px;color:#fff}
+        .mascot-reveal-copy{color:rgba(255,255,255,.78);line-height:1.55;margin:0 auto 18px;max-width:34ch}
+        .mascot-reveal-stage{display:inline-block;padding:7px 14px;border:1px solid rgba(244,215,155,.45);border-radius:99px;color:#f4d79b;font-weight:750;margin:5px 0 16px}
+        .mascot-reveal-image-wrap{position:relative;min-height:180px;display:grid;place-items:center;margin:8px auto 18px}
+        .mascot-reveal-image{display:block;width:min(100%,290px);max-height:340px;object-fit:contain;border-radius:20px;opacity:0;transform:translateY(18px) scale(.86);filter:drop-shadow(0 12px 25px rgba(0,0,0,.35));transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+        .mascot-reveal-dialog.is-revealed .mascot-reveal-image{opacity:1;transform:translateY(0) scale(1)}
+        .mascot-reveal-seal{font-size:4.5rem;line-height:1.2;filter:drop-shadow(0 0 22px rgba(244,215,155,.45));animation:mascotRevealPulse 2s ease-in-out infinite}
+        .mascot-reveal-dialog.is-revealed .mascot-reveal-seal{display:none}
+        .mascot-reveal-button{width:100%;border:0;border-radius:14px;padding:15px 20px;font:inherit;font-weight:800;color:#172235;background:linear-gradient(135deg,#f6dfa9,#d6ad63);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+        .mascot-reveal-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+        .mascot-reveal-spark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(255,235,184,.35),transparent 38%);opacity:0}
+        .mascot-reveal-dialog.is-revealed .mascot-reveal-spark{animation:mascotRevealFlash 1s ease-out}
+        @keyframes mascotRevealFade{from{opacity:0}to{opacity:1}}
+        @keyframes mascotRevealPulse{50%{transform:scale(1.09);filter:drop-shadow(0 0 34px rgba(244,215,155,.8))}}
+        @keyframes mascotRevealFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+        @media(prefers-reduced-motion:reduce){.mascot-reveal-backdrop,.mascot-reveal-seal,.mascot-reveal-spark{animation:none!important}.mascot-reveal-image{transition:none!important}}
+      `;
+      document.head.append(style);
+    }
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "mascotStageReveal";
+    backdrop.className = "mascot-reveal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "mascotRevealTitle");
+    const dialog = document.createElement("section");
+    dialog.className = "mascot-reveal-dialog";
+    const kicker = make("div", "mascot-reveal-kicker", "Un nuevo paso en vuestro camino");
+    const title = make("h2", "mascot-reveal-title", "¡Ha llegado una nueva etapa!");
+    title.id = "mascotRevealTitle";
+    const copy = make("p", "mascot-reveal-copy", companion.label + " ha crecido gracias a tu perseverancia. Hay una nueva apariencia esperándote.");
+    const stageLabel = make("div", "mascot-reveal-stage", stage.label + " · día " + stage.day);
+    const imageWrap = make("div", "mascot-reveal-image-wrap");
+    const seal = make("div", "mascot-reveal-seal", "✦");
+    seal.setAttribute("aria-hidden", "true");
+    const image = document.createElement("img");
+    image.className = "mascot-reveal-image";
+    image.alt = companion.label + " · " + stage.label;
+    image.src = companionImagePath(companion, age);
+    image.addEventListener("error", () => { image.hidden = true; });
+    const spark = make("div", "mascot-reveal-spark");
+    imageWrap.append(seal, image, spark);
+    const button = make("button", "mascot-reveal-button", "Descubrir mi nueva etapa");
+    button.type = "button";
+    button.addEventListener("click", () => {
+      if (!dialog.classList.contains("is-revealed")) {
+        dialog.classList.add("is-revealed");
+        title.textContent = "¡Mira cuánto ha crecido!";
+        copy.textContent = companion.label + " ha alcanzado la etapa de " + stage.label.toLowerCase() + ". ¡Enhorabuena por este nuevo hito!";
+        button.textContent = "Continuar mi camino";
+        image.focus?.();
+      } else {
+        backdrop.remove();
+      }
+    });
+    dialog.append(kicker, title, copy, stageLabel, imageWrap, button);
+    backdrop.append(dialog);
+    document.body.append(backdrop);
+    button.focus();
+  }
+
   function render(people, ownId) {
     if (!Array.isArray(people)) people = [];
     const own = people.find(person => person.id === ownId);
@@ -442,6 +524,7 @@
     const firstbornProgress = firstEggEvent ? personProgress(firstEggEvent, analysis) : null;
     const firstBornHasPartner = Boolean(firstbornProgress && firstbornProgress.recordAge >= 47);
     const stage = stageForAge(analysis.record);
+    revealNewStage(own, companionFor(own), stage, analysis.record);
 
     $("mascotMemberName").textContent = own.displayName || "hermano";
     $("mascotStreak").textContent = String(analysis.current);
