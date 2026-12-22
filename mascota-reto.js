@@ -138,6 +138,30 @@
     return current;
   }
 
+  // Asignaciones comunicadas por los miembros. La elección definitiva se
+  // sincronizará con companion_choices cuando se confirme desde la interfaz.
+  const COMPANION_ROSTER = [
+    { names: ["boti"], id: "semillita", label: "Semillita", symbol: "🌱" },
+    { names: ["david"], id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" },
+    { names: ["sergio"], id: "esperin", label: "Esperín", symbol: "✨" },
+    { names: ["daniel ballesteros", "ballesteros"], id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
+    { names: ["ruben", "rubén"], id: "lucero", label: "Lucero", symbol: "⭐" },
+    { names: ["pablo guimera", "pablo guimerá", "pablo"], id: "mensajero-dios", label: "Mensajero de Dios", symbol: "🕊️" },
+    { names: ["jorge"], id: "dragon", label: "Dragón", symbol: "🐉" },
+    { names: ["carlos", "carlitos"], id: "potro", label: "Potro", symbol: "🐴" },
+    { names: ["daniel pastor", "pastor"], id: "leon", label: "León", symbol: "🦁" },
+    { names: ["natxo", "nacho"], id: "oveja-rebano", label: "Oveja del rebaño", symbol: "🐑" }
+  ];
+
+  function companionFor(person) {
+    if (person.companionChoice) {
+      const known = COMPANION_ROSTER.find(item => item.id === person.companionChoice);
+      return known || { id: person.companionChoice, label: person.companionChoice, symbol: "✧" };
+    }
+    const name = String(person.displayName || "").trim().toLocaleLowerCase("es");
+    return COMPANION_ROSTER.find(item => item.names.includes(name)) || null;
+  }
+
   function renderEvolution(analysis) {
     const list = $("mascotEvolutionStages");
     const progressText = $("mascotEvolutionProgress");
@@ -273,7 +297,7 @@
       generation,
       currentAge: progress.currentAge,
       recordAge: progress.recordAge,
-      stage: lifeStage(progress.recordAge),
+      stage: stageForAge(progress.recordAge).label,
       child: Boolean(progress.child),
       descendant: child
     };
@@ -361,9 +385,10 @@
       $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage.label;
     }
     if ($("mascotOwnChoiceStatus")) {
-      $("mascotOwnChoiceStatus").textContent = own.companionChoice
-        ? "Tu compañero está elegido y su identidad ya no se podrá cambiar."
-        : "Todavía no has elegido tu compañero. La elección se abrirá al finalizar el diseño.";
+      const companion = companionFor(own);
+      $("mascotOwnChoiceStatus").textContent = companion
+        ? companion.label + " · elección comunicada; identidad reservada."
+        : "Todavía no has comunicado tu elección de mascota.";
     }
 
     const progressFill = $("mascotProgressFill");
@@ -411,11 +436,13 @@
           make("small", "", stage)
         );
         const info = make("div", "mascot-member-info");
+        const companion = companionFor(person);
         info.append(
           make("strong", "", (person.displayName || "Miembro") + (person.id === ownId ? " · Tú" : "")),
+          make("span", "mascot-member-companion", companion ? companion.symbol + " " + companion.label : "Mascota pendiente de elección"),
           make("span", "", stats.current + " " + (stats.current === 1 ? "día" : "días") + " de racha actual"),
           make("small", "", "Récord: " + stats.record + " días · " + Math.min(100, stats.record) + "% del reto"),
-          make("span", "mascot-member-choice", person.companionChoice ? "Elección registrada" : "Compañero por elegir")
+          make("span", "mascot-member-choice", person.companionChoice ? "Elección sincronizada" : companion ? "Elección comunicada" : "Por elegir")
         );
         card.append(stageMark, info);
         community.append(card);
