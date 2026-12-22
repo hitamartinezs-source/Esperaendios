@@ -299,6 +299,8 @@
   function mount(root, data={}) {
     const changed = state.personId !== data.personId;
     if(changed){
+      if(state.moving)cancelAnimationFrame(state.moving);
+      state.moving=0;
       state.personId=data.personId||null;
       state.position={x:310,y:220};state.placement=null;state.removing=false;
       load(state.personId);
