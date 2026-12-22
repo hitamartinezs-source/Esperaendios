@@ -16,7 +16,7 @@ Se ha integrado en la rama `gh-pages` un primer piloto de Esperín:
 - escala visual por etapa histórica, con huevo representado separadamente;
 - interacción por toque/teclado sobre Esperín y sobre una luz del jardín;
 - acciones de acariciar, jugar, descansar y saludar;
-- accesorio de prueba (aureola) y control de iluminación del jardín;
+- dos accesorios de prueba equipables (aureola y pañuelo) y control de iluminación del jardín;
 - respeta `prefers-reduced-motion` y pausa la animación cuando el panel de mascota no está activo;
 - se aísla el estado temporal de personalización por miembro en el dispositivo.
 
