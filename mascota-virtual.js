@@ -31,7 +31,7 @@
         <circle cx="447" cy="253" r="3" fill="#fff"/>
         <path d="M450 237v-6m0 52v-6m-20-20h-6m52 0h-6m-34-14-4-4m36 36-4-4m0-28 4-4m-36 36 4-4" stroke="#fff0a4" stroke-width="2" stroke-linecap="round" opacity=".72"/>
       </g>
-      <g class="ev-stage-egg" transform="translate(310 245)">
+      <g class="ev-stage-egg" transform="translate(310 245)" tabindex="0" role="button" aria-label="Tocar el huevo de Esperín">
         <circle cx="0" cy="0" r="94" fill="url(#evGlow)" opacity=".55" filter="url(#evBlur)"/>
         <path d="M0-76C-50-76-65-22-58 24C-52 72-26 91 0 91S52 72 58 24C65-22 50-76 0-76Z" fill="#eadfc4" stroke="#fff6dc" stroke-width="4"/>
         <path d="M-39-45Q-12-68 17-62" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="8" stroke-linecap="round"/>
@@ -143,7 +143,11 @@
       if(event.key==="Enter"||event.key===" "){event.preventDefault();chase();}
     });
     const egg=root.querySelector(".ev-stage-egg");
-    egg?.addEventListener("click",()=>setMood(root,"egg","El pequeño huevo se balancea suavemente. ¡Pronto llegará una sorpresa!",1200));
+    const wobbleEgg=()=>setMood(root,"egg","El pequeño huevo se balancea suavemente. ¡Pronto llegará una sorpresa!",1200);
+    egg?.addEventListener("click",wobbleEgg);
+    egg?.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();wobbleEgg();}
+    });
 
     const haloButton=byId("esperinHaloToggle",root);
     haloButton?.addEventListener("click",()=>{
