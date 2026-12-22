@@ -92,3 +92,37 @@ html[data-theme=dark] .mascot-virtual-customize-copy small{color:#aab8c5}
 @media(prefers-reduced-motion:reduce){
   .ev-character,.ev-eyes,.ev-play-orb,.ev-orb-halo,.ev-stage-egg{animation:none!important}
 }
+
+/* Jardín explorable de Esperín: controles, visitas y decoración local. */
+.esperin-room-panel{max-width:570px;margin:9px auto 12px;padding:13px 14px;border:1px solid #e6dece;border-radius:16px;background:rgba(255,253,248,.96);color:#304258}
+.esperin-room-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.esperin-room-copy{display:flex;flex-direction:column;gap:3px}
+.esperin-room-copy strong{font:700 15px Georgia,serif}
+.esperin-room-copy small{color:#7b7e7b;font-size:11px;line-height:1.4}
+.esperin-room-chip{padding:5px 9px;border-radius:99px;background:#e8eee8;color:#496b56;font-size:9px;font-weight:800;white-space:nowrap}
+.esperin-room-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.esperin-room-tool{display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px;border:1px solid #e3dccd;border-radius:12px;background:#fff;color:#354b5d;font:inherit;cursor:pointer}
+.esperin-room-tool span{font-size:19px;color:#b38d4c;line-height:1}
+.esperin-room-tool strong{font-size:10px}
+.esperin-room-tool:hover{background:#f4eddf;border-color:#cdbb98}
+.esperin-room-tool.is-selected,.esperin-room-tool[aria-pressed=true]{border-color:#b9955d;background:#f3ead7;box-shadow:inset 0 0 0 1px #b9955d}
+.esperin-room-tool.is-remove{color:#87534d}
+.esperin-room-hint{min-height:18px;margin:9px 1px 0;color:#6d777c;font-size:11px;line-height:1.45}
+.ev-world-avatar{transform-box:view-box}
+.ev-world-item,.ev-decor-item{cursor:pointer;outline:none}
+.ev-world-item:focus-visible,.ev-decor-item:focus-visible{filter:drop-shadow(0 0 7px #fff3bd);outline:none}
+.ev-world-item:hover{filter:drop-shadow(0 0 6px #fff2bd)}
+.ev-decor-item{transition:filter .15s}
+.mascot-virtual-stage.is-room-placing .mascot-virtual-svg{cursor:crosshair}
+.mascot-virtual-stage.is-room-removing .ev-decor-item{cursor:crosshair}
+html[data-theme=dark] .esperin-room-panel{background:#263447;border-color:#47566a;color:#e5e9ec}
+html[data-theme=dark] .esperin-room-copy small,html[data-theme=dark] .esperin-room-hint{color:#aab8c5}
+html[data-theme=dark] .esperin-room-chip{background:#344a43;color:#dce9d9}
+html[data-theme=dark] .esperin-room-tool{background:#1d2b3c;border-color:#495a6e;color:#e5e9ec}
+html[data-theme=dark] .esperin-room-tool.is-selected,html[data-theme=dark] .esperin-room-tool[aria-pressed=true]{background:#4b4739;border-color:#c3a36b}
+@media(max-width:620px){
+  .esperin-room-panel{margin:8px auto 10px;padding:11px;border-radius:14px}
+  .esperin-room-tools{gap:5px}
+  .esperin-room-tool{min-height:50px}
+  .esperin-room-tool strong{font-size:9px}
+}
