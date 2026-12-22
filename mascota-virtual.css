@@ -170,3 +170,12 @@ html[data-theme=dark] .esperin-room-tool.is-selected,html[data-theme=dark] .espe
  #view-mascota .mascot-identity-placeholder.has-virtual-companion{padding:0}
  #view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotVirtualStage{margin:0}
 }
+
+/* El JPG antiguo nunca debe convivir con la mascota virtual. */
+#view-mascota #mascotOwnArt[hidden],
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotOwnArt{
+ display:none!important;
+}
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotVirtualStage{
+ position:relative;z-index:1;
+}
