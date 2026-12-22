@@ -36,6 +36,7 @@
 .mascot-virtual-toggle{border:1px solid #bfa36e;border-radius:99px;padding:8px 11px;background:#f1e5c9;color:#4a3e2a;font:700 11px system-ui;cursor:pointer}
 .mascot-virtual-toggle[aria-pressed=true]{background:#314b60;border-color:#314b60;color:#fff4d8}
 .mascot-virtual-toggle.is-secondary{background:#edf1ed;border-color:#d6dfd8;color:#3e5a4a}
+.mascot-virtual-toggle{flex:0 0 auto}
 .mascot-virtual-toggle.is-secondary[aria-pressed=false]{background:#e9e5dd;color:#777}
 .mascot-virtual-note{margin:8px 2px 0;color:#7a7e80;font-size:10px;line-height:1.5}
 @keyframes esperinWingLeft{from{transform:rotate(-8deg) scaleY(.96)}to{transform:rotate(13deg) scaleY(1.04)}}
