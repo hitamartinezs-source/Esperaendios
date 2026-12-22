@@ -271,6 +271,16 @@
     top.append(identity, make("span", "mascot-family-stage", person.stage));
     card.append(top);
 
+    // La pareja es una relación narrativa, no una mascota descendiente.
+    if (person.recordAge >= 47) {
+      const partner = make("div", "mascot-family-partner");
+      partner.append(
+        make("span", "mascot-family-partner-symbol", "♡"),
+        make("span", "", "Pareja · formada al alcanzar los 47 días propios")
+      );
+      card.append(partner);
+    }
+
     const meters = make("div", "mascot-family-person-metrics");
     meters.append(
       make("span", "", "Contador actual: " + person.currentAge + " días"),
