@@ -4,7 +4,7 @@
   "use strict";
   const state = { companionId:null, stageId:null, equipped:false, lightsOn:true, resetTimer:null };
 
-  const SCENE = \`
+  const SCENE = `
   <div class="mascot-virtual-scene" data-mood="idle">
     <svg class="mascot-virtual-svg" viewBox="0 0 620 430" xmlns="http://www.w3.org/2000/svg" aria-labelledby="esperinTitle esperinDesc">
       <title id="esperinTitle">El pequeño mundo de Esperín</title>
@@ -74,7 +74,7 @@
     <button type="button" class="mascot-virtual-toggle" id="esperinHaloToggle" aria-pressed="false">Probar aureola</button>
     <button type="button" class="mascot-virtual-toggle is-secondary" id="esperinLightsToggle" aria-pressed="true">Luces del jardín: sí</button>
   </div>
-  <p class="mascot-virtual-note">Las interacciones son gratuitas y no consumen tokens. El accesorio y las luces todavía no se guardan en la cuenta.</p>\`;
+  <p class="mascot-virtual-note">Las interacciones son gratuitas y no consumen tokens. El accesorio y las luces todavía no se guardan en la cuenta.</p>`;
 
   function byId(id, root=document) { return root.getElementById ? root.getElementById(id) : root.querySelector("#"+id); }
 
