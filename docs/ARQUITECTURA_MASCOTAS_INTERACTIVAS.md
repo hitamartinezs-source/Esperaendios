@@ -7,6 +7,25 @@
 
 ---
 
+## Estado de implementación del primer prototipo
+
+Se ha integrado en la rama `gh-pages` un primer piloto de Esperín:
+
+- escena SVG compuesta por piezas y grupos independientes;
+- flotación, aleteo, movimiento de antenas/cabeza, parpadeo y brillo;
+- escala visual por etapa histórica, con huevo representado separadamente;
+- interacción por toque/teclado sobre Esperín y sobre una luz del jardín;
+- acciones de acariciar, jugar, descansar y saludar;
+- accesorio de prueba (aureola) y control de iluminación del jardín;
+- respeta `prefers-reduced-motion` y pausa la animación cuando el panel de mascota no está activo;
+- se aísla el estado temporal de personalización por miembro en el dispositivo.
+
+Archivos integrados: `mascota-virtual.js`, `mascota-virtual.css`, el punto de montaje en `index.html` y caché PWA `v107` o posterior.
+
+**Pendiente de validación:** todavía no se ha hecho una prueba visual real en Android Chrome ni en otros navegadores. La aureola y las luces son temporales y no se guardan en la cuenta. El resto de mascotas siguen usando sus ilustraciones actuales. El prototipo no modifica el calendario ni concede tokens.
+
+---
+
 ## 1. Objetivo
 
 Transformar el módulo actual de mascotas —que calcula la evolución y muestra una ilustración JPG— en una experiencia de compañero virtual:
