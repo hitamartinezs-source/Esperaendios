@@ -1750,6 +1750,28 @@ html[data-theme=dark] .mascot-stage-locked-mark{background:#263447;border-color:
 .mascot-member-image{max-width:100%;max-height:92px;object-fit:contain}
 .mascot-stage-step{overflow:hidden}
 .mascot-identity-placeholder:has(.mascot-own-art:not([hidden])) .mascot-identity-symbol{display:none}
+
+/* Presentación limpia de la mascota actual: sin aro de avatar vacío. */
+#view-mascota .mascot-identity-placeholder{
+  width:100%; min-height:0; padding:8px 0; gap:9px;
+  border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+#view-mascota .mascot-identity-placeholder:before{display:none}
+#view-mascota .mascot-identity-placeholder .mascot-identity-symbol{display:none}
+#view-mascota .mascot-identity-placeholder>span:first-child{display:none}
+#view-mascota .mascot-identity-placeholder>strong{font-size:22px}
+#view-mascota .mascot-own-art{
+  width:100%; min-height:0; height:clamp(250px,38vw,390px);
+  margin:0 auto 10px; overflow:visible;
+}
+#view-mascota .mascot-own-image{
+  width:100%; height:100%; max-height:390px; object-fit:contain;
+  filter:drop-shadow(0 14px 22px #26384f20);
+}
+#view-mascota .mascot-evolution-current-art,
+#view-mascota .mascot-evolution-stages{display:none!important}
+#view-mascota .mascot-evolution-identity{display:none}
+
 </style>
 </head>
 <body>
