@@ -67,3 +67,4 @@ Las claves privadas y los secretos de envío permanecen en el entorno seguro del
 - `docs/NOTIFICACIONES_PUSH.md`: funcionamiento y horarios de las notificaciones.
 - `docs/AUTENTICACION_E_INVITACIONES.md`: acceso y gestión de miembros.
 - `docs/MODELO_DATOS_Y_PERMISOS.md`: modelo de datos y permisos.
+- `docs/ARQUITECTURA_MASCOTAS_INTERACTIVAS.md`: diseño técnico del nuevo sistema de mascotas virtuales interactivas.
