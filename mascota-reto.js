@@ -162,7 +162,7 @@
     return COMPANION_ROSTER.find(item => item.names.includes(name)) || null;
   }
 
-  function renderEvolution(analysis) {
+  function renderEvolution(analysis, companion) {
     const list = $("mascotEvolutionStages");
     const progressText = $("mascotEvolutionProgress");
     const progressFill = $("mascotEvolutionProgressFill");
@@ -172,16 +172,22 @@
     list.replaceChildren();
     const currentStage = stageForAge(analysis.record);
     const nextStage = LIFE_STAGES.find(stage => stage.day > analysis.record);
+    const stageSymbols = ["🥚", "🐣", "🍼", "🧒", "🧑", "🌟", "🧔", "🍂"];
     for (const stage of LIFE_STAGES) {
       const reached = analysis.record >= stage.day;
       const item = make("article", "mascot-stage-step" + (reached ? " is-reached" : ""));
       item.append(
         make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1)),
+        make("span", "mascot-stage-symbol", stageSymbols[LIFE_STAGES.indexOf(stage)]),
         make("strong", "", stage.label),
         make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Se desbloquea en el día " + stage.day)
       );
       list.append(item);
     }
+    const identity = $("mascotEvolutionIdentity");
+    if (identity) identity.textContent = companion
+      ? companion.symbol + " " + companion.label + " · evolución propia"
+      : "Compañero aún por elegir · evolución preparada";
 
     if (nextStage) {
       const percent = Math.min(100, Math.round((analysis.current / nextStage.day) * 100));
@@ -417,7 +423,7 @@
     const unlocked = MILESTONES.filter(item => isMilestoneUnlocked(item, analysis, firstbornProgress));
     const selected = unlocked.length ? unlocked[unlocked.length - 1] : MILESTONES[0];
     renderFaith(selected, true);
-    renderEvolution(analysis);
+    renderEvolution(analysis, companionFor(own));
     renderMilestoneCatalogue(analysis, firstbornProgress);
     renderFamily(analysis);
 
