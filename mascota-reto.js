@@ -140,16 +140,37 @@
 
   // La base de datos es la única fuente de verdad de las elecciones.
   const COMPANION_ROSTER = [
-    { id: "semillita", label: "Semillita", symbol: "🌱" },
-    { id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" },
-    { id: "esperin", label: "Esperín", symbol: "✨" },
-    { id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
-    { id: "lucero", label: "Lucero", symbol: "⭐" },
-    { id: "mensajero-dios", label: "Mensajero de Dios", symbol: "🕊️" },
-    { id: "dragon", label: "Dragón", symbol: "🐉" },
-    { id: "potro", label: "Potro", symbol: "🐴" },
     { id: "leon", label: "León", symbol: "🦁" },
-    { id: "oveja-rebano", label: "Oveja del rebaño", symbol: "🐑" }
+    { id: "cordero", label: "Cordero", symbol: "🐑" },
+    { id: "paloma", label: "Paloma", symbol: "🕊️" },
+    { id: "ciervo", label: "Ciervo", symbol: "🦌" },
+    { id: "zorro", label: "Zorro", symbol: "🦊" },
+    { id: "osito", label: "Osito", symbol: "🧸" },
+    { id: "buho", label: "Búho", symbol: "🦉" },
+    { id: "erizo", label: "Erizo", symbol: "🦔" },
+    { id: "conejo", label: "Conejo", symbol: "🐰" },
+    { id: "tortuga", label: "Tortuga", symbol: "🐢" },
+    { id: "potro", label: "Potro", symbol: "🐴" },
+    { id: "pinguino", label: "Pingüino", symbol: "🐧" },
+    { id: "pequeno-pastor", label: "Pequeño pastor", symbol: "🧑‍🌾" },
+    { id: "burrito-jerusalen", label: "Burrito de Jerusalén", symbol: "🫏" },
+    { id: "animal-arca", label: "Animal del Arca", symbol: "🦒" },
+    { id: "pez-jonas", label: "Pez de Jonás", symbol: "🐟" },
+    { id: "oveja-rebano", label: "Oveja del rebaño", symbol: "🐑" },
+    { id: "mensajero-dios", label: "Mensajero de Dios", symbol: "🕊️" },
+    { id: "pequeno-peregrino", label: "Pequeño peregrino", symbol: "🥾" },
+    { id: "cordero-alianza", label: "Cordero de la alianza", symbol: "🐏" },
+    { id: "lucero", label: "Lucero", symbol: "⭐" },
+    { id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
+    { id: "esperin", label: "Esperín", symbol: "✨" },
+    { id: "dragon", label: "Dragón de la esperanza", symbol: "🐉" },
+    { id: "caballerito", label: "Caballerito", symbol: "⚔️" },
+    { id: "nube", label: "Nube", symbol: "☁️" },
+    { id: "habitante-jardin", label: "Habitante del jardín", symbol: "🌼" },
+    { id: "semillita", label: "Semillita", symbol: "🌱" },
+    { id: "estrellita-guardiana", label: "Estrellita guardiana", symbol: "🌟" },
+    { id: "caminante", label: "Caminante", symbol: "🚶" },
+    { id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" }
   ];
 
   function companionFor(person) {
@@ -394,7 +415,7 @@
       if ($("mascotOwnPlaceholderStage")) $("mascotOwnPlaceholderStage").textContent = "Huevo";
       if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = "🥚";
       if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = "Compañero por elegir";
-      if ($("mascotOwnChoiceStatus")) $("mascotOwnChoiceStatus").textContent = "La elección de tu compañero se abrirá al finalizar el diseño.";
+      if ($("mascotOwnChoiceStatus")) $("mascotOwnChoiceStatus").textContent = "Elige una mascota disponible para comenzar vuestro camino juntos.";
       if (community) community.textContent = "Todavía no se ha podido cargar la comunidad.";
       renderFaith(MILESTONES[0], true);
       return;
@@ -416,13 +437,44 @@
       $("mascotOwnPlaceholderStage").textContent = analysis.record >= 100 ? "Legado familiar" : stage.label;
     }
     const ownCompanion = companionFor(own);
+    const choicePanel = $("mascotChoicePanel");
+    if (choicePanel) {
+      choicePanel.hidden = Boolean(ownCompanion);
+      const select = $("mascotChoiceSelect");
+      if (select) {
+        const used = new Set(people.map(person => person.companionChoice).filter(Boolean));
+        select.replaceChildren(new Option("Selecciona tu compañero…", ""));
+        COMPANION_ROSTER.filter(item => !used.has(item.id)).forEach(item => {
+          select.add(new Option(item.symbol + " " + item.label, item.id));
+        });
+        const save = $("mascotChoiceSave");
+        if (save) save.disabled = !select.value;
+        select.onchange = () => { if (save) save.disabled = !select.value; };
+        if (save && !save.dataset.bound) {
+          save.dataset.bound = "true";
+          save.addEventListener("click", async () => {
+            if (!select.value || !window.ESPERA_SAVE_COMPANION) return;
+            save.disabled = true;
+            save.textContent = "Guardando…";
+            try {
+              await window.ESPERA_SAVE_COMPANION(select.value);
+            } catch (error) {
+              const status = $("mascotOwnChoiceStatus");
+              if (status) status.textContent = error.message || "No se pudo guardar la elección. Inténtalo de nuevo.";
+              save.disabled = false;
+              save.textContent = "Confirmar elección";
+            }
+          });
+        }
+      }
+    }
     if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = ownCompanion ? ownCompanion.symbol : "🥚";
     if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = ownCompanion ? ownCompanion.label : "Compañero por elegir";
     if ($("mascotOwnChoiceStatus")) {
       const companion = companionFor(own);
       $("mascotOwnChoiceStatus").textContent = companion
         ? companion.label + " · elección guardada de forma definitiva."
-        : "Todavía no has comunicado tu elección de mascota.";
+        : "Todavía no has elegido tu compañero. Puedes escoger entre las mascotas que siguen disponibles.";
     }
 
     const progressFill = $("mascotProgressFill");
