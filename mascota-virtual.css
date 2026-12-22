@@ -150,3 +150,23 @@ html[data-theme=dark] .esperin-room-tool.is-selected,html[data-theme=dark] .espe
   #view-mascota .mascot-virtual-action{min-height:68px;padding:11px 8px}
   #view-mascota .mascot-virtual-action strong{font-size:12px;white-space:normal;overflow-wrap:anywhere;text-align:center}
 }
+
+/* La escena interactiva sustituye la antigua tarjeta estática de identidad. */
+#view-mascota .mascot-identity-placeholder.has-virtual-companion{
+ width:100%;max-width:620px;min-height:0;box-sizing:border-box;
+ display:block;padding:0;border:0;border-radius:0;background:transparent;
+ box-shadow:none;overflow:visible
+}
+#view-mascota .mascot-identity-placeholder.has-virtual-companion:before,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotOwnSymbol,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotOwnPlaceholderStage,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotOwnCompanionName,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotOwnChoiceStatus,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotChoicePanel,
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>span:first-of-type{display:none!important}
+#view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotVirtualStage{display:block;width:100%;max-width:100%;margin:0 auto}
+#view-mascota .mascot-main-art-wrap:has(.has-virtual-companion){min-height:0;align-items:flex-start}
+@media(max-width:620px){
+ #view-mascota .mascot-identity-placeholder.has-virtual-companion{padding:0}
+ #view-mascota .mascot-identity-placeholder.has-virtual-companion>#mascotVirtualStage{margin:0}
+}
