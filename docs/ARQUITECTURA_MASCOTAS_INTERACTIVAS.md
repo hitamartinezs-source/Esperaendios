@@ -380,3 +380,72 @@ Se ha integrado un primer prototipo técnico en la rama `gh-pages`:
 - Se ha comprobado la sintaxis de JavaScript y la conexión de archivos/caché desde GitHub. **Todavía falta probar el comportamiento visual y táctil en un navegador real, especialmente Android Chrome y los distintos tamaños de pantalla.**
 
 El siguiente paso será validar la experiencia en el móvil y ajustar tamaño, posición, respuesta táctil y calidad visual antes de construir el rig artístico definitivo y replicar el motor en otras especies.
+
+
+## 15. Arquitectura familiar: jardín compartido y espacios personales
+
+**Decisión funcional aprobada:** la familia tendrá un jardín común y un espacio personal para cada personaje. El jardín será dinámico: el usuario elegirá qué familiares están presentes en cada momento. No se mostrarán obligatoriamente todos los descendientes a la vez.
+
+### 15.1. Tres vistas conectadas
+
+1. **Jardín familiar compartido:** escenario común de encuentro. Muestra únicamente los personajes seleccionados para la sesión del jardín. Desde cada personaje se podrá abrir su ficha o entrar en su espacio personal.
+2. **Espacio personal:** habitación, rincón o pequeño mundo propio de cada personaje. Su decoración, objetos y configuración serán independientes de los demás familiares.
+3. **Árbol familiar:** vista genealógica completa, sin límite visual impuesto por el tamaño del jardín. Permitirá recorrer generaciones, abrir fichas y seleccionar familiares para el jardín.
+
+Estas vistas comparten los mismos identificadores de personaje y datos familiares; no crean copias independientes de una mascota.
+
+### 15.2. Selección dinámica de presencia
+
+- El jardín tendrá una selección explícita de quién está presente.
+- Se podrá añadir o retirar personajes sin borrar su ficha, parentesco, edad, etapa, objetos ni espacio personal.
+- La presencia en el jardín es una preferencia de visualización, no un acontecimiento de la historia familiar.
+- La aplicación limitará el número de personajes renderizados simultáneamente para mantener fluidez en móviles. El límite concreto se fijará tras pruebas de rendimiento; no se fija todavía un número definitivo.
+- La selección podrá organizarse por familiares, generaciones o búsqueda, pero no se impondrá una vista por generaciones como única forma de navegación.
+- La ausencia de un personaje en el jardín no significa que haya desaparecido ni que deje de progresar según las reglas del reto.
+
+### 15.3. Identidad y datos familiares
+
+Cada personaje tendrá un identificador permanente independiente del nombre visible o de su posición en el árbol. El modelo lógico deberá contemplar, como mínimo:
+
+- propietario de la familia;
+- identificador del personaje y personaje progenitor;
+- identificador de pareja, cuando exista;
+- especie/compañero y perfil artístico;
+- generación y orden de nacimiento dentro de su familia;
+- hito o evento que originó su nacimiento;
+- edad histórica, edad de la racha actual y etapa calculada;
+- configuración del espacio personal;
+- estado de presencia en el jardín, separado de los datos genealógicos.
+
+La pareja no cuenta como hijo. Los siete nacimientos de la primera familia de Esperín siguen los hitos ya definidos en mascota-reto.js (días 50, 57, 64, 71, 78, 85 y 92). Los descendientes podrán tener sus propias familias de acuerdo con las reglas de parentesco y progreso existentes. Los eventos de nacimiento deberán ser idempotentes: recalcular el calendario nunca podrá duplicar personajes.
+
+### 15.4. Separación de responsabilidades
+
+- mascota-reto.js: fuente de cálculo de rachas, edades y etapas; no se sustituye por la interfaz familiar.
+- mascota-familia.js (módulo futuro): construcción/consulta del árbol, relaciones, eventos de nacimiento y selección de familiares.
+- mascota-mundo.js (evolución futura): escenario compartido, presencia seleccionada, movimiento y renderizado de los personajes presentes.
+- mascota-habitacion.js (módulo futuro): espacio personal y decoración asociada a un identificador de personaje.
+- mascota-virtual.js: motor visual y animaciones de cada especie/etapa, reutilizable desde el jardín y las fichas.
+
+La selección de presencia no se almacenará mezclada con el parentesco ni con el progreso espiritual. El diseño de persistencia deberá permitir guardar la selección del jardín por usuario/dispositivo y, cuando se implemente sincronización, definir expresamente qué preferencias son personales y cuáles se comparten.
+
+### 15.5. Persistencia, permisos y coste
+
+Antes de crear tablas se inspeccionará el esquema Supabase real. La persistencia futura deberá distinguir datos familiares, espacios personales y preferencias de presencia. RLS y las operaciones validadas garantizarán que cada miembro solo pueda modificar su propia familia y sus espacios. La consulta comunitaria, si se habilita, será de solo lectura y respetará la visibilidad aprobada.
+
+No se crearán servicios externos de pago, ni se introducirán cuotas, anuncios o micropagos. El diseño seguirá condicionado a un coste total de 0 €.
+
+### 15.6. Criterios de aceptación de la arquitectura familiar
+
+1. Un personaje conserva su identidad al entrar/salir del jardín.
+2. Se puede seleccionar un conjunto de familiares para mostrar y cambiarlo después.
+3. El jardín no intenta renderizar todos los descendientes cuando la familia crece.
+4. Cada familiar abre su ficha y su espacio personal correctos.
+5. El árbol genealógico conserva todas las generaciones aunque no estén presentes en el jardín.
+6. Cambiar la presencia no altera nacimientos, edades, etapas ni recompensas.
+7. Los eventos de nacimiento no crean duplicados al recalcular el calendario.
+8. Las caídas siguen las reglas ya aprobadas y no borran miembros ni hitos familiares.
+9. Los permisos impiden modificar familias o espacios de otros usuarios.
+10. La experiencia mantiene el objetivo de coste total 0 €.
+
+**Estado:** arquitectura acordada; todavía no implementada. El jardín actual es un prototipo local de Esperín y no representa aún una escena familiar multi-personaje ni sincroniza los espacios personales con Supabase.
