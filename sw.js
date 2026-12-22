@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v100";
+const CACHE_NAME = "espera-en-dios-static-v101";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,16 @@ const STATIC_ASSETS = [
   "./icons/icon.svg",
   "./assets/mascota-espera.svg",
   "./assets/mascota-principio.svg",
+  "./assets/semillita-huevo.jpg",
+  "./assets/potro-bebe.jpg",
+  "./assets/guardian-camino-nino.jpg",
+  "./assets/leon-recien-nacido.jpg",
+  "./assets/ornitorrinco-bebe.jpg",
+  "./assets/dragon-nino.jpg",
+  "./assets/oveja-rebano-recien-nacido.jpg",
+  "./assets/mensajero-dios-nino.jpg",
+  "./assets/lucero-huevo.jpg",
+  "./assets/esperin-nino.jpg",
   "./mascota-reto.js"
 ];
 
