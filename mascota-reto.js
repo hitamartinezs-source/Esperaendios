@@ -138,28 +138,24 @@
     return current;
   }
 
-  // Asignaciones comunicadas por los miembros. La elección definitiva se
-  // sincronizará con companion_choices cuando se confirme desde la interfaz.
+  // La base de datos es la única fuente de verdad de las elecciones.
   const COMPANION_ROSTER = [
-    { names: ["boti"], id: "semillita", label: "Semillita", symbol: "🌱" },
-    { names: ["david"], id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" },
-    { names: ["sergio"], id: "esperin", label: "Esperín", symbol: "✨" },
-    { names: ["daniel ballesteros", "ballesteros"], id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
-    { names: ["ruben", "rubén"], id: "lucero", label: "Lucero", symbol: "⭐" },
-    { names: ["pablo guimera", "pablo guimerá", "pablo"], id: "mensajero-dios", label: "Mensajero de Dios", symbol: "🕊️" },
-    { names: ["jorge"], id: "dragon", label: "Dragón", symbol: "🐉" },
-    { names: ["carlos", "carlitos"], id: "potro", label: "Potro", symbol: "🐴" },
-    { names: ["daniel pastor", "pastor"], id: "leon", label: "León", symbol: "🦁" },
-    { names: ["natxo", "nacho"], id: "oveja-rebano", label: "Oveja del rebaño", symbol: "🐑" }
+    { id: "semillita", label: "Semillita", symbol: "🌱" },
+    { id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" },
+    { id: "esperin", label: "Esperín", symbol: "✨" },
+    { id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
+    { id: "lucero", label: "Lucero", symbol: "⭐" },
+    { id: "mensajero-dios", label: "Mensajero de Dios", symbol: "🕊️" },
+    { id: "dragon", label: "Dragón", symbol: "🐉" },
+    { id: "potro", label: "Potro", symbol: "🐴" },
+    { id: "leon", label: "León", symbol: "🦁" },
+    { id: "oveja-rebano", label: "Oveja del rebaño", symbol: "🐑" }
   ];
 
   function companionFor(person) {
-    if (person.companionChoice) {
-      const known = COMPANION_ROSTER.find(item => item.id === person.companionChoice);
-      return known || { id: person.companionChoice, label: person.companionChoice, symbol: "✧" };
-    }
-    const name = String(person.displayName || "").trim().toLocaleLowerCase("es");
-    return COMPANION_ROSTER.find(item => item.names.includes(name)) || null;
+    if (!person?.companionChoice) return null;
+    return COMPANION_ROSTER.find(item => item.id === person.companionChoice)
+      || { id: person.companionChoice, label: person.companionChoice, symbol: "✧" };
   }
 
   function renderEvolution(analysis, companion) {
@@ -425,7 +421,7 @@
     if ($("mascotOwnChoiceStatus")) {
       const companion = companionFor(own);
       $("mascotOwnChoiceStatus").textContent = companion
-        ? companion.label + " · elección comunicada; identidad reservada."
+        ? companion.label + " · elección guardada de forma definitiva."
         : "Todavía no has comunicado tu elección de mascota.";
     }
 
@@ -480,7 +476,7 @@
           make("span", "mascot-member-companion", companion ? companion.symbol + " " + companion.label : "Mascota pendiente de elección"),
           make("span", "", stats.current + " " + (stats.current === 1 ? "día" : "días") + " de racha actual"),
           make("small", "", "Récord: " + stats.record + " días · " + Math.min(100, stats.record) + "% del reto"),
-          make("span", "mascot-member-choice", person.companionChoice ? "Elección sincronizada" : companion ? "Elección comunicada" : "Por elegir")
+          make("span", "mascot-member-choice", person.companionChoice ? "Elección guardada" : "Por elegir")
         );
         card.append(stageMark, info);
         community.append(card);
