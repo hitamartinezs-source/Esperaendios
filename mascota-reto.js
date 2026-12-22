@@ -189,17 +189,9 @@
     image.alt = alt || (companion.label + " · " + stageForAge(age).label);
     image.loading = "lazy";
     image.decoding = "async";
-    // Primero intenta la ilustración individual de la mascota y su etapa.
-    // Mientras no esté subida (por ejemplo, el Osito), muestra la mascota
-    // original de la web en vez de dejar un hueco vacío.
-    image.addEventListener("error", () => {
-      if (image.dataset.fallbackUsed === "true") {
-        image.hidden = true;
-        return;
-      }
-      image.dataset.fallbackUsed = "true";
-      image.src = "./assets/mascota-principio.svg";
-    });
+    // Nunca sustituir una ilustración individual ausente por la mascota
+    // genérica: solo mostramos imágenes propias que existan.
+    image.addEventListener("error", () => { image.hidden = true; });
     image.src = companionImagePath(companion, age);
     container.append(image);
   }
@@ -220,31 +212,11 @@
     list.replaceChildren();
     const currentStage = stageForAge(analysis.record);
     const nextStage = LIFE_STAGES.find(stage => stage.day > analysis.record);
-    const stageSymbols = ["🥚", "🐣", "🍼", "🧒", "🧑", "🌟", "🧔", "🍂"];
+    // La evolución se presenta como progreso, no como una galería de
+    // etapas repetidas. La ilustración principal ya identifica la etapa actual.
     const currentArt = $("mascotEvolutionCurrentArt");
-    setCompanionImage(currentArt, companion, analysis.record, "mascot-evolution-current-image");
+    if (currentArt) currentArt.replaceChildren();
 
-    for (const stage of LIFE_STAGES) {
-      const reached = analysis.record >= stage.day;
-      const item = make("article", "mascot-stage-step" + (reached ? " is-reached" : ""));
-      item.append(
-        make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1))
-      );
-      // Solo se muestra la ilustración de la etapa actual, que es la que
-      // hemos subido para cada hermano. Las demás no deben recurrir al
-      // personaje predeterminado: quedan representadas con un interrogante.
-      if (reached && companion && stage.id === currentStage.id) {
-        const art = make("div", "mascot-stage-art-wrap");
-        setCompanionImage(art, companion, stage.day, "mascot-stage-art", companion.label + " · " + stage.label);
-        item.append(art);
-      } else {
-        item.append(make("div", "mascot-stage-locked-mark", "?"));
-      }
-      item.append(make("strong", "", stage.label),
-        make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Etapa bloqueada")
-      );
-      list.append(item);
-    }
     const identity = $("mascotEvolutionIdentity");
     if (identity) identity.textContent = companion
       ? companion.symbol + " " + companion.label + " · evolución propia"
