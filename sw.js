@@ -1,6 +1,6 @@
 // Caché del código y la interfaz estática, nunca de datos personales.
 // No añadir rutas privadas, sesiones ni respuestas de Firebase/API a esta lista.
-const CACHE_NAME = "espera-en-dios-static-v105";
+const CACHE_NAME = "espera-en-dios-static-v106";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -90,7 +90,9 @@ const STATIC_ASSETS = [
   "./assets/semillita-joven.jpg",
   "./assets/semillita-nino.jpg",
   "./assets/semillita-recien-nacido.jpg",
-  "./mascota-reto.js"
+  "./mascota-reto.js",
+  "./mascota-virtual.js",
+  "./mascota-virtual.css"
 ];
 
 self.addEventListener("install", (event) => {
