@@ -28,6 +28,7 @@
       <g fill="none" stroke-linecap="round" stroke-width="8" stroke="#71917b"><path d="M35 355Q45 295 27 268M39 335Q70 310 78 282M580 357Q563 300 585 264M574 333Q545 308 540 283"/></g>
       <g fill="none" stroke="#587e70" stroke-linecap="round" stroke-width="6"><path d="M94 372Q109 333 101 311M100 356Q124 341 132 323M520 376Q502 336 514 314M511 357Q487 344 478 328"/></g>
       <g class="ev-ground-lights"><ellipse cx="312" cy="355" rx="108" ry="25" fill="#f5d875" opacity=".1" filter="url(#evShadow)"/><path d="M120 374Q310 337 500 374" fill="none" stroke="#9ab29b" stroke-opacity=".28" stroke-width="2"/><g fill="#f4d87a"><circle cx="205" cy="366" r="2.5"/><circle cx="225" cy="371" r="1.8"/><circle cx="397" cy="369" r="2.3"/></g></g>
+      <g transform="translate(310 220)">
       <g id="esperin-character" class="ev-character" tabindex="0" role="button" aria-label="Tocar a Esperín para acariciarlo">
         <ellipse cx="0" cy="129" rx="68" ry="12" fill="#0b1725" opacity=".42" filter="url(#evShadow)"/>
         <circle class="ev-aura" cx="0" cy="0" r="112" fill="url(#evGlow)" opacity=".34" filter="url(#evBlur)"/>
@@ -59,6 +60,7 @@
           <path d="M0-137l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z" fill="#f8e3a0" stroke="#fff5d5" stroke-width="1.5"/>
         </g>
       </g>
+      </g>
       <g><path d="M0 400Q78 372 160 402T322 400T480 402T620 390V430H0Z" fill="#142b31"/><g fill="#d9b866"><circle cx="70" cy="391" r="2.8"/><circle cx="86" cy="398" r="1.8"/><circle cx="548" cy="394" r="2.4"/></g></g>
     </svg>
     <div class="mascot-virtual-caption"><span class="mascot-virtual-live-dot" aria-hidden="true"></span><span id="mascotVirtualMood" role="status" aria-live="polite">Esperín está flotando tranquilamente.</span></div>
@@ -87,7 +89,8 @@
     if (label) label.textContent = message;
     const character = byId("esperin-character", root);
     character?.classList.toggle("is-sleeping", mood==="sleep");
-    if (character && typeof character.animate==="function" && mood!=="idle" && mood!=="sleep") {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!reduceMotion && character && typeof character.animate==="function" && mood!=="idle" && mood!=="sleep") {
       const frames = mood==="play"
         ? [{transform:"translateY(0) scale(1)"},{transform:"translateY(-32px) scale(1.05)"},{transform:"translateY(0) scale(1)"}]
         : [{transform:"translateY(0)"},{transform:"translateY(-13px)"},{transform:"translateY(0)"}];
