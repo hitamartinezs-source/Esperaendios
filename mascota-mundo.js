@@ -147,7 +147,13 @@
     if (mood) mood.dataset.mood = "move";
     if (status) status.textContent = message || "Esperín vuela hacia allí.";
     if (!duration) {
-      state.position = end; set(end.x, end.y); done?.(); return;
+      state.position = end; set(end.x, end.y);
+      if (done) done();
+      else {
+        if (mood) mood.dataset.mood = "idle";
+        if (status) status.textContent = "Esperín ha llegado y observa el jardín.";
+      }
+      return;
     }
     const started = performance.now();
     const tick = now => {
