@@ -63,6 +63,8 @@ Las claves privadas y los secretos de envío permanecen en el entorno seguro del
 - `index.html`: interfaz principal y paneles de administración.
 - `supabase-app.js`: autenticación, sincronización, contenidos y funciones de la interfaz.
 - `supabase-config.js`: URL y clave publicable de Supabase; no contiene credenciales privadas.
+- `mascota-reto.js`: cálculo de rachas, etapas e hitos del reto de los 100 días.
+- `mascota-virtual.js` y `mascota-virtual.css`: prototipo interactivo de Esperín, escena por capas y controles.
 - `sw.js`: service worker, caché PWA y recepción de notificaciones push.
 - `docs/NOTIFICACIONES_PUSH.md`: funcionamiento y horarios de las notificaciones.
 - `docs/AUTENTICACION_E_INVITACIONES.md`: acceso y gestión de miembros.
