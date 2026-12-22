@@ -178,7 +178,7 @@
     if (!companion) return "";
     const stage = stageForAge(age);
     const fileStage = COMPANION_STAGE_FILES[stage.id] || "huevo";
-    return "./assets/mascotas/" + companion.id + "-" + fileStage + ".webp";
+    return "./assets/mascotas/" + companion.id + "-" + fileStage + ".jpg";
   }
   function setCompanionImage(container, companion, age, className, alt) {
     if (!container) return;
