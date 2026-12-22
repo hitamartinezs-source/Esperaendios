@@ -62,3 +62,32 @@ html[data-theme=dark] .mascot-virtual-customize-copy small{color:#aab8c5}
 @media(prefers-reduced-motion:reduce){
   .ev-wing-left,.ev-wing-right,.ev-character .ev-head,.ev-character .ev-aura,.ev-belly-glow,.ev-firefly,.mascot-virtual-action{animation:none!important;transition:none!important}
 }
+
+/* Evolución visible del modelo piloto según la etapa histórica del reto. */
+.ev-character{animation:esperinFloat 3.8s ease-in-out infinite}
+.ev-eyes{transform-box:fill-box;transform-origin:center;animation:esperinBlink 5.4s steps(1,end) infinite}
+.ev-play-orb{cursor:pointer;outline:none}
+.ev-play-orb:focus-visible{filter:drop-shadow(0 0 8px #fff3bd)}
+.ev-orb-halo{transform-box:fill-box;transform-origin:center;animation:esperinOrbPulse 1.8s ease-in-out infinite}
+.ev-stage-egg{display:none;cursor:pointer;transform-box:fill-box;transform-origin:center;animation:esperinEgg 2.7s ease-in-out infinite}
+.mascot-virtual-stage[data-stage="huevo"] .ev-character{visibility:hidden}
+.mascot-virtual-stage[data-stage="huevo"] .ev-stage-egg{display:block}
+.mascot-virtual-stage[data-stage="nacimiento"] .ev-character{scale:.58}
+.mascot-virtual-stage[data-stage="bebe"] .ev-character{scale:.72}
+.mascot-virtual-stage[data-stage="nino"] .ev-character{scale:.86}
+.mascot-virtual-stage[data-stage="adolescente"] .ev-character{scale:.96}
+.mascot-virtual-stage[data-stage="joven"] .ev-character{scale:1.04}
+.mascot-virtual-stage[data-stage="adulto"] .ev-character{scale:1.1}
+.mascot-virtual-stage[data-stage="vejez"] .ev-character{scale:1.02}
+.mascot-virtual-scene[data-mood="egg"] .ev-stage-egg{animation:esperinEggWiggle .36s ease-in-out 2}
+.mascot-virtual-scene[data-mood="play"] .ev-orb-halo{animation-duration:.42s;opacity:.85}
+@keyframes esperinFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes esperinBlink{0%,92%,100%{scale:1 1}94%,96%{scale:1 .1}}
+@keyframes esperinOrbPulse{0%,100%{scale:.8;opacity:.2}50%{scale:1.25;opacity:.75}}
+@keyframes esperinEgg{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg) translateY(-3px)}}
+@keyframes esperinEggWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#view-mascota:not(.active) .mascot-virtual-svg *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .ev-character,.ev-eyes,.ev-play-orb,.ev-orb-halo,.ev-stage-egg{animation:none!important}
+  .mascot-virtual-stage[data-stage] .ev-character{scale:1}
+}
