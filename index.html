@@ -7,6 +7,7 @@
 <meta name="description" content="Espera en Dios: calendario compartido para caminar juntos con esperanza.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg?v=16" type="image/svg+xml">
+<link rel="stylesheet" href="./mascota-virtual.css">
 <title>Espera en Dios | Calendario compartido</title>
 <style>
 :root{color-scheme:light;--bg:#f4f1e8;--paper:#fffdf8;--ink:#26382f;--muted:#718076;--green:#29483b;--green2:#426653;--gold:#bd995d;--line:#e6dfd1;--red:#a64d46;--shadow:0 12px 32px #26382f12}
@@ -2025,6 +2026,7 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
     <span>IDENTIDAD DEL COMPAÑERO</span>
     <span class="mascot-identity-symbol" id="mascotOwnSymbol" aria-hidden="true">🥚</span>
     <div id="mascotOwnArt" class="mascot-own-art" hidden></div>
+    <div id="mascotVirtualStage" class="mascot-virtual-stage" hidden aria-label="Mascota virtual interactiva de Esperín"></div>
     <strong id="mascotOwnPlaceholderStage">Huevo</strong>
     <strong id="mascotOwnCompanionName">Compañero por elegir</strong>
     <small id="mascotOwnChoiceStatus">Elige una mascota disponible para comenzar vuestro camino juntos.</small>
@@ -2767,6 +2769,7 @@ function seasonFor(d){
 document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(dateObj);
 })();
 </script>
+<script src="./mascota-virtual.js"></script>
 <script src="./mascota-reto.js"></script>
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
