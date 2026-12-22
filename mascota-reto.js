@@ -584,6 +584,8 @@
       currentAge: analysis.current
     }) === true;
     if (ownArt && virtualMascotReady) ownArt.hidden = true;
+    const identityPanel = $("mascotVirtualStage")?.closest(".mascot-identity-placeholder");
+    if (identityPanel) identityPanel.classList.toggle("has-virtual-companion", virtualMascotReady);
 
     if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = ownCompanion ? ownCompanion.label : "Compañero por elegir";
     if ($("mascotOwnChoiceStatus")) {
