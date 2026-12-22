@@ -894,7 +894,8 @@ main{max-width:1500px!important;margin:0 auto!important;padding:14px clamp(12px,
  .app-workspace{height:calc(100dvh - 112px)!important}
  .app-panel>.daily-discovery{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto!important}
  .app-panel>.daily-discovery>.daily-card{height:auto!important}
- .app-panel>.daily-discovery>.saint-card{display:none!important}
+ /* La tarjeta de santos debe seguir visible también en móviles. */
+ .app-panel>.daily-discovery>.saint-card{display:block!important}
  .app-panel #helpPanel{padding:9px 12px!important}
  .app-panel #helpTitle{font-size:15px!important}
  .app-panel #helpPanel .help-primary{padding:9px 12px!important;font-size:12px!important}
