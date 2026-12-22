@@ -236,5 +236,17 @@
     window.ESPERA_VIRTUAL_WORLD?.clear();
   }
 
-  window.ESPERA_VIRTUAL_MASCOT=Object.freeze({render,clear});
+  function equip(slot,enabled){
+    if(!["halo","scarf"].includes(slot))return false;
+    state.equipped[slot]=Boolean(enabled);
+    const host=document.getElementById("mascotVirtualStage");
+    const id=slot==="halo"?"esperin-accessory-halo":"esperin-accessory-scarf";
+    const toggle=slot==="halo"?"esperinHaloToggle":"esperinScarfToggle";
+    byId(id,host||document)?.setAttribute("visibility",enabled?"visible":"hidden");
+    const button=byId(toggle,host||document);
+    if(button){button.setAttribute("aria-pressed",String(enabled));button.textContent=enabled?(slot==="halo"?"Retirar aureola":"Retirar pañuelo"):(slot==="halo"?"Probar aureola":"Probar pañuelo");}
+    if(host)setMood(host,"happy",enabled?"¡Tu compañero estrena un regalo!":"Tu compañero vuelve a su aspecto habitual.",1200);
+    return true;
+  }
+  window.ESPERA_VIRTUAL_MASCOT=Object.freeze({render,clear,equip});
 })();
