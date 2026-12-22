@@ -2,7 +2,7 @@
    Prototipo 2D por capas. No escribe en Supabase ni altera el progreso espiritual. */
 (() => {
   "use strict";
-  const state = { companionId:null, personId:null, stageId:null, equipped:false, lightsOn:true, resetTimer:null };
+  const state = { companionId:null, personId:null, stageId:null, equipped:{halo:false,scarf:false}, lightsOn:true, resetTimer:null };
 
   const SCENE = `
   <div class="mascot-virtual-scene" data-mood="idle">
@@ -73,6 +73,11 @@
           <path d="M-36-106Q0-129 36-106" fill="none" stroke="#fff1b8" stroke-opacity=".85" stroke-width="2"/>
           <path d="M0-137l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z" fill="#f8e3a0" stroke="#fff5d5" stroke-width="1.5"/>
         </g>
+        <g id="esperin-accessory-scarf" class="ev-accessory" visibility="hidden">
+          <path d="M-27-5Q0 10 27-5" fill="none" stroke="#8da8c8" stroke-width="11" stroke-linecap="round"/>
+          <path d="M16 1l17 25-11 5-15-23" fill="#6683a8" stroke="#d7e2ee" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M-20-4Q0 7 20-4" fill="none" stroke="#dce8f4" stroke-opacity=".8" stroke-width="2"/>
+        </g>
       </g>
       </g>
       <g><path d="M0 400Q78 372 160 402T322 400T480 402T620 390V430H0Z" fill="#142b31"/><g fill="#d9b866"><circle cx="70" cy="391" r="2.8"/><circle cx="86" cy="398" r="1.8"/><circle cx="548" cy="394" r="2.4"/></g></g>
@@ -88,6 +93,7 @@
   <div class="mascot-virtual-customize">
     <div class="mascot-virtual-customize-copy"><strong>Un detalle para Esperín</strong><small>Accesorio de prueba · gratuito · prototipo</small></div>
     <button type="button" class="mascot-virtual-toggle" id="esperinHaloToggle" aria-pressed="false">Probar aureola</button>
+    <button type="button" class="mascot-virtual-toggle" id="esperinScarfToggle" aria-pressed="false">Probar pañuelo</button>
     <button type="button" class="mascot-virtual-toggle is-secondary" id="esperinLightsToggle" aria-pressed="true">Luces del jardín: sí</button>
   </div>
   <p class="mascot-virtual-note">Las interacciones son gratuitas y no consumen tokens. El accesorio y las luces todavía no se guardan en la cuenta.</p>`;
@@ -141,11 +147,20 @@
 
     const haloButton=byId("esperinHaloToggle",root);
     haloButton?.addEventListener("click",()=>{
-      state.equipped=!state.equipped;
-      byId("esperin-accessory-halo",root)?.setAttribute("visibility",state.equipped?"visible":"hidden");
-      haloButton.setAttribute("aria-pressed",String(state.equipped));
-      haloButton.textContent=state.equipped?"Retirar aureola":"Probar aureola";
-      setMood(root,"happy",state.equipped?"¡Mira qué bien le queda su aureola!":"Esperín está cómodo con su aspecto natural.",1400);
+      state.equipped.halo=!state.equipped.halo;
+      byId("esperin-accessory-halo",root)?.setAttribute("visibility",state.equipped.halo?"visible":"hidden");
+      haloButton.setAttribute("aria-pressed",String(state.equipped.halo));
+      haloButton.textContent=state.equipped.halo?"Retirar aureola":"Probar aureola";
+      setMood(root,"happy",state.equipped.halo?"¡Mira qué bien le queda su aureola!":"Esperín está cómodo con su aspecto natural.",1400);
+    });
+
+    const scarfButton=byId("esperinScarfToggle",root);
+    scarfButton?.addEventListener("click",()=>{
+      state.equipped.scarf=!state.equipped.scarf;
+      byId("esperin-accessory-scarf",root)?.setAttribute("visibility",state.equipped.scarf?"visible":"hidden");
+      scarfButton.setAttribute("aria-pressed",String(state.equipped.scarf));
+      scarfButton.textContent=state.equipped.scarf?"Retirar pañuelo":"Probar pañuelo";
+      setMood(root,"happy",state.equipped.scarf?"¡Qué elegante está Esperín con su pañuelo!":"Esperín vuelve a su aspecto habitual.",1400);
     });
 
     const lightsButton=byId("esperinLightsToggle",root);
@@ -163,7 +178,7 @@
     const fallback=document.getElementById("mascotOwnArt");
     if(!host)return false;
     if(state.personId && data?.personId && state.personId!==data.personId){
-      state.equipped=false;
+      state.equipped={halo:false,scarf:false};
       state.lightsOn=true;
     }
     state.personId=data?.personId||null;
@@ -183,9 +198,12 @@
       bind(host);
       const character=byId("esperin-character",host);
       if(character)character.setAttribute("aria-label","Tocar a Esperín, etapa "+(data.stageLabel||"actual")+", para acariciarlo");
-      byId("esperin-accessory-halo",host)?.setAttribute("visibility",state.equipped?"visible":"hidden");
+      byId("esperin-accessory-halo",host)?.setAttribute("visibility",state.equipped.halo?"visible":"hidden");
+      byId("esperin-accessory-scarf",host)?.setAttribute("visibility",state.equipped.scarf?"visible":"hidden");
       const halo=byId("esperinHaloToggle",host);
-      if(halo){halo.setAttribute("aria-pressed",String(state.equipped));halo.textContent=state.equipped?"Retirar aureola":"Probar aureola";}
+      if(halo){halo.setAttribute("aria-pressed",String(state.equipped.halo));halo.textContent=state.equipped.halo?"Retirar aureola":"Probar aureola";}
+      const scarf=byId("esperinScarfToggle",host);
+      if(scarf){scarf.setAttribute("aria-pressed",String(state.equipped.scarf));scarf.textContent=state.equipped.scarf?"Retirar pañuelo":"Probar pañuelo";}
       const lights=byId("esperinLightsToggle",host);
       if(lights){lights.setAttribute("aria-pressed",String(state.lightsOn));lights.textContent="Luces del jardín: "+(state.lightsOn?"sí":"no");}
       host.classList.toggle("is-lights-off",!state.lightsOn);
@@ -208,7 +226,7 @@
     state.companionId=null;
     state.personId=null;
     state.stageId=null;
-    state.equipped=false;
+    state.equipped={halo:false,scarf:false};
     state.lightsOn=true;
   }
 
