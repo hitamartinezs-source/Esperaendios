@@ -2,7 +2,7 @@
    Prototipo 2D por capas. No escribe en Supabase ni altera el progreso espiritual. */
 (() => {
   "use strict";
-  const state = { companionId:null, stageId:null, equipped:false, lightsOn:true, resetTimer:null };
+  const state = { companionId:null, personId:null, stageId:null, equipped:false, lightsOn:true, resetTimer:null };
 
   const SCENE = `
   <div class="mascot-virtual-scene" data-mood="idle">
@@ -162,6 +162,11 @@
     const host=document.getElementById("mascotVirtualStage");
     const fallback=document.getElementById("mascotOwnArt");
     if(!host)return false;
+    if(state.personId && data?.personId && state.personId!==data.personId){
+      state.equipped=false;
+      state.lightsOn=true;
+    }
+    state.personId=data?.personId||null;
     if(!data||data.companionId!=="esperin"){
       host.hidden=true;
       if(fallback)fallback.hidden=!data?.companionId;
@@ -201,7 +206,10 @@
     const fallback=document.getElementById("mascotOwnArt");
     if(fallback)fallback.hidden=true;
     state.companionId=null;
+    state.personId=null;
     state.stageId=null;
+    state.equipped=false;
+    state.lightsOn=true;
   }
 
   window.ESPERA_VIRTUAL_MASCOT=Object.freeze({render,clear});
