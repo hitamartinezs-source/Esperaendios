@@ -219,6 +219,7 @@
     }
     host.hidden=false;
     if(fallback)fallback.hidden=true;
+    window.ESPERA_VIRTUAL_WORLD?.mount(host,{personId:data.personId});
     return true;
   }
 
@@ -232,6 +233,7 @@
     state.stageId=null;
     state.equipped={halo:false,scarf:false};
     state.lightsOn=true;
+    window.ESPERA_VIRTUAL_WORLD?.clear();
   }
 
   window.ESPERA_VIRTUAL_MASCOT=Object.freeze({render,clear});
