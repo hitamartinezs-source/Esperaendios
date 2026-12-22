@@ -448,4 +448,13 @@ No se crearán servicios externos de pago, ni se introducirán cuotas, anuncios 
 9. Los permisos impiden modificar familias o espacios de otros usuarios.
 10. La experiencia mantiene el objetivo de coste total 0 €.
 
-**Estado:** arquitectura acordada; todavía no implementada. El jardín actual es un prototipo local de Esperín y no representa aún una escena familiar multi-personaje ni sincroniza los espacios personales con Supabase.
+**Estado actualizado:** la primera capa de interfaz familiar está implementada en `gh-pages`:
+- `mascota-familia.js` construye la pantalla del árbol por generaciones, fichas desplegables y selector de presencia;
+- `mascota-familia.css` proporciona la presentación adaptable a móvil y tema oscuro;
+- `mascota-reto.js` entrega los descendientes calculados desde el calendario y genera identificadores deterministas por rama y generación;
+- `index.html` integra la vista en la sección de mascotas;
+- `sw.js` incluye los nuevos recursos en la caché estática v114.
+
+La presencia se guarda en `localStorage` por usuario y dispositivo. De momento solo se administra la selección: **la escena visual no representa todavía varios personajes simultáneamente**, los descendientes aún no tienen espacios personales interactivos y no existe sincronización familiar con Supabase. El botón de espacio personal abre el espacio actual del personaje original; el de los descendientes queda marcado como pendiente. No se ha modificado la base de datos ni el cálculo del calendario.
+
+La siguiente fase será conectar esta selección con el renderizado multi-personaje del jardín y dotar a cada descendiente de identidad visual y espacio propio, tras validar el modelo y los permisos.
