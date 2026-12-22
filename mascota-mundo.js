@@ -228,12 +228,12 @@
     state.decorations.forEach(item=>{
       const group=node("g",{class:"ev-decor-item",transform:"translate("+item.x+" "+item.y+")",tabindex:0,role:"button","data-decor-id":item.id,"aria-label":({flower:"Flor lunar",mushroom:"Seta brillante",lamp:"Farolito"})[item.type]+". Toca para visitar o retirar."});
       if(item.type==="flower"){
-        group.append(node("path",{d:"M0 25Q-8 3 0-17",fill:"none",stroke:"#7ca889","stroke-width":5,"stroke-linecap":"round"}),node("path",{d:"M0 8Q-21-1-20-13Q-4-12 0 4M0 1Q17-17 25-5Q19 8 0 8",fill:"#5f987d",stroke:"#b3d0a6","stroke-width":1.5"}),node("circle",{cx:0,cy:-23,r:8,fill:"#f1d77c"}));
+        group.append(node("path",{d:"M0 25Q-8 3 0-17",fill:"none",stroke:"#7ca889","stroke-width":5,"stroke-linecap":"round"}),node("path",{d:"M0 8Q-21-1-20-13Q-4-12 0 4M0 1Q17-17 25-5Q19 8 0 8",fill:"#5f987d",stroke:"#b3d0a6","stroke-width":1.5}),node("circle",{cx:0,cy:-23,r:8,fill:"#f1d77c"}));
         for(let i=0;i<5;i++){const a=Math.PI*2*i/5;group.append(node("ellipse",{cx:Math.cos(a)*11,cy:-23+Math.sin(a)*11,rx:5.5,ry:9,fill:"#d7c6ea",transform:"rotate("+(i*72)+" 0 -23)"}));}
       } else if(item.type==="mushroom"){
-        group.append(node("path",{d:"M-7 18Q-12 2-7-1H7Q12 2 7 18Z",fill:"#ead8b8",stroke:"#fff2d6","stroke-width":1.5"}),node("path",{d:"M-26 0Q-25-24 0-25Q25-24 26 0Q13 8 0 5Q-13 8-26 0Z",fill:"#c8786c",stroke:"#f5d3b5","stroke-width":2"}),node("circle",{cx:-10,cy:-10,r:3,fill:"#fff1df"}),node("circle",{cx:8,cy:-15,r:3.5,fill:"#fff1df"}),node("circle",{cx:14,cy:-3,r:2.5,fill:"#fff1df"}));
+        group.append(node("path",{d:"M-7 18Q-12 2-7-1H7Q12 2 7 18Z",fill:"#ead8b8",stroke:"#fff2d6","stroke-width":1.5}),node("path",{d:"M-26 0Q-25-24 0-25Q25-24 26 0Q13 8 0 5Q-13 8-26 0Z",fill:"#c8786c",stroke:"#f5d3b5","stroke-width":2}),node("circle",{cx:-10,cy:-10,r:3,fill:"#fff1df"}),node("circle",{cx:8,cy:-15,r:3.5,fill:"#fff1df"}),node("circle",{cx:14,cy:-3,r:2.5,fill:"#fff1df"}));
       } else {
-        group.append(node("path",{d:"M0 22V-23",stroke:"#9b8866","stroke-width":5","stroke-linecap":"round"}),node("path",{d:"M-16-22V-52Q0-66 16-52V-22Z",fill:"#657e82",stroke:"#e3d2a9","stroke-width":2.5"}),node("path",{d:"M-20-52H20M0-68V-74",stroke:"#e3d2a9","stroke-width":3","stroke-linecap":"round"}),node("path",{d:"M-7-25Q0-48 7-25",stroke:"#fff0aa","stroke-width":3",fill:"none","stroke-linecap":"round"}),node("circle",{cx:0,cy:-38,r:25,fill:"#f3dc80",opacity:.13}));
+        group.append(node("path",{d:"M0 22V-23",stroke:"#9b8866","stroke-width":5,"stroke-linecap":"round"}),node("path",{d:"M-16-22V-52Q0-66 16-52V-22Z",fill:"#657e82",stroke:"#e3d2a9","stroke-width":2.5}),node("path",{d:"M-20-52H20M0-68V-74",stroke:"#e3d2a9","stroke-width":3,"stroke-linecap":"round"}),node("path",{d:"M-7-25Q0-48 7-25",stroke:"#fff0aa","stroke-width":3,fill:"none","stroke-linecap":"round"}),node("circle",{cx:0,cy:-38,r:25,fill:"#f3dc80",opacity:.13}));
       }
       group.append(node("ellipse",{cx:0,cy:23,rx:30,ry:7,fill:"#081b23",opacity:.25}));
       layer.append(group);
