@@ -8,6 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg?v=16" type="image/svg+xml">
 <link rel="stylesheet" href="./mascota-virtual.css">
+<link rel="stylesheet" href="./mascota-familia.css">
 <title>Espera en Dios | Calendario compartido</title>
 <style>
 :root{color-scheme:light;--bg:#f4f1e8;--paper:#fffdf8;--ink:#26382f;--muted:#718076;--green:#29483b;--green2:#426653;--gold:#bd995d;--line:#e6dfd1;--red:#a64d46;--shadow:0 12px 32px #26382f12}
@@ -2080,10 +2081,8 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
   <div class="mascot-section-heading">
    <div><span class="mascot-kicker">UNA HISTORIA QUE SE TRANSMITE</span><h2 id="mascotFamilyTitle">La familia y las generaciones</h2><p class="muted">Cada huevo inicia su propio contador y repite el mismo ciclo vital. Los descendientes aparecen cuando sus progenitores alcanzan los hitos de crecimiento.</p></div>
   </div>
-  <p class="mascot-family-summary" id="mascotFamilySummary">El primer huevo aparecerá en el día 50.</p>
-  <div id="mascotFamilyTree" class="mascot-family-tree" aria-live="polite"><p class="muted">La familia aparecerá conforme se desbloqueen sus huevos.</p></div>
-  <p class="mascot-family-rules">Ciclo de cada huevo: día 0, huevo; día 3, nacimiento; día 6, bebé; día 12, niño; día 28, adolescente; día 38, joven; día 47, adulto y pareja; día 50, aparece su primer huevo. Este ciclo se repite en todas las generaciones.</p>
-  <p class="mascot-family-rules">En el recorrido inicial, el primer huevo aparece el día 50. Su contador llega a 47 el día 97 y a 50 el día 100: entonces aparece el huevo del primer nieto. El nacimiento de ese nieto, al romperse el huevo, corresponde al día 103.</p>
+  <div id="mascotFamilyExperience" class="mascot-family-experience" aria-live="polite"><p class="muted">Cargando el árbol familiar…</p></div>
+  <p class="mascot-family-rules">Cada descendiente conserva su propia edad y etapa. La pareja aparece al alcanzar 47 días propios y el primer huevo al llegar a 50. La presencia en el jardín no modifica estos hitos.</p>
  </section>
 
  <section class="card mascot-community-card" aria-labelledby="mascotCommunityTitle">
@@ -2771,6 +2770,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 </script>
 <script src="./mascota-virtual.js"></script>
 <script src="./mascota-mundo.js"></script>
+<script src="./mascota-familia.js"></script>
 <script src="./mascota-reto.js"></script>
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
