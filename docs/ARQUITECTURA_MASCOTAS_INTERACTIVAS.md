@@ -1,0 +1,330 @@
+# Arquitectura técnica: mascotas virtuales interactivas
+
+**Proyecto:** Espera en Dios  
+**Estado:** propuesta técnica aprobada como dirección de trabajo; todavía no desplegada  
+**Primer personaje piloto:** Esperín (luciérnaga)  
+**Objetivo económico:** 0 € de coste adicional
+
+---
+
+## 1. Objetivo
+
+Transformar el módulo actual de mascotas —que calcula la evolución y muestra una ilustración JPG— en una experiencia de compañero virtual:
+
+- personaje animado y formado por piezas independientes;
+- reacciones al tacto y a acciones del usuario;
+- accesorios que se compran con tokens internos y se ven realmente equipados;
+- pequeño mundo propio que se puede decorar;
+- progreso sincronizado con las ocho etapas ya existentes;
+- vista de los compañeros de los demás miembros en modo lectura.
+
+La mascota debe acompañar el camino espiritual, no competir con él. No habrá micropagos, anuncios, suscripciones, hambre, castigos por no entrar ni pérdida de objetos por una caída.
+
+## 2. Qué se conserva del sistema actual
+
+No se sustituye el calendario ni se reescribe el reto de los 100 días.
+
+Se mantienen como fuente de verdad:
+
+- los registros de `calendar_entries` en Supabase;
+- el cálculo de rachas actuales e históricas;
+- los hitos, nacimientos y árbol familiar;
+- las ocho etapas: huevo, recién nacido, bebé, niño, adolescente, joven, adulto y vejez;
+- las elecciones de mascota guardadas en `companion_choices`;
+- las reglas de caída: reinicia el crecimiento actual, pero no elimina los hitos ni las recompensas obtenidas.
+
+El código actual de `mascota-reto.js` seguirá calculando la edad y la etapa. El nuevo motor recibirá esos datos y decidirá qué personaje, animación y apariencia mostrar. Así se separa la lógica espiritual del sistema visual.
+
+Las 80 ilustraciones JPG que ya existen se conservan como referencia y respaldo visual. No son, por sí solas, piezas articulables: cada JPG es una imagen compuesta. Para vestir y animar al personaje necesitaremos nuevos recursos separados por capas y con transparencia.
+
+## 3. Decisión tecnológica
+
+### Primera versión: escena SVG por capas + JavaScript + Web Animations API
+
+La escena se construirá con un SVG principal de coordenadas estables (`viewBox`). Dentro habrá grupos anidados para el fondo, el suelo, el personaje, los accesorios y los objetos decorativos.
+
+El cuerpo no será una imagen plana. Estará compuesto por piezas independientes —por ejemplo, cabeza, tronco, alas, antenas y extremidades— unidas mediante grupos con puntos de pivote. Cada grupo podrá rotar, desplazarse, escalar o cambiar de opacidad sin mover el resto del escenario.
+
+Las piezas artísticas podrán ser SVG o imágenes WebP/PNG transparentes. Los elementos vectoriales se usarán donde convenga; las piezas pintadas se podrán producir con más detalle sin perder la capacidad de articulación.
+
+El motor JavaScript controlará:
+- carga y composición de las piezas;
+- selección de etapa;
+- estado actual de la mascota;
+- reproducción y cancelación de animaciones;
+- zonas táctiles y reacciones;
+- equipamiento de accesorios;
+- colocación de decoración.
+
+La Web Animations API permite reproducir animaciones por fotogramas clave y controlarlas desde JavaScript. SVG permite agrupar y transformar elementos y recibir eventos de puntero. No necesitamos instalar un motor externo para el primer prototipo.
+
+### Por qué no empezamos con otras opciones
+
+- **Rive:** es una herramienta válida para animación e interactividad, pero su plan gratuito indica que los archivos exportados para distribución muestran una pantalla de marca. No la elegimos como base porque queremos una experiencia limpia y sin coste.
+- **PixiJS:** es una alternativa abierta y potente, con escena gráfica, carga de recursos, animaciones y eventos. La reservamos como posible evolución si la escena llega a necesitar muchos sprites, partículas o efectos que hagan insuficiente el SVG.
+- **Three.js / 3D real:** no será la primera fase. Introducir modelos 3D, rigging, texturas y optimización móvil multiplicaría el trabajo artístico y técnico antes de validar la experiencia básica.
+
+No se añade ninguna dependencia externa en esta primera fase. El motor será local, versionado en el repositorio y compatible con la PWA.
+
+## 4. Cómo se construirá un personaje
+
+Cada mascota tendrá un manifiesto que describirá sus recursos, su esqueleto, sus puntos de unión y sus animaciones.
+
+Ejemplo orientativo de organización:
+
+```text
+assets/
+  companions/
+    esperin/
+      manifest.json
+      rig.json
+      stages/
+        huevo/
+        nacimiento/
+        bebe/
+        nino/
+        adolescente/
+        joven/
+        adulto/
+        vejez/
+      accessories/
+        head/
+        neck/
+        back/
+        body/
+        hand/
+      expressions/
+      effects/
+  worlds/
+    luciernaga/
+      background.webp
+      middle.webp
+      foreground.webp
+      decor/
+`
+
+### Rig y articulaciones
+
+El `rig.json` definirá:
+- jerarquía de partes;
+- origen y pivote de cada parte;
+- posición y escala en el escenario;
+- orden de dibujo;
+- puntos de unión para accesorios;
+- qué piezas existen en cada etapa.
+
+El manifiesto describirá las rutas de recursos y las animaciones disponibles. Los datos serán declarativos para poder añadir especies sin reescribir el motor.
+
+### Primer rig: Esperín
+
+Esperín será la mascota piloto porque es la elegida del usuario principal y permite comprobar bien las animaciones de vuelo y luz.
+
+Piezas previstas:
+- cabeza y ojos con parpadeo;
+- antenas articuladas;
+- tórax y abdomen;
+- brillo del abdomen con intensidad variable;
+- alas independientes;
+- seis patas articuladas;
+- boca y expresiones.
+
+Animaciones iniciales:
+- `idle`: flotar suavemente, mover antenas y emitir un brillo tenue;
+- `blink`: parpadear;
+- `look`: mirar hacia el punto tocado;
+- `pet`: reaccionar a una caricia;
+- `happy`: aletear y brillar con alegría;
+- `play`: perseguir un pequeño objeto luminoso;
+- `sleep`: cerrar los ojos y reducir el brillo;
+- `celebrate`: festejar un hito o una nueva etapa.
+
+El huevo será un objeto animado aparte: podrá temblar y balancearse antes de la animación de nacimiento. No se forzará el mismo esqueleto para todas las etapas.
+
+## 5. Interacción real
+
+La escena admitirá ratón, pantalla táctil y teclado.
+
+- Tocar la cabeza o el cuerpo provocará una reacción contextual.
+- Deslizar suavemente sobre el personaje permitirá acariciarlo.
+- Un botón accesible permitirá jugar o iniciar una acción sin depender únicamente de gestos.
+- Los objetos interactivos de la habitación responderán al toque.
+- La mascota tendrá estados controlados: reposo, saludo, caricia, juego, sueño y celebración.
+
+Las acciones serán gratuitas y no consumirán tokens. Las interacciones no darán tokens por repetición, para evitar que pulsar muchas veces se convierta en una forma artificial de conseguir moneda.
+
+No habrá barras de hambre, sed, energía obligatoria ni penalizaciones por ausentarse. La mascota no se enfadará ni perderá objetos porque un hermano haya tenido un día difícil.
+
+## 6. El pequeño mundo
+
+El entorno tendrá varias capas visuales:
+
+1. fondo lejano;
+2. elementos intermedios;
+3. suelo o superficie de apoyo;
+4. personaje;
+5. decoración en primer plano.
+
+Se podrán añadir pequeños efectos de profundidad (parallax muy suave, luz, partículas limitadas y sombras) para dar sensación de espacio sin exigir una escena 3D real.
+
+El primer entorno de Esperín será un pequeño claro nocturno o rincón luminoso. El diseño definitivo se decidirá cuando se prepare el prototipo visual.
+
+En móvil, la escena ocupará una zona proporcionada y no obligará a recorrer una página interminable. Las estadísticas y controles estarán fuera de la escena, agrupados en paneles breves.
+
+## 7. Accesorios y tienda
+
+Los accesorios serán recursos gráficos independientes que se colocarán en puntos de unión del personaje.
+
+Categorías iniciales:
+- cabeza: sombreros, coronas, aureolas y diademas;
+- cuello: pañuelos, lazos y colgantes;
+- espalda: capas, alas decorativas y mochilas;
+- cuerpo: armaduras suaves, chalecos y adornos;
+- mano: pequeños objetos que pueda sostener;
+- efectos: estelas, destellos y auras.
+
+Cada objeto tendrá un identificador, nombre, categoría, rareza, precio en tokens, recurso visual y reglas de compatibilidad. La rareza determinará el acabado artístico y el nivel de elaboración, no una ventaja espiritual.
+
+Para que un mismo objeto pueda vestirse en distintas etapas o especies, cada rig tendrá puntos de anclaje por etapa. Se podrá ajustar la escala y orientación de un accesorio sin crear una fotografía nueva del personaje entero.
+
+La tienda mostrará una vista previa sobre la mascota concreta antes de confirmar la compra. Comprar incorporará el objeto al inventario; equipar lo mostrará en el personaje. Tenerlo en inventario no obliga a llevarlo puesto.
+
+## 8. Tokens y seguridad
+
+La economía tendrá dos clases de eventos:
+
+- constancia: días, rachas e hitos confirmados por los registros del calendario;
+- actividades: lecturas, oraciones, retos y objetivos completados mediante eventos válidos de la aplicación.
+
+Todavía no se fijan importes ni precios. Se decidirán antes de activar recompensas reales.
+
+### Propuesta de datos en Supabase
+
+El esquema definitivo se revisará contra las tablas y políticas ya existentes antes de crear nada. Como diseño inicial:
+
+- `companion_wallets`: saldo de tokens por miembro;
+- `companion_transactions`: historial de ingresos y gastos, con referencia única al evento que los originó;
+- `companion_inventory`: objetos propiedad de cada miembro;
+- `companion_equipment`: objeto equipado por ranura;
+- `companion_room_layout`: objetos colocados en el espacio personal.
+
+El catálogo de objetos podrá mantenerse en archivos JSON versionados en el repositorio en la primera versión, evitando una tabla administrativa innecesaria.
+
+### Regla de seguridad obligatoria
+
+El navegador nunca podrá escribir directamente el saldo, inventario o compras. Las operaciones se realizarán mediante funciones de base de datos con validación de usuario, saldo suficiente, propiedad del objeto y compatibilidad de ranura. Cada evento que dé tokens tendrá una clave única para impedir recompensas duplicadas.
+
+RLS estará activado en todas las tablas expuestas. Cada miembro podrá leer y modificar solamente su propio inventario, equipamiento y habitación. La comunidad podrá consultar los datos visuales que se decida compartir, pero nunca editar mascotas ajenas.
+
+No se desplegará ninguna función de economía sin revisar permisos, probar casos de doble clic, compras repetidas, saldo insuficiente e intentos de modificar peticiones desde el navegador.
+
+## 9. Arquitectura de archivos prevista
+
+Se mantendrá `mascota-reto.js` para cálculos de progreso. El nuevo módulo visual no duplicará ni alterará esas reglas.
+
+```text
+mascota-virtual.js          # controlador y estado de la mascota
+mascota-virtual.css         # escena, capas y controles
+mascota-reto.js             # progreso espiritual y etapas (existente)
+mascota-economia.js         # interfaz de tokens, tienda e inventario
+assets/companions/...       # piezas, rigs, animaciones y accesorios
+assets/worlds/...           # fondos y decoración
+docs/ARQUITECTURA_MASCOTAS_INTERACTIVAS.md
+```
+
+La integración se hará desde el panel actual del reto. El motor recibirá un objeto de entrada con:
+- usuario actual;
+- mascota elegida;
+- etapa histórica;
+- edad/racha actual si resulta necesaria para el contexto;
+- accesorios equipados;
+- distribución del mundo.
+
+Devolverá eventos de interacción al controlador, pero no escribirá directamente en el calendario.
+
+## 10. Plan de implementación por fases
+
+### Fase 0 — Preparación, sin alterar la web
+- cerrar el diseño funcional;
+- fijar los contratos de manifiestos, rigs, animaciones y accesorios;
+- comprobar límites reales de la PWA y de Supabase;
+- mantener la versión fotográfica como respaldo.
+
+### Fase 1 — Prototipo técnico de Esperín
+- crear la escena SVG;
+- montar piezas separadas de Esperín;
+- probar flotación, parpadeo, alas y brillo;
+- tocar y acariciar con respuesta visible;
+- comprobar móvil, orientación y accesibilidad.
+
+**Criterio para avanzar:** Esperín debe reaccionar de forma consistente en Android Chrome y no debe bloquear el resto de la aplicación.
+
+### Fase 2 — Habitación y accesorios
+- añadir el primer pequeño mundo;
+- implementar puntos de anclaje;
+- crear una selección pequeña de accesorios de prueba;
+- equipar y retirar objetos;
+- validar que el personaje conserva proporciones en distintas etapas.
+
+### Fase 3 — Persistencia personal
+- revisar el esquema real de Supabase;
+- crear las tablas y funciones mínimas necesarias;
+- guardar inventario, equipamiento y habitación;
+- probar RLS y operaciones duplicadas;
+- sincronizar entre sesiones según el modelo de acceso actual, sin reintroducir correo y contraseña.
+
+### Fase 4 — Economía
+- aprobar reglas e importes de tokens;
+- activar ingresos por constancia y actividades;
+- validar el libro de movimientos;
+- abrir la tienda y las compras internas.
+
+### Fase 5 — Comunidad y expansión
+- mostrar las mascotas de los demás miembros en modo lectura;
+- ampliar el entorno y el catálogo;
+- adaptar el motor a las demás especies;
+- producir las ocho etapas por mascota y sus accesorios compatibles.
+
+## 11. Alcance artístico real
+
+Hay 11 mascotas elegidas y ocho etapas: el alcance completo implica preparar hasta 88 diseños base de personaje, además de piezas de animación, accesorios y entornos. No es realista fingir que una sola ilustración plana se convertirá automáticamente en 88 personajes articulados.
+
+Por eso se hará una prueba vertical completa con Esperín antes de producir todo el catálogo. Cuando el rig y el proceso artístico estén validados, se podrán reutilizar herramientas y estructuras para las demás mascotas, pero cada especie conservará su anatomía y personalidad.
+
+Las imágenes actuales no se borrarán. Se mantendrán de respaldo hasta que el personaje interactivo de cada miembro esté terminado y comprobado.
+
+## 12. Rendimiento, accesibilidad y PWA
+
+- Todos los recursos estarán en el propio repositorio; no habrá CDN obligatorio ni llamadas a servicios de pago.
+- Los recursos nuevos se añadirán a la caché del service worker con una versión nueva.
+- La escena reducirá o pausará animaciones cuando la pestaña esté oculta.
+- Se respetará `prefers-reduced-motion`; habrá una alternativa con movimiento reducido.
+- Se limitarán partículas y efectos para móviles modestos.
+- La escena tendrá botones y nombres accesibles; la interacción no dependerá solo del color o de gestos.
+- Se comprobará la carga con conexión lenta y el comportamiento sin conexión.
+- Si no se puede sincronizar un cambio, se informará al usuario y no se fingirá que quedó guardado.
+
+## 13. Condiciones de aceptación
+
+La remodelación no se considerará terminada hasta cumplir todo esto:
+
+1. El personaje tiene varias partes y animaciones independientes; no es una foto con filtros.
+2. Reacciona a al menos tres interacciones táctiles diferentes.
+3. Se puede equipar y retirar al menos un accesorio, viéndolo colocado correctamente.
+4. La etapa mostrada coincide con la etapa histórica calculada por el reto.
+5. El pequeño mundo tiene al menos un objeto decorativo interactivo.
+6. Los cambios personales se guardan y se recuperan desde Supabase.
+7. Un miembro no puede modificar la mascota de otro.
+8. Una caída no elimina tokens, objetos comprados ni logros anteriores.
+9. El calendario, el árbol familiar y los demás módulos siguen funcionando.
+10. No se contrata ningún servicio ni se activa facturación: coste adicional 0 €.
+
+---
+
+## Referencias técnicas
+
+- [SVG: atributo transform (MDN)](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/transform)
+- [SVG y JavaScript: eventos y coordenadas (MDN)](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/Scripting)
+- [Web Animations API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API)
+- [Movimiento reducido (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion)
+- [PixiJS: arquitectura, como posible evolución](https://pixijs.com/8.x/guides/basics/architecture-overview/)
+- [Rive: condiciones del plan gratuito](https://rive.app/pricing)
