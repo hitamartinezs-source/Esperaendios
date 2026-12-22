@@ -1,0 +1,64 @@
+/* Mascota virtual interactiva: Esperín, prototipo 2D por capas. */
+#view-mascota .mascot-main-art-wrap{min-width:0}
+#view-mascota .mascot-identity-placeholder{max-width:none!important;width:100%}
+.mascot-virtual-stage{width:100%;max-width:570px;margin:10px auto 4px;color:#f8f2df;text-align:left}
+.mascot-virtual-stage[hidden]{display:none!important}
+.mascot-virtual-scene{position:relative;overflow:hidden;border:1px solid rgba(220,205,169,.25);border-radius:24px;background:#1a2c43;box-shadow:0 20px 46px rgba(13,25,42,.22);isolation:isolate}
+.mascot-virtual-svg{display:block;width:100%;height:auto;overflow:hidden;touch-action:manipulation;user-select:none}
+.ev-character{transform-box:fill-box;transform-origin:center;cursor:pointer;outline:none}
+.ev-character:focus-visible{filter:drop-shadow(0 0 7px #fff3bd)}
+.ev-wing-left{transform-box:fill-box;transform-origin:100% 90%;animation:esperinWingLeft .42s ease-in-out infinite alternate}
+.ev-wing-right{transform-box:fill-box;transform-origin:0 90%;animation:esperinWingRight .42s ease-in-out infinite alternate}
+.ev-character .ev-head{transform-box:fill-box;transform-origin:50% 70%;animation:esperinHead 4.8s ease-in-out infinite}
+.ev-character .ev-aura{transform-box:fill-box;transform-origin:center;animation:esperinGlow 3.2s ease-in-out infinite}
+.ev-belly-glow{animation:esperinBelly 2.4s ease-in-out infinite alternate}
+.ev-firefly{transform-box:fill-box;transform-origin:center;animation:esperinSpark 2.8s ease-in-out infinite alternate}
+.ev-firefly.b{animation-delay:-.8s}.ev-firefly.c{animation-delay:-1.6s}.ev-firefly.d{animation-delay:-.4s}
+.mascot-virtual-scene .ev-character.is-sleeping .ev-eye{transform:scaleY(.12);transform-origin:center;transform-box:fill-box}
+.mascot-virtual-scene[data-mood=sleep] .ev-wings{opacity:.42}
+.mascot-virtual-scene[data-mood=pet] .ev-aura,.mascot-virtual-scene[data-mood=happy] .ev-aura{opacity:.82}
+.mascot-virtual-scene[data-mood=play] .ev-wings{animation:esperinPlayWings .28s ease-in-out infinite alternate}
+.mascot-virtual-stage.is-lights-off .ev-fireflies{opacity:.12;transition:opacity .4s}
+.mascot-virtual-stage.is-lights-off .ev-ground-lights{opacity:.1;transition:opacity .4s}
+.mascot-virtual-caption{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 15px;background:linear-gradient(90deg,rgba(13,29,45,.96),rgba(30,53,70,.94));color:#f5e8c8;font-size:12px;line-height:1.4}
+.mascot-virtual-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e8d27d;box-shadow:0 0 12px #f7df91}
+.mascot-virtual-stage-label{position:absolute;right:13px;top:12px;padding:6px 10px;border:1px solid rgba(246,227,183,.22);border-radius:99px;background:rgba(17,34,52,.65);color:#f4dfb1;font-size:10px}
+.mascot-virtual-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:11px 0}
+.mascot-virtual-action{display:flex;min-width:0;align-items:center;justify-content:center;gap:7px;flex-direction:column;border:1px solid #dfe4e6;border-radius:14px;padding:10px 5px;background:#fffdf8;color:#32485f;font:inherit;cursor:pointer;transition:transform .16s,background .16s,border-color .16s}
+.mascot-virtual-action span{font-size:21px;line-height:1;color:#b38d4c}
+.mascot-virtual-action strong{font-size:11px}
+.mascot-virtual-action:hover{transform:translateY(-2px);background:#f4eddf;border-color:#cdbb98}
+.mascot-virtual-action:focus-visible,.mascot-virtual-toggle:focus-visible{outline:3px solid #b99255;outline-offset:3px}
+.mascot-virtual-customize{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 13px;border:1px solid #e6dece;border-radius:15px;background:rgba(255,253,248,.94)}
+.mascot-virtual-customize-copy{display:flex;flex:1 1 150px;flex-direction:column;gap:2px;color:#304258}
+.mascot-virtual-customize-copy strong{font:700 13px Georgia,serif}
+.mascot-virtual-customize-copy small{color:#7b7e7b;font-size:10px}
+.mascot-virtual-toggle{border:1px solid #bfa36e;border-radius:99px;padding:8px 11px;background:#f1e5c9;color:#4a3e2a;font:700 11px system-ui;cursor:pointer}
+.mascot-virtual-toggle[aria-pressed=true]{background:#314b60;border-color:#314b60;color:#fff4d8}
+.mascot-virtual-toggle.is-secondary{background:#edf1ed;border-color:#d6dfd8;color:#3e5a4a}
+.mascot-virtual-toggle.is-secondary[aria-pressed=false]{background:#e9e5dd;color:#777}
+.mascot-virtual-note{margin:8px 2px 0;color:#7a7e80;font-size:10px;line-height:1.5}
+@keyframes esperinWingLeft{from{transform:rotate(-8deg) scaleY(.96)}to{transform:rotate(13deg) scaleY(1.04)}}
+@keyframes esperinWingRight{from{transform:rotate(8deg) scaleY(.96)}to{transform:rotate(-13deg) scaleY(1.04)}}
+@keyframes esperinHead{0%,100%{transform:rotate(0)}48%{transform:rotate(2deg)}58%{transform:rotate(-2deg)}}
+@keyframes esperinGlow{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:.55;transform:scale(1.08)}}
+@keyframes esperinBelly{from{opacity:.2}to{opacity:.62}}
+@keyframes esperinSpark{from{opacity:.25;transform:translateY(5px) scale(.8)}to{opacity:1;transform:translateY(-7px) scale(1.18)}}
+@keyframes esperinPlayWings{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@media(max-width:620px){
+  #view-mascota .mascot-main-art-wrap{width:100%;margin:12px auto 0}
+  .mascot-virtual-stage{margin-top:0}
+  .mascot-virtual-scene{border-radius:18px}
+  .mascot-virtual-actions{gap:6px}
+  .mascot-virtual-action{padding:9px 3px;border-radius:12px}
+  .mascot-virtual-action strong{font-size:10px}
+  .mascot-virtual-customize{align-items:flex-start}
+  .mascot-virtual-toggle{font-size:10px}
+}
+html[data-theme=dark] .mascot-virtual-action{background:#26374b;border-color:#43556a;color:#e7edf1}
+html[data-theme=dark] .mascot-virtual-customize{background:#263447;border-color:#47566a}
+html[data-theme=dark] .mascot-virtual-customize-copy{color:#e5e9ec}
+html[data-theme=dark] .mascot-virtual-customize-copy small{color:#aab8c5}
+@media(prefers-reduced-motion:reduce){
+  .ev-wing-left,.ev-wing-right,.ev-character .ev-head,.ev-character .ev-aura,.ev-belly-glow,.ev-firefly,.mascot-virtual-action{animation:none!important;transition:none!important}
+}
