@@ -2095,12 +2095,11 @@ Oremos: Infunde, Señor, tu gracia en nuestros corazones, para que quienes hemos
 
  <section class="card mascot-rewards-card" aria-labelledby="mascotRewardsTitle">
   <div class="mascot-section-heading">
-   <div><span class="mascot-kicker">PEQUEÑOS REGALOS DEL CAMINO</span><h2 id="mascotRewardsTitle">Personalización y recompensas</h2></div>
-   <span class="mascot-coming-soon">En preparación</span>
+   <div><span class="mascot-kicker">PEQUEÑOS REGALOS DEL CAMINO</span><h2 id="mascotRewardsTitle">Cofre de recompensas</h2></div>
+   <span class="mascot-coming-soon" hidden>En preparación</span>
   </div>
-  <p>Además de crecer con las rachas, más adelante podrás conseguir recompensas secundarias por participar en la aplicación. Estas nunca sustituirán ni acelerarán la evolución física.</p>
-  <div class="mascot-reward-types"><span>Accesorios</span><span>Expresiones</span><span>Escenarios</span><span>Detalles especiales</span></div>
-  <p class="muted">La lectura, la oración y otras acciones de la comunidad podrán dar acceso a estos elementos cuando activemos el sistema de recompensas.</p>
+  <p>Los hitos de tu camino desbloquean regalos. Reclámalos uno a uno y guarda tus accesorios y objetos especiales en el inventario.</p>
+  <div id="mascotRewardExperience" aria-live="polite"><p class="muted">Cargando tus recompensas…</p></div>
  </section>
 </section>
 <section class="app-panel" id="view-perfil" role="tabpanel" aria-labelledby="tab-perfil" hidden><div class="section-heading"><span class="section-kicker">TU ESPACIO</span><h1>Perfil y ajustes</h1><p>Notificaciones, preferencias y administración de la comunidad.</p></div><div class="push-settings">
@@ -2772,6 +2771,7 @@ document.getElementById("dailyLiturgicalSeason").textContent="✦ "+seasonFor(da
 <script src="./mascota-mundo.js"></script>
 <script src="./mascota-familia.js"></script>
 <script src="./mascota-reto.js"></script>
+<script src="./mascota-recompensas.js"></script>
 <script type="module" src="./supabase-app.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 <script>
