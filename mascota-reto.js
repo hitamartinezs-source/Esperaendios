@@ -569,7 +569,16 @@
       recordAge: analysis.record,
       currentAge: analysis.current
     }) === true;
-    if (ownArt && virtualMascotReady) ownArt.hidden = true;
+    if (ownArt && virtualMascotReady) {
+      // La ilustración JPG era el respaldo anterior. Vaciarla además de
+      // ocultarla evita que una regla de display la deje superpuesta.
+      ownArt.replaceChildren();
+      ownArt.hidden = true;
+      ownArt.setAttribute("aria-hidden", "true");
+    } else if (ownArt) {
+      ownArt.hidden = !ownCompanion;
+      ownArt.removeAttribute("aria-hidden");
+    }
     const identityPanel = $("mascotVirtualStage")?.closest(".mascot-identity-placeholder");
     if (identityPanel) identityPanel.classList.toggle("has-virtual-companion", virtualMascotReady);
 
