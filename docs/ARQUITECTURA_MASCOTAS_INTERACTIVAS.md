@@ -232,6 +232,8 @@ El catálogo de objetos podrá mantenerse en archivos JSON versionados en el rep
 
 ### Regla de seguridad obligatoria
 
+**Primera entrega funcional del cofre (v116):** los hitos ya alcanzados se calculan desde el récord histórico del calendario y se presentan en una apertura individual, uno por uno. Reclamar un regalo lo incorpora al inventario local; la aureola y el pañuelo pueden equiparse en Esperín desde ese inventario. El catálogo inicial incluye los hitos de los días 6, 15, 18, 21, 32, 35, 41 y 44. El estado se guarda en `localStorage` por perfil y dispositivo, por lo que todavía no se sincroniza entre dispositivos ni es una persistencia de servidor. Esta fase no altera rachas, calendario ni tokens.
+
 El navegador nunca podrá escribir directamente el saldo, inventario o compras. Las operaciones se realizarán mediante funciones de base de datos con validación de usuario, saldo suficiente, propiedad del objeto y compatibilidad de ranura. Cada evento que dé tokens tendrá una clave única para impedir recompensas duplicadas.
 
 RLS estará activado en todas las tablas expuestas. Cada miembro podrá leer y modificar solamente su propio inventario, equipamiento y habitación. La comunidad podrá consultar los datos visuales que se decida compartir, pero nunca editar mascotas ajenas.
