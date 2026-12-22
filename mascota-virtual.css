@@ -71,6 +71,7 @@ html[data-theme=dark] .mascot-virtual-customize-copy small{color:#aab8c5}
 .ev-play-orb:focus-visible{filter:drop-shadow(0 0 8px #fff3bd)}
 .ev-orb-halo{transform-box:fill-box;transform-origin:center;animation:esperinOrbPulse 1.8s ease-in-out infinite}
 .ev-stage-egg{display:none;cursor:pointer;transform-box:fill-box;transform-origin:center;animation:esperinEgg 2.7s ease-in-out infinite}
+.ev-stage-egg:focus-visible{filter:drop-shadow(0 0 8px #fff3bd);outline:none}
 .mascot-virtual-stage[data-stage="huevo"] .ev-character{visibility:hidden}
 .mascot-virtual-stage[data-stage="huevo"] .ev-stage-egg{display:block}
 .mascot-virtual-stage[data-stage="nacimiento"] .ev-character{scale:.58}
