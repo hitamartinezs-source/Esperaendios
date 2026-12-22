@@ -163,7 +163,7 @@
     { id: "lucero", label: "Lucero", symbol: "⭐" },
     { id: "guardian-camino", label: "Guardián del Camino", symbol: "🛡️" },
     { id: "esperin", label: "Esperín", symbol: "✨" },
-    { id: "dragon", label: "Dragón de la esperanza", symbol: "🐉" },
+    { id: "dragon", label: "Dragón", symbol: "🐉" },
     { id: "caballerito", label: "Caballerito", symbol: "⚔️" },
     { id: "nube", label: "Nube", symbol: "☁️" },
     { id: "habitante-jardin", label: "Habitante del jardín", symbol: "🌼" },
