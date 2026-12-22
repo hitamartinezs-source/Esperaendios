@@ -328,3 +328,34 @@ La remodelación no se considerará terminada hasta cumplir todo esto:
 - [Movimiento reducido (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion)
 - [PixiJS: arquitectura, como posible evolución](https://pixijs.com/8.x/guides/basics/architecture-overview/)
 - [Rive: condiciones del plan gratuito](https://rive.app/pricing)
+
+
+## 14. Estado de la primera implementación (22 de diciembre de 2026)
+
+Se ha integrado un primer prototipo técnico en la rama `gh-pages`:
+
+- `mascota-virtual.js`: motor de escena SVG, estados de interacción y controles;
+- `mascota-virtual.css`: composición visual, animaciones y adaptación móvil;
+- `index.html`: punto de montaje y carga de estilos/motor;
+- `mascota-reto.js`: entrega al motor el identificador de mascota y la etapa histórica;
+- `sw.js`: caché PWA `espera-en-dios-static-v107`.
+
+### Funciones disponibles en el prototipo
+
+- Esperín aparece en un jardín nocturno compuesto por varias capas SVG.
+- Cuerpo, alas, cabeza, ojos, antenas y abdomen luminoso son grupos separados.
+- Las alas, la cabeza, los destellos y la luz del abdomen tienen movimiento.
+- Se puede tocar directamente a Esperín o usar los botones para acariciar, jugar, descansar y saludar.
+- Se puede probar una aureola y encender/apagar las luces del jardín.
+- Las interacciones respetan la preferencia del dispositivo por reducir el movimiento.
+- El motor solo se activa cuando el identificador guardado es `esperin`; las demás especies siguen mostrando su imagen individual.
+
+### Límites explícitos de esta versión
+
+- El arte es un primer dibujo vectorial funcional para probar composición e interacción; **todavía no es el acabado cinematográfico final**.
+- La aureola y las luces son una demostración local. No hay todavía tienda, tokens, inventario ni guardado de accesorios en Supabase.
+- Las acciones de interacción son gratuitas, no consumen recursos y no generan recompensas.
+- No se ha modificado el calendario, el árbol familiar ni la base de datos.
+- Se ha comprobado la sintaxis de JavaScript y la conexión de archivos/caché desde GitHub. **Todavía falta probar el comportamiento visual y táctil en un navegador real, especialmente Android Chrome y los distintos tamaños de pantalla.**
+
+El siguiente paso será validar la experiencia en el móvil y ajustar tamaño, posición, respuesta táctil y calidad visual antes de construir el rig artístico definitivo y replicar el motor en otras especies.
