@@ -173,6 +173,27 @@
     { id: "ornitorrinco", label: "Ornitorrinco", symbol: "🦦" }
   ];
 
+  const COMPANION_STAGE_FILES = Object.freeze({ huevo: "huevo", nacimiento: "recien-nacido", bebe: "bebe", nino: "nino", adolescente: "adolescente", joven: "joven", adulto: "adulto", vejez: "anciano" });
+  function companionImagePath(companion, age) {
+    if (!companion) return "";
+    const stage = stageForAge(age);
+    const fileStage = COMPANION_STAGE_FILES[stage.id] || "huevo";
+    return "./assets/mascotas/" + companion.id + "-" + fileStage + ".webp";
+  }
+  function setCompanionImage(container, companion, age, className, alt) {
+    if (!container) return;
+    container.replaceChildren();
+    if (!companion) return;
+    const image = document.createElement("img");
+    image.className = className || "mascot-stage-art";
+    image.src = companionImagePath(companion, age);
+    image.alt = alt || (companion.label + " · " + stageForAge(age).label);
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    container.append(image);
+  }
+
   function companionFor(person) {
     if (!person?.companionChoice) return null;
     return COMPANION_ROSTER.find(item => item.id === person.companionChoice)
@@ -190,13 +211,23 @@
     const currentStage = stageForAge(analysis.record);
     const nextStage = LIFE_STAGES.find(stage => stage.day > analysis.record);
     const stageSymbols = ["🥚", "🐣", "🍼", "🧒", "🧑", "🌟", "🧔", "🍂"];
+    const currentArt = $("mascotEvolutionCurrentArt");
+    setCompanionImage(currentArt, companion, analysis.record, "mascot-evolution-current-image");
+
     for (const stage of LIFE_STAGES) {
       const reached = analysis.record >= stage.day;
       const item = make("article", "mascot-stage-step" + (reached ? " is-reached" : ""));
       item.append(
-        make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1)),
-        make("span", "mascot-stage-symbol", stageSymbols[LIFE_STAGES.indexOf(stage)]),
-        make("strong", "", stage.label),
+        make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1))
+      );
+      if (companion) {
+        const art = make("div", "mascot-stage-art-wrap");
+        setCompanionImage(art, companion, stage.day, "mascot-stage-art", companion.label + " · " + stage.label);
+        item.append(art);
+      } else {
+        item.append(make("span", "mascot-stage-symbol", stageSymbols[LIFE_STAGES.indexOf(stage)]));
+      }
+      item.append(make("strong", "", stage.label),
         make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Se desbloquea en el día " + stage.day)
       );
       list.append(item);
@@ -413,7 +444,7 @@
       if ($("mascotRecordMirror")) $("mascotRecordMirror").textContent = "0";
       $("mascotStreakNote").textContent = "Todavía no se han podido cargar tus registros del calendario.";
       if ($("mascotOwnPlaceholderStage")) $("mascotOwnPlaceholderStage").textContent = "Huevo";
-      if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = "🥚";
+      if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = "🥚";      if ($("mascotOwnArt")) $("mascotOwnArt").hidden = true;
       if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = "Compañero por elegir";
       if ($("mascotOwnChoiceStatus")) $("mascotOwnChoiceStatus").textContent = "Elige una mascota disponible para comenzar vuestro camino juntos.";
       if (community) community.textContent = "Todavía no se ha podido cargar la comunidad.";
@@ -469,6 +500,12 @@
       }
     }
     if ($("mascotOwnSymbol")) $("mascotOwnSymbol").textContent = ownCompanion ? ownCompanion.symbol : "🥚";
+    const ownArt = $("mascotOwnArt");
+    if (ownArt) {
+      ownArt.hidden = !ownCompanion;
+      setCompanionImage(ownArt, ownCompanion, analysis.record, "mascot-own-image", ownCompanion ? ownCompanion.label + " · " + stage.label : "");
+    }
+
     if ($("mascotOwnCompanionName")) $("mascotOwnCompanionName").textContent = ownCompanion ? ownCompanion.label : "Compañero por elegir";
     if ($("mascotOwnChoiceStatus")) {
       const companion = companionFor(own);
@@ -517,12 +554,16 @@
         const stageMark = make("div", "mascot-member-stage-mark" + (stage === "Huevo" ? " is-egg" : ""));
         stageMark.setAttribute("role", "img");
         stageMark.setAttribute("aria-label", "Etapa histórica: " + stage);
-        stageMark.append(
-          make("span", "", stage === "Huevo" ? "🥚" : "✧"),
-          make("small", "", stage)
-        );
-        const info = make("div", "mascot-member-info");
         const companion = companionFor(person);
+        if (companion) {
+          const art = make("div", "mascot-member-art");
+          setCompanionImage(art, companion, stats.record, "mascot-member-image", companion.label + " · " + stage);
+          stageMark.append(art);
+        } else {
+          stageMark.append(make("span", "", stage === "Huevo" ? "🥚" : "✧"));
+        }
+        stageMark.append(make("small", "", stage));
+        const info = make("div", "mascot-member-info");
         info.append(
           make("strong", "", (person.displayName || "Miembro") + (person.id === ownId ? " · Tú" : "")),
           make("span", "mascot-member-companion", companion ? companion.symbol + " " + companion.label : "Mascota pendiente de elección"),
