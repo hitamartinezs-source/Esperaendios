@@ -186,11 +186,21 @@
     if (!companion) return;
     const image = document.createElement("img");
     image.className = className || "mascot-stage-art";
-    image.src = companionImagePath(companion, age);
     image.alt = alt || (companion.label + " · " + stageForAge(age).label);
     image.loading = "lazy";
     image.decoding = "async";
-    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    // Primero intenta la ilustración individual de la mascota y su etapa.
+    // Mientras no esté subida (por ejemplo, el Osito), muestra la mascota
+    // original de la web en vez de dejar un hueco vacío.
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackUsed === "true") {
+        image.hidden = true;
+        return;
+      }
+      image.dataset.fallbackUsed = "true";
+      image.src = "./assets/mascota-principio.svg";
+    });
+    image.src = companionImagePath(companion, age);
     container.append(image);
   }
 
