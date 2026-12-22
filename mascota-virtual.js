@@ -25,6 +25,20 @@
       <path d="M0 324Q95 284 191 316T385 311T620 295V430H0Z" fill="#182f35"/>
       <g fill="#e8dcae" opacity=".72"><circle cx="75" cy="70" r="1.8"/><circle cx="155" cy="116" r="1.4"/><circle cx="255" cy="63" r="1.6"/><circle cx="370" cy="92" r="1.4"/><circle cx="568" cy="157" r="1.8"/><circle cx="430" cy="44" r="1.2"/><circle cx="48" cy="183" r="1.3"/><circle cx="322" cy="148" r="1.1"/></g>
       <g class="ev-fireflies"><circle class="ev-firefly a" cx="105" cy="226" r="4" fill="#fff1a4"/><circle class="ev-firefly b" cx="525" cy="237" r="3" fill="#ffe991"/><circle class="ev-firefly c" cx="445" cy="184" r="3.5" fill="#fff0a0"/><circle class="ev-firefly d" cx="163" cy="303" r="2.7" fill="#fff0a0"/></g>
+      <g id="esperin-play-orb" class="ev-play-orb" tabindex="0" role="button" aria-label="Luz juguetona: toca para que Esperín la persiga">
+        <circle class="ev-orb-halo" cx="450" cy="257" r="24" fill="#f7e28e" opacity=".22"/>
+        <circle cx="450" cy="257" r="10" fill="#fff4b1"/>
+        <circle cx="447" cy="253" r="3" fill="#fff"/>
+        <path d="M450 237v-6m0 52v-6m-20-20h-6m52 0h-6m-34-14-4-4m36 36-4-4m0-28 4-4m-36 36 4-4" stroke="#fff0a4" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+      </g>
+      <g class="ev-stage-egg" transform="translate(310 245)">
+        <circle cx="0" cy="0" r="94" fill="url(#evGlow)" opacity=".55" filter="url(#evBlur)"/>
+        <path d="M0-76C-50-76-65-22-58 24C-52 72-26 91 0 91S52 72 58 24C65-22 50-76 0-76Z" fill="#eadfc4" stroke="#fff6dc" stroke-width="4"/>
+        <path d="M-39-45Q-12-68 17-62" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-15-6l12 12 12-10 10 10 11-10" fill="none" stroke="#b9955a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+        <path d="M-28 37Q0 57 29 36" fill="none" stroke="#d7bb83" stroke-width="3" opacity=".55"/>
+        <circle cx="0" cy="0" r="5" fill="#fff5c3" opacity=".8"/>
+      </g>
       <g fill="none" stroke-linecap="round" stroke-width="8" stroke="#71917b"><path d="M35 355Q45 295 27 268M39 335Q70 310 78 282M580 357Q563 300 585 264M574 333Q545 308 540 283"/></g>
       <g fill="none" stroke="#587e70" stroke-linecap="round" stroke-width="6"><path d="M94 372Q109 333 101 311M100 356Q124 341 132 323M520 376Q502 336 514 314M511 357Q487 344 478 328"/></g>
       <g class="ev-ground-lights"><ellipse cx="312" cy="355" rx="108" ry="25" fill="#f5d875" opacity=".1" filter="url(#evShadow)"/><path d="M120 374Q310 337 500 374" fill="none" stroke="#9ab29b" stroke-opacity=".28" stroke-width="2"/><g fill="#f4d87a"><circle cx="205" cy="366" r="2.5"/><circle cx="225" cy="371" r="1.8"/><circle cx="397" cy="369" r="2.3"/></g></g>
@@ -92,9 +106,11 @@
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (!reduceMotion && character && typeof character.animate==="function" && mood!=="idle" && mood!=="sleep") {
       const frames = mood==="play"
-        ? [{transform:"translateY(0) scale(1)"},{transform:"translateY(-32px) scale(1.05)"},{transform:"translateY(0) scale(1)"}]
-        : [{transform:"translateY(0)"},{transform:"translateY(-13px)"},{transform:"translateY(0)"}];
-      character.animate(frames,{duration:mood==="play"?850:620,easing:"ease-in-out"});
+        ? [{transform:"translate(0,0) scale(1)"},{transform:"translate(88px,-18px) scale(1.05)"},{transform:"translate(0,0) scale(1)"}]
+        : mood==="happy"
+          ? [{transform:"translateY(0) rotate(0deg)"},{transform:"translateY(-15px) rotate(-7deg)"},{transform:"translateY(-5px) rotate(7deg)"},{transform:"translateY(0) rotate(0deg)"}]
+          : [{transform:"translateY(0)"},{transform:"translateY(-13px)"},{transform:"translateY(0)"}];
+      character.animate(frames,{duration:mood==="play"?1050:720,easing:"ease-in-out"});
     }
     if (duration>0) state.resetTimer=setTimeout(()=>{if(root.isConnected)setMood(root,"idle","Esperín vuelve a flotar tranquilamente.");},duration);
   }
@@ -113,6 +129,15 @@
     character?.addEventListener("keydown",event=>{
       if(event.key==="Enter"||event.key===" "){event.preventDefault();action(root,"pet");}
     });
+
+    const playOrb=byId("esperin-play-orb",root);
+    const chase=()=>action(root,"play");
+    playOrb?.addEventListener("click",chase);
+    playOrb?.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){event.preventDefault();chase();}
+    });
+    const egg=root.querySelector(".ev-stage-egg");
+    egg?.addEventListener("click",()=>setMood(root,"egg","El pequeño huevo se balancea suavemente. ¡Pronto llegará una sorpresa!",1200));
 
     const haloButton=byId("esperinHaloToggle",root);
     haloButton?.addEventListener("click",()=>{
