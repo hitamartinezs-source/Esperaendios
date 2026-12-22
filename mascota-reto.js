@@ -289,10 +289,16 @@
     card.append(meters);
 
     const notes = [];
-    if (person.recordAge >= 47) notes.push("Ha alcanzado la adultez y el hito de formar pareja.");
-    else notes.push("La pareja aparece al alcanzar 47 días propios.");
-    if (person.child) notes.push("Su primer huevo ya ha aparecido.");
+    if (person.recordAge >= 47) {
+      notes.push("Etapa histórica conservada: alcanzó la adultez y formó pareja.");
+    } else {
+      notes.push("La pareja aparece al alcanzar 47 días propios.");
+    }
+    if (person.child) notes.push("Su primer huevo ya ha aparecido y permanece en el árbol.");
     else notes.push("Su primer huevo aparecerá al cumplir 50 días propios.");
+    if (person.recordAge > person.currentAge) {
+      notes.push("El récord de crecimiento se conserva; el contador actual avanza desde la última caída.");
+    }
     card.append(make("p", "mascot-family-person-note", notes.join(" ")));
 
     if (person.descendant) {
@@ -337,9 +343,20 @@
     }
 
     const descendantCount = countDescendants(branches.map(branch => branch.person));
-    summary.textContent = branches.length
+    const latestEntry = analysis.entries.length ? analysis.entries[analysis.entries.length - 1] : null;
+    const latestWasFall = Boolean(latestEntry && latestEntry[1] === "fall");
+    const familySummary = branches.length
       ? branches.length + " de 7 hijos han aparecido · " + descendantCount + " descendientes posteriores en sus propias ramas"
       : "La primera generación comenzará con el primer huevo del día 50.";
+    summary.textContent = familySummary;
+
+    // La caída reinicia el contador de crecimiento, pero el árbol se calcula
+    // con todas las rachas históricas: no se eliminan vínculos ni hitos.
+    if (latestWasFall) {
+      const resetNote = make("p", "mascot-family-reset-note",
+        "La última marca es una caída. El crecimiento actual vuelve a empezar desde cero; se conservan las parejas, los hijos, las generaciones, las etapas históricas y los hitos ya alcanzados.");
+      list.append(resetNote);
+    }
 
     if (!branches.length) {
       list.append(make("p", "muted mascot-family-empty", "El primer huevo aparecerá al alcanzar 50 días consecutivos sin caída. Cada hijo tendrá su propio contador y repetirá el mismo ciclo vital."));
