@@ -507,6 +507,7 @@
     }
 
     const analysis = analyseCalendar(own.statuses || {});
+    window.ESPERA_REWARDS?.render(own, analysis.record);
     const firstEggEvent = findSpawnEvent(analysis.runs, ROOT_EGGS[0].day);
     const firstbornProgress = firstEggEvent ? personProgress(firstEggEvent, analysis) : null;
     const firstBornHasPartner = Boolean(firstbornProgress && firstbornProgress.recordAge >= 47);
