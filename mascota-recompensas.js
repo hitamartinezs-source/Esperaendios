@@ -3,7 +3,7 @@
 const ITEMS=[
 {day:6,id:"chupete",name:"Chupete de bebé",icon:"🍼",kind:"Recuerdo",description:"Un pequeño recuerdo de los primeros días de vida."},
 {day:15,id:"aureola",name:"Aureola de humildad",icon:"✨",kind:"Accesorio",slot:"halo",description:"Una aureola luminosa para recordar que la humildad nos acerca a Dios."},
-{day:18,id:"pan uelo",name:"Pañuelo de paciencia",icon:"🧣",kind:"Accesorio",slot:"scarf",description:"Un pañuelo para acompañar a tu compañero en los días de espera."},
+{day:18,id:"panuelo",name:"Pañuelo de paciencia",icon:"🧣",kind:"Accesorio",slot:"scarf",description:"Un pañuelo para acompañar a tu compañero en los días de espera."},
 {day:21,id:"farol",name:"Luces del jardín",icon:"🏮",kind:"Decoración",description:"Un detalle luminoso para el pequeño mundo."},
 {day:32,id:"biblia-pequena",name:"Biblia pequeña",icon:"📖",kind:"Objeto especial",description:"Un símbolo de la Palabra que ilumina el camino."},
 {day:35,id:"emblema-fortaleza",name:"Emblema de fortaleza",icon:"🛡️",kind:"Recuerdo",description:"Un recuerdo de la firmeza para elegir el bien."},
