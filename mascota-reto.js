@@ -230,12 +230,13 @@
       item.append(
         make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1))
       );
-      if (reached && companion) {
+      // Solo se muestra la ilustración de la etapa actual, que es la que
+      // hemos subido para cada hermano. Las demás no deben recurrir al
+      // personaje predeterminado: quedan representadas con un interrogante.
+      if (reached && companion && stage.id === currentStage.id) {
         const art = make("div", "mascot-stage-art-wrap");
         setCompanionImage(art, companion, stage.day, "mascot-stage-art", companion.label + " · " + stage.label);
         item.append(art);
-      } else if (reached) {
-        item.append(make("span", "mascot-stage-symbol", stageSymbols[LIFE_STAGES.indexOf(stage)]));
       } else {
         item.append(make("div", "mascot-stage-locked-mark", "?"));
       }
