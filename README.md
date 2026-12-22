@@ -65,6 +65,7 @@ Las claves privadas y los secretos de envío permanecen en el entorno seguro del
 - `supabase-config.js`: URL y clave publicable de Supabase; no contiene credenciales privadas.
 - `mascota-reto.js`: cálculo de rachas, etapas e hitos del reto de los 100 días.
 - `mascota-virtual.js` y `mascota-virtual.css`: prototipo interactivo de Esperín, escena por capas y controles.
+- `mascota-mundo.js`: pequeño mundo explorable de Esperín y decoración personal local.
 - `sw.js`: service worker, caché PWA y recepción de notificaciones push.
 - `docs/NOTIFICACIONES_PUSH.md`: funcionamiento y horarios de las notificaciones.
 - `docs/AUTENTICACION_E_INVITACIONES.md`: acceso y gestión de miembros.
