@@ -230,15 +230,17 @@
       item.append(
         make("span", "mascot-stage-number", String(LIFE_STAGES.indexOf(stage) + 1))
       );
-      if (companion) {
+      if (reached && companion) {
         const art = make("div", "mascot-stage-art-wrap");
         setCompanionImage(art, companion, stage.day, "mascot-stage-art", companion.label + " · " + stage.label);
         item.append(art);
-      } else {
+      } else if (reached) {
         item.append(make("span", "mascot-stage-symbol", stageSymbols[LIFE_STAGES.indexOf(stage)]));
+      } else {
+        item.append(make("div", "mascot-stage-locked-mark", "?"));
       }
       item.append(make("strong", "", stage.label),
-        make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Se desbloquea en el día " + stage.day)
+        make("small", "", reached ? (stage.day === 0 ? "Inicio del camino" : "Desbloqueada · día " + stage.day) : "Etapa bloqueada")
       );
       list.append(item);
     }
