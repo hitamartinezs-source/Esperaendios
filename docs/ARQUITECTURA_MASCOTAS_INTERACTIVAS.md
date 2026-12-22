@@ -17,10 +17,12 @@ Se ha integrado en la rama `gh-pages` un primer piloto de Esperín:
 - interacción por toque/teclado sobre Esperín y sobre una luz del jardín;
 - acciones de acariciar, jugar, descansar y saludar;
 - dos accesorios de prueba equipables (aureola y pañuelo) y control de iluminación del jardín;
+- jardín explorable con desplazamiento al tocar un punto, tres lugares que visitar y decoración colocable/retirable (flor lunar, seta brillante y farolito);
+- habitación personal guardada en almacenamiento local por miembro y dispositivo; todavía no sincronizada con Supabase.
 - respeta `prefers-reduced-motion` y pausa la animación cuando el panel de mascota no está activo;
 - se aísla el estado temporal de personalización por miembro en el dispositivo.
 
-Archivos integrados: `mascota-virtual.js`, `mascota-virtual.css`, el punto de montaje en `index.html` y caché PWA `v107` o posterior.
+Archivos integrados: `mascota-virtual.js`, `mascota-virtual.css`, `mascota-mundo.js`, el punto de montaje en `index.html` y caché PWA `v110` o posterior.
 
 **Pendiente de validación:** todavía no se ha hecho una prueba visual real en Android Chrome ni en otros navegadores. La aureola y las luces son temporales y no se guardan en la cuenta. El resto de mascotas siguen usando sus ilustraciones actuales. El prototipo no modifica el calendario ni concede tokens.
 
