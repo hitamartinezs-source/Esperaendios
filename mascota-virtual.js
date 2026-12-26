@@ -186,10 +186,25 @@
       state.lightsOn=true;
     }
     state.personId=data?.personId||null;
-    if(!data||data.companionId!=="esperin"){
+    if(!data){
+      host.hidden=true;
+      if(fallback)fallback.hidden=true;
+      state.companionId=null;
+      window.ESPERA_ORNITORRINCO?.clear();
+      return false;
+    }
+    if(data.companionId==="ornitorrinco"){
+      state.companionId=data.companionId;
+      host.hidden=false;
+      if(fallback){fallback.replaceChildren();fallback.hidden=true;}
+      window.ESPERA_ORNITORRINCO?.mount(host,data);
+      return true;
+    }
+    if(data.companionId!=="esperin"){
       host.hidden=true;
       if(fallback)fallback.hidden=!data?.companionId;
       state.companionId=data?.companionId||null;
+      window.ESPERA_ORNITORRINCO?.clear();
       return false;
     }
     const same=state.companionId===data.companionId&&state.stageId===data.stageId&&host.childElementCount>0;
