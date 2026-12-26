@@ -400,6 +400,8 @@ El siguiente paso será validar la experiencia en el móvil y ajustar tamaño, p
 - El jardín familiar compartido seguirá siendo una tercera experiencia distinta; no sustituirá los espacios personales.
 - La implementación será progresiva, empezando por un prototipo completo para una especie y reutilizando infraestructura, no copiando una escena genérica.
 
+**Primer prototipo funcional iniciado:** el hábitat de David (ornitorrinco) se incorpora como segundo mundo personal, con ribera australiana, personaje SVG interactivo, huevo para la etapa inicial, animación suave, acciones de acariciar/jugar/explorar/descansar y decoración de juncos, nenúfares y piedras. La decoración se guarda localmente por perfil y especie. Es un prototipo artístico/técnico inicial; requiere prueba visual en navegador y posterior mejora del rig para las ocho etapas.
+
 **Dirección artística inicial (propuesta técnica, pendiente de validación visual):** ornitorrinco — ribera australiana; Guardián del Camino — claro de peregrinación; Lucero — observatorio celeste; Mensajero de Dios — jardín luminoso; Dragón — valle volcánico fantástico; Potro — pradera y establo abierto; León — sabana dorada; Oveja — colinas pastoriles; Semillita — huerto encantado; Osito — bosque acogedor; Esperín — jardín nocturno de luciérnagas.
 
 ### 15.1. Tres vistas conectadas
