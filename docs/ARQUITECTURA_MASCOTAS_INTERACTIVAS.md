@@ -388,6 +388,20 @@ El siguiente paso será validar la experiencia en el móvil y ajustar tamaño, p
 
 **Decisión funcional aprobada:** la familia tendrá un jardín común y un espacio personal para cada personaje. El jardín será dinámico: el usuario elegirá qué familiares están presentes en cada momento. No se mostrarán obligatoriamente todos los descendientes a la vez.
 
+### 15.0. Espacios personales temáticos por especie
+
+**Decisión aprobada:** cada mascota tendrá un espacio personal propio, inspirado en su especie y personalidad. No se utilizará un único jardín nocturno clonado para todos.
+
+- Cada espacio tendrá identidad visual, ambiente, paleta, elementos naturales y objetos interactivos coherentes con la especie.
+- Las mascotas conservarán el mismo nivel de calidad artística y de interacción, aunque cada escenario tendrá composición y elementos distintivos.
+- Los espacios serán independientes: decorar la habitación de un personaje no modificará la de otro.
+- Los accesorios del personaje y la decoración del espacio serán categorías distintas; los accesorios se anclarán al cuerpo y los objetos al escenario.
+- Los escenarios se adaptarán a las ocho etapas de crecimiento sin perder la identidad de la especie.
+- El jardín familiar compartido seguirá siendo una tercera experiencia distinta; no sustituirá los espacios personales.
+- La implementación será progresiva, empezando por un prototipo completo para una especie y reutilizando infraestructura, no copiando una escena genérica.
+
+**Dirección artística inicial (propuesta técnica, pendiente de validación visual):** ornitorrinco — ribera australiana; Guardián del Camino — claro de peregrinación; Lucero — observatorio celeste; Mensajero de Dios — jardín luminoso; Dragón — valle volcánico fantástico; Potro — pradera y establo abierto; León — sabana dorada; Oveja — colinas pastoriles; Semillita — huerto encantado; Osito — bosque acogedor; Esperín — jardín nocturno de luciérnagas.
+
 ### 15.1. Tres vistas conectadas
 
 1. **Jardín familiar compartido:** escenario común de encuentro. Muestra únicamente los personajes seleccionados para la sesión del jardín. Desde cada personaje se podrá abrir su ficha o entrar en su espacio personal.
@@ -450,7 +464,7 @@ No se crearán servicios externos de pago, ni se introducirán cuotas, anuncios 
 9. Los permisos impiden modificar familias o espacios de otros usuarios.
 10. La experiencia mantiene el objetivo de coste total 0 €.
 
-**Estado actualizado:** la primera capa de interfaz familiar está implementada en `gh-pages`:
+**Estado actualizado:** la primera capa de interfaz familiar está implementada en `gh-pages`. La decisión de espacios personales temáticos por especie está aprobada y documentada; su implementación visual está pendiente. 
 - `mascota-familia.js` construye la pantalla del árbol por generaciones, fichas desplegables y selector de presencia;
 - `mascota-familia.css` proporciona la presentación adaptable a móvil y tema oscuro;
 - `mascota-reto.js` entrega los descendientes calculados desde el calendario y genera identificadores deterministas por rama y generación;
